@@ -1,0 +1,51 @@
+# Proposed study specification. Use inputs/ for native TiFEM decks.
+schema_version: '1.0'
+id: P03
+title: Damage subcycling cost
+benchmark: Performance study
+claim: performance
+readiness: protocol
+status: NOT_RUN
+qualification_authorized: false
+objective: Measure cost only after the parent accuracy checks pass.
+model: Pair the two 3D decks at equal seed, mesh, physical end time and output schedule. Keep the quick
+  case separate.
+parameters:
+  backends:
+  - cpu
+  - cuda
+  precision: f64
+  warmups: 1
+  repeats: 3
+  element_targets:
+  - 2947500
+  output_modes:
+  - compute_only
+  - end_to_end
+study: Record outer steps and all damage sweeps. Repeat with a tighter mechanical CFL to bound splitting
+  error. Use the production model sizes instead of arbitrary cell counts.
+extraction: Report wall time to 4 μs, memory, the two onset times, damage energy, eroded mass and velocity
+  error.
+reference: Use the same revision, precision and workload for the CPU and single-GPU pair. Freeze the reference
+  timing record before regression testing.
+proposed_acceptance:
+  parent_numerical_checks_required: true
+  review_slowdown_pct: 10
+  minimum_timed_repetitions: 3
+prerequisites:
+- Close the parent prerequisites for the measured scope.
+- Stage machines, synchronize timers and retain cold starts.
+sources:
+  DEM: https://github.com/NumerixWeave/NumerixWeave/tree/ad783d398abeb7d17427821714d3b907a35969ce/examples/fem/demos
+  FEM: https://github.com/NumerixWeave/NumerixWeave/blob/ad783d398abeb7d17427821714d3b907a35969ce/docs/apps/tifem/document.md
+baseline_commit: ad783d398abeb7d17427821714d3b907a35969ce
+solver_inputs:
+- inputs/V08_3d.yaml
+- inputs/V08_subcycled.yaml
+results_directory: evidence/P03/{run_id}/
+required_records:
+- manifest.json
+- metrics.csv
+- convergence.csv
+- review.md
+parent_case: V08

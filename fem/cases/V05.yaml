@@ -1,0 +1,57 @@
+# Proposed study specification. Use inputs/ for native TiFEM decks.
+schema_version: '1.0'
+id: V05
+title: OFHC copper Taylor cylinder
+benchmark: Wilkins–Guinan Cu-1
+claim: validation
+readiness: data hold
+status: NOT_RUN
+qualification_authorized: false
+objective: Assess finite plastic flow against a measured residual profile.
+model: Use Cu-1 dimensions and initial conditions. The proposed Johnson–Cook pilot omits fracture, F-bar
+  and the EOS. Use the ramp-to-contact wall only as a controlled approximation. Report work during the ramp.
+parameters:
+  length_m: 0.02347
+  diameter_m: 0.00762
+  initial_T_K: 298
+  speed_m_s: 210
+  radial_elements:
+  - 8
+  - 16
+  - 32
+  ramp_s:
+  - 1.0e-06
+  - 5.0e-07
+  - 2.5e-07
+  first_stop_s: 0.0001
+  stability_window_s: 1.0e-05
+  reference_profile: null
+study: Refine the impact zone and shorten the wall ramp independently. Freeze calibration before digitizing
+  the held-out comparison. Extend time until permanent dimensions stabilize.
+extraction: Align on the impact face. Compare length, maximum diameter and the normalized radial profile
+  on z/Lf. Record temperature, work and locking indicators.
+reference: Banerjee Table 12 and Fig. 15 identify the geometry and profile. Digitize the experimental symbols
+  with axis calibration and repeat for uncertainty. Keep model curves out of the measurements.
+proposed_acceptance:
+  length_error_pct_max: 3
+  diameter_error_pct_max: 5
+  profile_L2_error_pct_max: 5
+  final_dimension_change_pct_max: 0.2
+  ramp_sensitivity_pct_max: 1
+prerequisites:
+- Generate a dedicated Cu-1 mesh in mm with impact_face.
+- Verify the actual initial material temperature, contact and material provenance.
+- Freeze the measured contour.
+sources:
+  CU: https://arxiv.org/pdf/cond-mat/0512466#page=27
+  DEM: https://github.com/NumerixWeave/NumerixWeave/tree/ad783d398abeb7d17427821714d3b907a35969ce/examples/fem/demos
+  NW: https://github.com/NumerixWeave/NumerixWeave/blob/ad783d398abeb7d17427821714d3b907a35969ce/apps/tifem/src/tifem/Sim_managers/config/schema.py
+baseline_commit: ad783d398abeb7d17427821714d3b907a35969ce
+solver_inputs:
+- inputs/V05.yaml
+results_directory: evidence/V05/{run_id}/
+required_records:
+- manifest.json
+- metrics.csv
+- convergence.csv
+- review.md

@@ -1,0 +1,151 @@
+name: V08_quick
+mesh:
+  file: runs/V08/cuda-quick-20261230T224557154849Z/mesh.inp
+  element_type: hex8
+  dim: 3
+  scale_factor: 1.0
+physics:
+  mechanics:
+    enabled: true
+    formulation: total_lagrangian
+    analysis_type: explicit_dynamic
+    geometric_stiffness: false
+  damage:
+    enabled: true
+    model: phase_field
+    coupling: staggered
+    pf_type: coupled
+    pf_coupling: coupled
+    solver_approach: explicit
+    pf_viscosity: 5.0e-09
+    pf_viscosity_asb: 1.0e-08
+materials:
+- id: 0
+  regions:
+  - 0
+  type: JohnsonCook
+  yield_scatter_halfwidth: 0.2
+  yield_scatter_seed: 20230107
+  Physical:
+    rho: 7900.0
+    cp: 500.0
+    taylor_quinney: 0.9
+  Elastic:
+    E: 187.43e9
+    nu: 0.3107
+  Plastic:
+    A: 0.1e9
+    B: 1.072e9
+    n: 0.34
+    C: 0.05
+    edot0: 1.0
+    m: 1.0
+    T_ref: 293.0
+    T_melt: 1.0e12
+  EOS:
+    eos_type: Gruneisen
+    C0: 4570.0
+    S1: 1.48
+    gamma0: 1.75
+    a: 0.0
+  PF_model:
+    pf_type: coupled
+    params:
+      asb:
+        model: canonical
+        Gc: 15200.0
+        ell: 1.0e-05
+        xi: 0.0
+        m: 2.0
+        a1: 0.8
+        a2: -0.5
+        a3: 0.0
+        c_alpha: 2.0
+        kappa: 0.0
+        eta_d: 0.0
+        drive:
+          elastic: true
+          plastic: true
+          plastic_work: full
+      spall:
+        model: zhang_spall_pfczm
+        Gf: 1000.0
+        ft: 2.0e9
+        b: 1.0e-05
+        volumetric_tangent: eos
+        kappa: 0.0
+        eta_d: 0.0
+        drive:
+          elastic: true
+          eos_energy: full
+boundary_conditions:
+  dirichlet:
+  - field: displacement
+    region: sym_x
+    components:
+    - x
+    value: 0.0
+  - field: displacement
+    region: sym_y
+    components:
+    - y
+    value: 0.0
+  - field: displacement
+    region: z_min
+    components:
+    - z
+    value: 0.0
+  - field: displacement
+    region: z_max
+    components:
+    - z
+    value: 0.0
+  loads:
+  - type: pressure
+    region: inner
+    value:
+      type: tabular
+      table:
+      - - 0.0
+        - 0.0
+      - - 1.0e-09
+        - 5.0e9
+      - - 1.45e-07
+        - 5.0e9
+      - - 1.46e-07
+        - 1.3e9
+      - - 2.0e-06
+        - 1.3e9
+      - - 2.001e-06
+        - 0.0
+      - - 1.0
+        - 0.0
+solver:
+  time:
+    total: 4.5e-06
+    dt: auto
+    cfl_factor: 0.5
+    integrator:
+      type: central_difference
+    damage_subcycling:
+      enabled: true
+      max_substeps: 32
+      max_damage_increment: 0.05
+  mechanical:
+    type: explicit_central_diff
+output:
+  directory: runs/V08/cuda-quick-20261230T224557154849Z/results
+  mode: time_interval
+  time_interval: 1.0e-07
+  format: npz
+  fields:
+  - displacement
+  - velocity
+  - stress
+  - phi_spall
+  - phi_shear
+  - peeq
+  - w_p_dev
+  - e_int_eos
+optimization:
+  ti_type: f64

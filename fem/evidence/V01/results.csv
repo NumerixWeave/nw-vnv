@@ -1,0 +1,57 @@
+run,quantity,variant,position,reference,observed,units,error,error_metric,limit,inside
+v01_hex8_L1,bore_hoop_stress,solver_stress,"bore nodes, mean",1666666.6666666663,1816102.2214700293,Pa,8.966133288201785,scalar_pct,3,false
+v01_hex8_L1,bore_hoop_stress,from_displacement,"bore nodes, mean",1666666.6666666663,1816102.2214700296,Pa,8.966133288201798,scalar_pct,3,false
+v01_hex8_L2,bore_hoop_stress,solver_stress,"bore nodes, mean",1666666.6666666663,1763924.178747419,Pa,5.835450724845167,scalar_pct,3,false
+v01_hex8_L2,bore_hoop_stress,from_displacement,"bore nodes, mean",1666666.6666666663,1763924.178747419,Pa,5.835450724845167,scalar_pct,3,false
+v01_hex8_L4,bore_hoop_stress,solver_stress,"bore nodes, mean",1666666.6666666663,1721860.2541852589,Pa,3.3116152511155565,scalar_pct,3,false
+v01_hex8_L4,bore_hoop_stress,from_displacement,"bore nodes, mean",1666666.6666666663,1721860.2541852593,Pa,3.3116152511155845,scalar_pct,3,false
+v01_hex8_L8,bore_hoop_stress,solver_stress,"bore nodes, mean",1666666.6666666663,1696040.1505130765,Pa,1.762409030784611,scalar_pct,3,true
+v01_hex8_L8,bore_hoop_stress,from_displacement,"bore nodes, mean",1666666.6666666663,1696040.150513075,Pa,1.7624090307845273,scalar_pct,3,true
+v01_hex20_L1,bore_hoop_stress,solver_stress,"bore nodes, mean",1666666.6666666663,1638795.12422514,Pa,1.672292546491572,scalar_pct,3,true
+v01_hex20_L1,bore_hoop_stress,from_displacement,"bore nodes, mean",1666666.6666666663,1638795.1242251443,Pa,1.6722925464913205,scalar_pct,3,true
+v01_hex20_L2,bore_hoop_stress,solver_stress,"bore nodes, mean",1666666.6666666663,1658388.8840897935,Pa,0.49666695461236415,scalar_pct,3,true
+v01_hex20_L2,bore_hoop_stress,from_displacement,"bore nodes, mean",1666666.6666666663,1658388.8840897975,Pa,0.4966669546121267,scalar_pct,3,true
+v01_hex20_L4,bore_hoop_stress,solver_stress,"bore nodes, mean",1666666.6666666663,1664398.3181536312,Pa,0.13610091078210626,scalar_pct,3,true
+v01_hex20_L4,bore_hoop_stress,from_displacement,"bore nodes, mean",1666666.6666666663,1664398.318153642,Pa,0.13610091078146364,scalar_pct,3,true
+v01_hex20_L8,bore_hoop_stress,solver_stress,"bore nodes, mean",1666666.6666666663,1666072.0119582713,Pa,0.035679282503700824,scalar_pct,3,true
+v01_hex20_L8,bore_hoop_stress,from_displacement,"bore nodes, mean",1666666.6666666663,1666072.011958291,Pa,0.035679282502513385,scalar_pct,3,true
+v01_tet4_L1,bore_hoop_stress,solver_stress,"bore nodes, mean",1666666.6666666663,1549090.2186949058,Pa,7.054586878305633,scalar_pct,3,false
+v01_tet4_L1,bore_hoop_stress,from_displacement,"bore nodes, mean",1666666.6666666663,1549090.2186949055,Pa,7.054586878305647,scalar_pct,3,false
+v01_tet4_L2,bore_hoop_stress,solver_stress,"bore nodes, mean",1666666.6666666663,1605167.0679843554,Pa,3.6899759209386547,scalar_pct,3,false
+v01_tet4_L2,bore_hoop_stress,from_displacement,"bore nodes, mean",1666666.6666666663,1605167.0679843551,Pa,3.689975920938669,scalar_pct,3,false
+v01_tet4_L4,bore_hoop_stress,solver_stress,"bore nodes, mean",1666666.6666666663,1634368.2364517937,Pa,1.9379058128923554,scalar_pct,3,true
+v01_tet4_L4,bore_hoop_stress,from_displacement,"bore nodes, mean",1666666.6666666663,1634368.2364517937,Pa,1.9379058128923554,scalar_pct,3,true
+v01_tet4_L8,bore_hoop_stress,solver_stress,"bore nodes, mean",1666666.6666666663,1649972.3562539823,Pa,1.0016586247610397,scalar_pct,3,true
+v01_tet4_L8,bore_hoop_stress,from_displacement,"bore nodes, mean",1666666.6666666663,1649972.3562539823,Pa,1.0016586247610397,scalar_pct,3,true
+v01_tet10_L1,bore_hoop_stress,solver_stress,"bore nodes, mean",1666666.6666666663,1653346.5211788076,Pa,0.7992087292715211,scalar_pct,3,true
+v01_tet10_L1,bore_hoop_stress,from_displacement,"bore nodes, mean",1666666.6666666663,1653346.5211788076,Pa,0.7992087292715211,scalar_pct,3,true
+v01_tet10_L2,bore_hoop_stress,solver_stress,"bore nodes, mean",1666666.6666666663,1663016.5995244808,Pa,0.21900402853113138,scalar_pct,3,true
+v01_tet10_L2,bore_hoop_stress,from_displacement,"bore nodes, mean",1666666.6666666663,1663016.5995244812,Pa,0.21900402853110346,scalar_pct,3,true
+v01_tet10_L4,bore_hoop_stress,solver_stress,"bore nodes, mean",1666666.6666666663,1665709.3103078897,Pa,0.05744138152659407,scalar_pct,3,true
+v01_tet10_L4,bore_hoop_stress,from_displacement,"bore nodes, mean",1666666.6666666663,1665709.310307889,Pa,0.05744138152663597,scalar_pct,3,true
+v01_tet10_L8,bore_hoop_stress,solver_stress,"bore nodes, mean",1666666.6666666663,1666421.4341518213,Pa,0.014713950890698473,scalar_pct,3,true
+v01_tet10_L8,bore_hoop_stress,from_displacement,"bore nodes, mean",1666666.6666666663,1666421.4341518208,Pa,0.014713950890726413,scalar_pct,3,true
+v01_hex8_L1|v01_hex8_L2,displacement_L2_order,hex8,,,1.9588474103466116,1,,order_min,1.8,true
+v01_hex8_L2|v01_hex8_L4,displacement_L2_order,hex8,,,1.9892389247000482,1,,order_min,1.8,true
+v01_hex8_L4|v01_hex8_L8,displacement_L2_order,hex8,,,1.9972771776581342,1,,order_min,1.8,true
+v01_hex8_L1|v01_hex8_L2,energy_norm_order,hex8,,,0.9822953479900871,1,,order_min,0.9,true
+v01_hex8_L2|v01_hex8_L4,energy_norm_order,hex8,,,0.9953874577544974,1,,order_min,0.9,true
+v01_hex8_L4|v01_hex8_L8,energy_norm_order,hex8,,,0.9988340943865158,1,,order_min,0.9,true
+v01_hex20_L1|v01_hex20_L2,displacement_L2_order,hex20,,,2.958370309324831,1,,order_min,2.7,true
+v01_hex20_L2|v01_hex20_L4,displacement_L2_order,hex20,,,2.9889096619684796,1,,order_min,2.7,true
+v01_hex20_L4|v01_hex20_L8,displacement_L2_order,hex20,,,2.997178100506741,1,,order_min,2.7,true
+v01_hex20_L1|v01_hex20_L2,energy_norm_order,hex20,,,1.959995977605892,1,,order_min,1.8,true
+v01_hex20_L2|v01_hex20_L4,energy_norm_order,hex20,,,1.989340683449021,1,,order_min,1.8,true
+v01_hex20_L4|v01_hex20_L8,energy_norm_order,hex20,,,1.9972877292982414,1,,order_min,1.8,true
+v01_tet4_L1|v01_tet4_L2,displacement_L2_order,tet4,,,1.8757634679082356,1,,order_min,1.8,true
+v01_tet4_L2|v01_tet4_L4,displacement_L2_order,tet4,,,1.956445254729013,1,,order_min,1.8,true
+v01_tet4_L4|v01_tet4_L8,displacement_L2_order,tet4,,,1.9860713652167212,1,,order_min,1.8,true
+v01_tet4_L1|v01_tet4_L2,energy_norm_order,tet4,,,0.93209103144188,1,,order_min,0.9,true
+v01_tet4_L2|v01_tet4_L4,energy_norm_order,tet4,,,0.9761077229720122,1,,order_min,0.9,true
+v01_tet4_L4|v01_tet4_L8,energy_norm_order,tet4,,,0.9922428807301751,1,,order_min,0.9,true
+v01_tet10_L1|v01_tet10_L2,displacement_L2_order,tet10,,,3.0194791823457963,1,,order_min,2.7,true
+v01_tet10_L2|v01_tet10_L4,displacement_L2_order,tet10,,,3.016255832531936,1,,order_min,2.7,true
+v01_tet10_L4|v01_tet10_L8,displacement_L2_order,tet10,,,3.007343289978738,1,,order_min,2.7,true
+v01_tet10_L1|v01_tet10_L2,energy_norm_order,tet10,,,1.880306568296793,1,,order_min,1.8,true
+v01_tet10_L2|v01_tet10_L4,energy_norm_order,tet10,,,1.9471202079534133,1,,order_min,1.8,true
+v01_tet10_L4|v01_tet10_L8,energy_norm_order,tet10,,,1.9748925298448714,1,,order_min,1.8,true

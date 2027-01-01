@@ -1,0 +1,360 @@
+name: V01
+mesh:
+  file: meshes/V01.inp
+  element_type: hex20
+  dim: 3
+  scale_factor: 1.0
+physics:
+  mechanics:
+    enabled: true
+    formulation: small_strain
+    analysis_type: quasi_static
+materials:
+- id: 0
+  regions:
+  - 0
+  type: Elastic
+  Elastic:
+    E: 210000000000.0
+    nu: 0.3
+    rho: 7800.0
+boundary_conditions:
+  dirichlet:
+  - field: displacement
+    region: plane_x
+    value: 0.0
+    components:
+    - x
+  - field: displacement
+    region: plane_y
+    value: 0.0
+    components:
+    - y
+  - field: displacement
+    region: axial
+    value: 0.0
+    components:
+    - z
+  loads:
+  - type: traction
+    region: load_group0
+    value:
+    - -0.8161527898281414
+    - -0.053494976276960246
+    - 0.0
+  - type: traction
+    region: load_group1
+    value:
+    - -1.6244455821357398
+    - -0.1599939250618942
+    - 0.0
+  - type: traction
+    region: load_group2
+    value:
+    - -1.6009412856469447
+    - -0.31844702116386575
+    - 0.0
+  - type: traction
+    region: load_group3
+    value:
+    - -1.5620190494138408
+    - -0.47383329837118177
+    - 0.0
+  - type: traction
+    region: load_group4
+    value:
+    - -1.5080537158484124
+    - -0.6246563018915541
+    - 0.0
+  - type: traction
+    region: load_group5
+    value:
+    - -1.4395650006133431
+    - -0.7694635237528413
+    - 0.0
+  - type: traction
+    region: load_group6
+    value:
+    - -1.3572124874760898
+    - -0.906860391248838
+    - 0.0
+  - type: traction
+    region: load_group7
+    value:
+    - -1.2617892761566294
+    - -1.0355236974367918
+    - 0.0
+  - type: traction
+    region: load_group8
+    value:
+    - -1.154214344343596
+    - -1.1542143443435955
+    - 0.0
+  - type: traction
+    region: load_group9
+    value:
+    - -1.035523697436795
+    - -1.2617892761566305
+    - 0.0
+  - type: traction
+    region: load_group10
+    value:
+    - -0.906860391248834
+    - -1.3572124874760854
+    - 0.0
+  - type: traction
+    region: load_group11
+    value:
+    - -0.7694635237528413
+    - -1.439565000613346
+    - 0.0
+  - type: traction
+    region: load_group12
+    value:
+    - -0.6246563018915563
+    - -1.508053715848414
+    - 0.0
+  - type: traction
+    region: load_group13
+    value:
+    - -0.4738332983711817
+    - -1.5620190494138417
+    - 0.0
+  - type: traction
+    region: load_group14
+    value:
+    - -0.3184470211638666
+    - -1.600941285646941
+    - 0.0
+  - type: traction
+    region: load_group15
+    value:
+    - -0.15999392506189425
+    - -1.624445582135741
+    - 0.0
+  - type: traction
+    region: load_group16
+    value:
+    - -0.053494976276960385
+    - -0.8161527898281425
+    - 0.0
+  - type: traction
+    region: load_group17
+    value:
+    - 3.267238010985354
+    - 0.16050911092677117
+    - 0.0
+  - type: traction
+    region: load_group18
+    value:
+    - 3.2357727228855886
+    - 0.47998154229888174
+    - 0.0
+  - type: traction
+    region: load_group19
+    value:
+    - 3.1731451746111365
+    - 0.7948314890340504
+    - 0.0
+  - type: traction
+    region: load_group20
+    value:
+    - 3.079958503687582
+    - 1.1020267740307372
+    - 0.0
+  - type: traction
+    region: load_group21
+    value:
+    - 2.9571101486969296
+    - 1.3986089387643919
+    - 0.0
+  - type: traction
+    region: load_group22
+    value:
+    - 2.805783206453483
+    - 1.6817217348603288
+    - 0.0
+  - type: traction
+    region: load_group23
+    value:
+    - 2.627435038134779
+    - 1.9486386313269408
+    - 0.0
+  - type: traction
+    region: load_group24
+    value:
+    - 2.4237832340967307
+    - 2.196789072539646
+    - 0.0
+  - type: traction
+    region: load_group25
+    value:
+    - 2.196789072539653
+    - 2.423783234096738
+    - 0.0
+  - type: traction
+    region: load_group26
+    value:
+    - 1.9486386313269415
+    - 2.6274350381347737
+    - 0.0
+  - type: traction
+    region: load_group27
+    value:
+    - 1.681721734860324
+    - 2.8057832064534836
+    - 0.0
+  - type: traction
+    region: load_group28
+    value:
+    - 1.3986089387643972
+    - 2.9571101486969327
+    - 0.0
+  - type: traction
+    region: load_group29
+    value:
+    - 1.1020267740307366
+    - 3.0799585036875845
+    - 0.0
+  - type: traction
+    region: load_group30
+    value:
+    - 0.7948314890340511
+    - 3.173145174611134
+    - 0.0
+  - type: traction
+    region: load_group31
+    value:
+    - 0.4799815422988817
+    - 3.2357727228855855
+    - 0.0
+  - type: traction
+    region: load_group32
+    value:
+    - 0.16050911092677067
+    - 3.2672380109853574
+    - 0.0
+  - type: traction
+    region: load_group33
+    value:
+    - 3.2698648626581415
+    - 0.10703831674570291
+    - 0.0
+  - type: traction
+    region: load_group34
+    value:
+    - 6.508239139198926
+    - 0.6410056062037242
+    - 0.0
+  - type: traction
+    region: load_group35
+    value:
+    - 6.4140706524056705
+    - 1.2758379780104043
+    - 0.0
+  - type: traction
+    region: load_group36
+    value:
+    - 6.258131158942071
+    - 1.8983833326448414
+    - 0.0
+  - type: traction
+    region: load_group37
+    value:
+    - 6.041922441375374
+    - 2.502646218024041
+    - 0.0
+  - type: traction
+    region: load_group38
+    value:
+    - 5.767526707847448
+    - 3.082807252238079
+    - 0.0
+  - type: traction
+    region: load_group39
+    value:
+    - 5.437586539272164
+    - 3.6332791673791895
+    - 0.0
+  - type: traction
+    region: load_group40
+    value:
+    - 5.055279439836498
+    - 4.148760617986009
+    - 0.0
+  - type: traction
+    region: load_group41
+    value:
+    - 4.6242872358983895
+    - 4.624287235898386
+    - 0.0
+  - type: traction
+    region: load_group42
+    value:
+    - 4.148760617986004
+    - 5.055279439836497
+    - 0.0
+  - type: traction
+    region: load_group43
+    value:
+    - 3.633279167379193
+    - 5.437586539272171
+    - 0.0
+  - type: traction
+    region: load_group44
+    value:
+    - 3.082807252238079
+    - 5.767526707847445
+    - 0.0
+  - type: traction
+    region: load_group45
+    value:
+    - 2.5026462180240454
+    - 6.041922441375379
+    - 0.0
+  - type: traction
+    region: load_group46
+    value:
+    - 1.8983833326448414
+    - 6.258131158942065
+    - 0.0
+  - type: traction
+    region: load_group47
+    value:
+    - 1.2758379780104039
+    - 6.414070652405673
+    - 0.0
+  - type: traction
+    region: load_group48
+    value:
+    - 0.6410056062037255
+    - 6.5082391391989205
+    - 0.0
+  - type: traction
+    region: load_group49
+    value:
+    - 0.10703831674570237
+    - 3.269864862658145
+    - 0.0
+solver:
+  time:
+    total: 1.0
+    n_steps: 1
+    dt: 1.0
+  mechanical:
+    type: newton_krylov
+    linear_solver: cg
+    preconditioner: diagonal
+    rtol: 1.0e-09
+    nk_krylov_maxiter: 5000
+    maxiter: 100
+output:
+  directory: runs/V01/cuda-20261230T190934209247Z/results
+  format: npz
+  frequency: 1
+  fields:
+  - displacement
+  - stress
+  - strain
+optimization:
+  ti_type: f64

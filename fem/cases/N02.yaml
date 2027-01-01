@@ -1,0 +1,56 @@
+# Proposed study specification. Use inputs/ for native TiFEM decks.
+schema_version: '1.0'
+id: N02
+title: Thermal stress in a tapered solid
+benchmark: P18.LE11
+claim: verification
+readiness: design
+status: NOT_RUN
+qualification_authorized: false
+objective: Isolate the conversion of a prescribed temperature field into elastic stress.
+model: Mesh the cylinder, taper and spherical transition from the LE11 drawing. Set normal displacement
+  to zero on x=0, y=0 and z=0. Fix axial motion on the specified end face HIH′I′.
+parameters:
+  E_Pa: 210000000000.0
+  nu: 0.3
+  alpha_per_K: 0.00023
+  stress_free_K: 293.15
+  delta_T_K: sqrt(x_m**2+y_m**2)+z_m
+  target_Pa: -105000000.0
+  elements:
+  - hex8
+  - hex20
+  - tet10
+  refinement:
+  - 1
+  - 2
+  - 4
+  - 8
+study: Use small strain, isotropic elasticity and thermal eigenstrain. Prescribe the nodal temperatures
+  at every node. Refine along the meridian, around the axis and through the wall.
+extraction: Recover axial stress at A in the Abaqus frame. Check the imposed temperatures and the sign of
+  the stress. Repeat a free uniform-heating patch first.
+reference: The axial stress is −105 MPa. A different axis convention changes the component label. The prescribed
+  field is the reference input for this test.
+proposed_acceptance:
+  axial_stress_relative_pct_max: 5
+  finest_pair_change_pct_max: 2
+  temperature_max_error_K: 1.0e-06
+prerequisites:
+- Pin the meridian drawing and point A.
+- Implement coordinate-to-node temperature mapping and verify that mechanics reads the current field.
+- 'Point A and the formula of the temperature field are confirmed only in vendor transcriptions; Abaqus
+  labels the component σzz, the ESRD guide σy.'
+sources:
+  P18: https://www.nafems.org/publications/resource_center/p18/
+  LE11: https://docs.software.vt.edu/abaqusv2025/English/SIMACAEBMKRefMap/simabmk-c-le11.htm
+  FEM: https://github.com/NumerixWeave/NumerixWeave/blob/ad783d398abeb7d17427821714d3b907a35969ce/docs/apps/tifem/document.md
+baseline_commit: ad783d398abeb7d17427821714d3b907a35969ce
+solver_inputs:
+- inputs/N02.yaml
+results_directory: evidence/N02/{run_id}/
+required_records:
+- manifest.json
+- metrics.csv
+- convergence.csv
+- review.md

@@ -1,0 +1,104 @@
+# PROPOSED. Finite torsion with reversal of a solid elastic-plastic cylinder at fixed length (V02,
+# plastic branch). Material and solver family of NumerixWeave demo 10 (power-law plasticity, TL
+# corotational route).
+# Mesh written by tools/mesh_v02.py. tools/run_v02.py --branch plastic writes one per run and sets
+# mesh.file, mesh.element_type, physics.mechanics.tl_tangent, solver.time, the solver options and
+# output.directory in the run's resolved.yaml.
+# The rotated end: the entry with components x and y holds those degrees of freedom; the driver
+# writes the rotation u = (Rot(theta(t)) - I) X into them at every step. Run without the driver,
+# the end is held at zero rotation.
+# SI units. See README.md and cases/V02.yaml.
+name: V02_plastic
+mesh:
+  file: meshes/V02_plastic.inp
+  element_type: hex8
+  dim: 3
+  scale_factor: 1.0
+  integration: full
+physics:
+  mechanics:
+    enabled: true
+    formulation: total_lagrangian
+    analysis_type: quasi_static
+    geometric_stiffness: true
+    # symmetric | exact | consistent; consistent is the derivative of the discrete
+    # Hughes-Winget step (the case's "consistent" tangent). All three need a GMRES-type solver
+    # here so that the three runs share the Krylov method and the preconditioner.
+    tl_tangent: consistent
+# Demo 10 card: mild steel, sigma_y = sigma0 + K eps_p^n, rate- and temperature-independent.
+materials:
+- id: 0
+  regions:
+  - 0
+  type: PowerLawSimp
+  Elastic:
+    E: 200.0e+9
+    nu: 0.29
+    rho: 7850.0
+  Plastic:
+    sigma0: 250.0e+6
+    K: 500.0e+6
+    n: 0.25
+  Thermal:
+    thermal_expansion: 12.0e-6
+    specific_heat: 460.0
+    QT_factor: 0.0
+    conductivity: 45.0
+boundary_conditions:
+  dirichlet:
+  - field: displacement
+    region: fixed_end
+    components:
+    - x
+    - y
+    - z
+    value: 0.0
+  - field: displacement
+    region: rotated_end
+    components:
+    - z
+    value: 0.0
+  - field: displacement
+    region: rotated_end
+    components:
+    - x
+    - y
+    value: 0.0
+# Theta path 0 -> 1 -> 0 -> -1 rad, one unit of load time per leg; 40 steps per leg here.
+# FGMRES(100) with the solver's multigrid preconditioner at its default options (multigrid needs a flexible
+# Krylov method; GMRES is refused). Needs NumerixWeave with the FGMRES fix of 50df603e6 (#1494).
+# Full Newton steps: the Armijo line search cuts the steps short here (DEV-057).
+# Same settings for all three tangents (DEV-054); --preconditioner diagonal --linear-solver gmres with
+# --mechanical-option line_search=armijo gives the DEV-051 block.
+solver:
+  time:
+    total: 3.0
+    n_steps: 120
+    dt: 0.025
+    cutback:
+      enabled: true
+      factor: 0.5
+      max_cuts: 3
+  mechanical:
+    type: newton_krylov
+    linear_solver: fgmres
+    preconditioner: hp_multigrid
+    hp_multigrid: {}
+    rtol: 1.0e-10
+    atol: 1.0e-8
+    maxiter: 40
+    line_search: none
+    nk_eta_choice: constant
+    nk_eta_constant: 1.0e-4
+    nk_krylov_maxiter: 2000
+    nk_krylov_restart: 100
+    load_predictor: tangent
+output:
+  directory: results/V02_plastic
+  frequency: 119
+  format: npz
+  fields:
+  - displacement
+  - peeq
+optimization:
+  ti_type: f64

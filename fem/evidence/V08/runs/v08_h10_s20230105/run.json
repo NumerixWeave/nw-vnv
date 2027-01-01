@@ -1,0 +1,24 @@
+{
+  "name": "v08_h10_s20230105",
+  "case": "V08",
+  "command": "python tools/run_v08.py --deck quick --h 10e-6 --seed 20230105 --yield-field-cell 25e-6 --backend cuda --root out/v08_h10_s20230105",
+  "build_command": null,
+  "exit_codes": {
+    "build": 0,
+    "driver": 0,
+    "evaluate": 0
+  },
+  "wall_s": 1858.058,
+  "start_time": "2026-12-30T20:22:13+00:00",
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "packages": {
+    "nw-capabilities": "0.3.0",
+    "nw-engine": "0.2.0",
+    "nw-ticonstit": "0.20.0",
+    "nw-tidist": "0.2.0",
+    "nw-tifem": "0.9.0",
+    "nw-tiprpo": "0.7.0",
+    "nw-tisolvers": "0.5.0"
+  },
+  "engine_commit": "c56ab4f88aba8173103f861ed7795a9ef5f0b5bb"
+}

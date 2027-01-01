@@ -1,0 +1,107 @@
+# PROPOSED. Demo 04b with the rate-tangent GTN route (newton_sbar corrector) that the demo
+# ships; the implicit return is run with tools/run_v04.py --route implicit. Supply the matching
+# quarter-bar mesh (tools/mesh_v04.py). The ramp end is in m and is not scaled by scale_factor.
+# Adapted from NumerixWeave. See README.md and matching case for prerequisites.
+name: V04
+mesh:
+  file: meshes/round_bar_quarter.inp
+  element_type: hex8
+  dim: 3
+  scale_factor: 0.001
+physics:
+  mechanics:
+    enabled: true
+    formulation: total_lagrangian
+    analysis_type: quasi_static
+  damage:
+    enabled: true
+    model: gtn
+materials:
+- id: 0
+  regions:
+  - 0
+  type: VoceHardening
+  Elastic:
+    E: 210.0e9
+    nu: 0.3
+    rho: 7800.0
+  Plastic:
+    sigma0: 400.0e6
+    Q_inf: 200.0e6
+    b: 10.0
+    m: 0.0
+    edot0: 1.0
+    alpha: 0.0
+    T_ref: 293.0
+  Thermal:
+    thermal_expansion: 0.0
+    specific_heat: 460.0
+    QT_factor: 0.0
+  GTN:
+    q1: 1.5
+    q2: 1.0
+    fc: 0.15
+    ff: 0.25
+    f_N: 0.04
+    nucleation_strain: 0.3
+    gaussian_width: 0.1
+    initial_void_fraction: 0.0001
+    update_flag: rate_tangent
+    corrector: newton_sbar
+boundary_conditions:
+  dirichlet:
+  - field: displacement
+    region: sym_x
+    components:
+    - x
+    value: 0.0
+  - field: displacement
+    region: sym_y
+    components:
+    - y
+    value: 0.0
+  - field: displacement
+    region: fixed_end
+    components:
+    - z
+    value: 0.0
+  - field: displacement
+    region: loaded_end
+    components:
+    - z
+    value:
+      type: ramp
+      start: 0.0
+      end: 6.0e-05
+      t_start: 0.0
+      t_end: 30.0
+solver:
+  time:
+    total: 30
+    n_steps: 30
+    dt: 1.0
+  mechanical:
+    type: newton_krylov
+    linear_solver: cg
+    preconditioner: diagonal
+    rtol: 1.0e-07
+    atol: 1.0e-09
+    maxiter: 300
+    line_search: armijo
+    armijo_c1: 0.0001
+    armijo_rho: 0.5
+    nk_eta_choice: constant
+    nk_eta_constant: 0.0001
+    nk_krylov_maxiter: 300
+output:
+  directory: results/V04
+  frequency: 29
+  format: npz
+  fields:
+  - displacement
+  - stress
+  - peeq
+  - volfrc
+  - triaxiality
+optimization:
+  ti_type: f64

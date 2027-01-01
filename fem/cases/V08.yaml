@@ -1,0 +1,62 @@
+# Proposed study specification. Use inputs/ for native TiFEM decks.
+schema_version: '1.0'
+id: V08
+title: Expanding cylinder with coupled damage
+benchmark: Demo 26
+claim: capability
+readiness: mesh needed
+status: NOT_RUN
+qualification_authorized: false
+objective: Quantify coupled fracture and the cost of damage subcycling.
+model: Use the SS304L quarter model and the two-stage pressure history. The second pressure is inferred.
+  Keep the two lengths, yield scatter and erosion rule fixed within each comparison.
+parameters:
+  radii_m:
+  - 0.00175
+  - 0.0025
+  pressure_Pa:
+  - 5000000000.0
+  - 1300000000.0
+  lengths_m:
+  - 1.0e-05
+  - 1.0e-05
+  quick_h_m: 2.5e-05
+  production_h_m: 1.0e-05
+  refined_h_m: 5.0e-06
+  seeds:
+  - 20230105
+  - 20230106
+  - 20230107
+  - 20230108
+  - 20230109
+  subcycle_cap: 32
+  mechanical_end_3d_s: 4.0e-06
+study: Use the quick mesh for smoke checks. Compare matched 3D runs with and without subcycling. For refinement
+  map one random field to all meshes. Use at least five paired seeds for distributional comparisons.
+extraction: Track five outer radial velocity records, crossings of 0.5 for each damage field, dissipated
+  energies, eroded mass and energy. Report fragment statistics with the connection rule and symmetry caveat.
+reference: Compare with a time-refined baseline on the same mesh. The coarse bands and inferred load preclude
+  quantitative fragment validation. Require separately resolved length scales for any mesh claim.
+proposed_acceptance:
+  probe_NRMSE_pct_max: 5
+  onset_time_change_pct_max: 5
+  each_damage_energy_change_pct_max: 7
+  damage_decrease_max: 1.0e-08
+prerequisites:
+- Generate the upstream 2D and 3D meshes.
+- Record probes before deletion.
+- Separate solver speed from changes in accepted steps.
+sources:
+  DEM: https://github.com/NumerixWeave/NumerixWeave/tree/ad783d398abeb7d17427821714d3b907a35969ce/examples/fem/demos
+  ZH: https://github.com/NumerixWeave/NumerixWeave/blob/ad783d398abeb7d17427821714d3b907a35969ce/examples/fem/demos/25_zhang2023_plate_impact_spall/README.md
+baseline_commit: ad783d398abeb7d17427821714d3b907a35969ce
+solver_inputs:
+- inputs/V08_quick.yaml
+- inputs/V08_3d.yaml
+- inputs/V08_subcycled.yaml
+results_directory: evidence/V08/{run_id}/
+required_records:
+- manifest.json
+- metrics.csv
+- convergence.csv
+- review.md

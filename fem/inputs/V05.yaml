@@ -1,0 +1,91 @@
+# PROPOSED. Cu-1 pilot, quarter model. tools/run_v05.py writes the mesh (tools/mesh_v05.py, mm) per run
+# and records the initial Gauss-point temperature and the wall work. Adapted from NumerixWeave.
+# See README.md, DEVIATIONS.md and the matching case for prerequisites.
+name: V05
+mesh:
+  file: meshes/V05.inp
+  element_type: hex8
+  dim: 3
+  scale_factor: 0.001
+  integration: full
+physics:
+  mechanics:
+    enabled: true
+    formulation: total_lagrangian
+    analysis_type: explicit_dynamic
+    geometric_stiffness: false
+  thermal:
+    enabled: false
+    initial_temperature: 298.0
+materials:
+- id: 0
+  regions:
+  - 0
+  type: JohnsonCook
+  Elastic:
+    E: 124.0e9
+    nu: 0.34
+    rho: 8960.0
+  Plastic:
+    A: 90.0e6
+    B: 292.0e6
+    n: 0.31
+    C: 0.025
+    m: 1.09
+    edot0: 1.0
+    T_ref: 293.0
+    T_melt: 1356.0
+  Thermal:
+    thermal_expansion: 1.65e-05
+    specific_heat: 385.0
+    QT_factor: 0.9
+boundary_conditions:
+  initial_velocity:
+  - region: all
+    components:
+    - z
+    value: -210.0
+  dirichlet:
+  - field: velocity
+    region: impact_face
+    components:
+    - z
+    value:
+      type: cosine_ramp
+      start: -210.0
+      end: 0.0
+      t_start: 0.0
+      t_end: 5.0e-07
+    after_ramp: contact
+  - field: displacement
+    region: sym_x
+    components:
+    - x
+    value: 0.0
+  - field: displacement
+    region: sym_y
+    components:
+    - y
+    value: 0.0
+solver:
+  time:
+    total: 0.0001
+    dt: auto
+    cfl_factor: 0.6
+    integrator:
+      type: central_difference
+  mechanical:
+    type: explicit_central_diff
+output:
+  directory: results/V05
+  mode: time_interval
+  time_interval: 5.0e-06
+  format: npz
+  fields:
+  - displacement
+  - velocity
+  - stress
+  - peeq
+  - temperature
+optimization:
+  ti_type: f64

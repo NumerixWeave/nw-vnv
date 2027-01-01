@@ -1,0 +1,56 @@
+# Proposed study specification. Use inputs/ for native TiFEM decks.
+schema_version: '1.0'
+id: V03
+title: Longitudinal pulse and reflection
+benchmark: One-dimensional wave solution
+claim: verification
+readiness: pilot
+status: NOT_RUN
+qualification_authorized: false
+objective: Verify the dynamic update independently of plasticity or damage.
+model: Suppress transverse motion in a 1 m bar. Drive one end with v=sin²(πt/40 μs) m/s for 40 μs and hold
+  zero velocity thereafter. Leave the far end free.
+parameters:
+  E_Pa: 210000000000.0
+  nu: 0.3
+  rho_kg_m3: 7800
+  length_m: 1
+  width_m: 0.01
+  c_m_s: 6020.183016345588
+  peak_time_s: 0.00018610790689998436
+  peak_m_s: 2
+  nz:
+  - 100
+  - 200
+  - 400
+  - 800
+  dt_s:
+  - 2.5e-07
+  - 1.25e-07
+  - 6.25e-08
+  stop_s: 0.00035
+study: Compare central difference and average-acceleration Newmark. Refine space and time independently.
+  Halve the waveform table spacing as a third check. Add a fixed-end reflection variant.
+extraction: Record midspan and far-face velocity each step. Interpolate peak time. Verify the sign and amplitude
+  of the reflected pulse. Check energy after the drive with time-aligned velocity and displacement.
+reference: For constrained strain c²=E(1−ν)/[ρ(1+ν)(1−2ν)]. At the free face the first peak occurs at L/c+20
+  μs and reaches twice the incident amplitude.
+proposed_acceptance:
+  peak_time_error_pct_max: 0.5
+  amplitude_error_pct_max: 2
+  post_drive_energy_drift_pct_max: 0.5
+prerequisites:
+- Check that prescribed velocities are honored and that output sampling resolves the peak.
+- For temporal order use an independently resolved spatial mesh.
+sources:
+  NW: https://github.com/NumerixWeave/NumerixWeave/blob/ad783d398abeb7d17427821714d3b907a35969ce/apps/tifem/src/tifem/Sim_managers/config/schema.py
+  FEM: https://github.com/NumerixWeave/NumerixWeave/blob/ad783d398abeb7d17427821714d3b907a35969ce/docs/apps/tifem/document.md
+baseline_commit: ad783d398abeb7d17427821714d3b907a35969ce
+solver_inputs:
+- inputs/V03.yaml
+results_directory: evidence/V03/{run_id}/
+required_records:
+- manifest.json
+- metrics.csv
+- convergence.csv
+- review.md

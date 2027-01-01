@@ -1,0 +1,61 @@
+# Proposed study specification. Use inputs/ for native TiFEM decks.
+schema_version: '1.0'
+id: V06c
+title: Mixed-mode bending
+benchmark: MMB cohesive test
+claim: verification
+readiness: design
+status: NOT_RUN
+qualification_authorized: false
+objective: Separate cohesive work from structural compliance and crack-initiation error.
+model: Apply a calibrated lever-equivalent opening and bending load combination. Control the measured energy
+  mix at the advancing front and record fixture reactions.
+parameters:
+  proposed_dimensions_m:
+    arm_thickness: 0.002
+    width: 0.02
+    span_or_length: 0.12
+    initial_crack: 0.04
+  E_Pa: 200000000000.0
+  nu: 0.3
+  GIc_J_m2: 280
+  GIIc_J_m2: 800
+  bk_eta: 1.45
+  sigma_n_Pa: 30000000.0
+  sigma_s_Pa: 60000000.0
+  K_N_m3: 100000000000000.0
+  mode_fractions:
+  - 0.25
+  - 0.5
+  - 0.75
+  dx_m:
+  - 0.0005
+  - 0.00025
+  - 0.000125
+study: Use identical elastic arms with an initially unbonded segment. Refine along the front until the measured
+  active zone spans at least five elements. Halve increments separately. Vary interface stiffness and document
+  conditioning.
+extraction: Integrate local traction against relative separation for fully separated area. Record global
+  force, opening, crack length and onset. Use full-width equivalents for symmetry.
+reference: Compare with the BK law Gc=GIc+(GIIc−GIc)m^η for m=GII/(GI+GII). Check pure-mode endpoints first.
+proposed_acceptance:
+  work_error_pct_max: 2
+  compliance_error_pct_max: 5
+  resolved_peak_change_pct_max: 3
+  min_process_zone_elements: 5
+prerequisites:
+- Generate cohesive connectivity and specimen fixtures.
+- Validate mode decomposition, load-line geometry and crack-face contact where applicable.
+- Treat beam theory as an asymptotic check.
+sources:
+  COH: https://github.com/NumerixWeave/NumerixWeave/blob/ad783d398abeb7d17427821714d3b907a35969ce/apps/tifem/tests/e2e/test_cohesive_dcb_mmb.py
+  DEM: https://github.com/NumerixWeave/NumerixWeave/tree/ad783d398abeb7d17427821714d3b907a35969ce/examples/fem/demos
+baseline_commit: ad783d398abeb7d17427821714d3b907a35969ce
+solver_inputs:
+- inputs/V06c.yaml
+results_directory: evidence/V06c/{run_id}/
+required_records:
+- manifest.json
+- metrics.csv
+- convergence.csv
+- review.md

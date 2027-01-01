@@ -1,0 +1,53 @@
+# Proposed study specification. Use inputs/ for native TiFEM decks.
+schema_version: '1.0'
+id: N10
+title: Curved cantilever with large rotation
+benchmark: 3DNLG-5 adaptation
+claim: adaptation
+readiness: design
+status: NOT_RUN
+qualification_authorized: false
+objective: Test the interaction of bending, extension and twist under large displacement.
+model: Clamp the root cross-section. Apply the prescribed transverse end load in its specified frame. Distribute
+  it with the correct resultant and moment. Model the curved member with solids.
+parameters:
+  elements:
+  - hex20
+  - hex8
+  arc_counts:
+  - 16
+  - 32
+  - 64
+  load_steps:
+  - 20
+  - 40
+  - 80
+  target_table: null
+study: Refine around the arc and across the section. Repeat with smaller load steps and a second element
+  family. Compare only after bounding the 3D versus beam discrepancy.
+extraction: Record tip centroid coordinates and reactions at all reference stages. Also check tangent consistency
+  on smooth load steps.
+reference: 'The benchmark is NAFEMS 3DNLG-5, published in R0024. Its reference was computed with Abaqus
+  (B32 beams at Pz = 3000: tip displacements -25.06, -47.70, 68.46 mm), so this is a code-to-code
+  comparison, not an independent target. A solid reconstruction is also a model comparison. Preserve
+  both distinctions in the release table.'
+proposed_acceptance:
+  tip_curve_error_pct_max: 3
+  finest_pair_change_pct_max: 1
+prerequisites:
+- Confirm load frame, section dimensions and staged targets.
+- Establish a model-form allowance before interpreting discrepancies.
+sources:
+  R24: https://www.nafems.org/publications/resource_center/r0024/
+  MAP: https://www.nafems.org/publications/code-verification/optistruct-code-verification/
+  NLG5: https://abaqus.uclouvain.be/English/SIMACAEBMKRefMap/simabmk-c-3dnlg5.htm
+  GEO: https://www.nafems.org/publications/glossaryofbenchmarks/nonlinear/geometric/
+baseline_commit: ad783d398abeb7d17427821714d3b907a35969ce
+solver_inputs:
+- inputs/N10.yaml
+results_directory: evidence/N10/{run_id}/
+required_records:
+- manifest.json
+- metrics.csv
+- convergence.csv
+- review.md

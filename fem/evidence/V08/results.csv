@@ -1,0 +1,91 @@
+run,quantity,variant,position,reference,observed,units,error,error_metric,limit,inside
+v08_h10_s20230105,damage_decrease,spall:probe,all nodes,0.0,0.0,1,0.0,abs,1e-08,true
+v08_h10_s20230105,damage_decrease,shear:probe,all nodes,0.0,0.0,1,0.0,abs,1e-08,true
+v08_h10_s20230105,damage_decrease,spall:written_steps,all nodes,0.0,0.0,1,0.0,abs,1e-08,true
+v08_h10_s20230105,damage_decrease,shear:written_steps,all nodes,0.0,0.0,1,0.0,abs,1e-08,true
+v08_h10_s20230105_sub,damage_decrease,spall:probe,all nodes,0.0,0.0,1,0.0,abs,1e-08,true
+v08_h10_s20230105_sub,damage_decrease,shear:probe,all nodes,0.0,0.0,1,0.0,abs,1e-08,true
+v08_h10_s20230105_sub,damage_decrease,spall:written_steps,all nodes,0.0,0.0,1,0.0,abs,1e-08,true
+v08_h10_s20230105_sub,damage_decrease,shear:written_steps,all nodes,0.0,0.0,1,0.0,abs,1e-08,true
+v08_h10_s20230106,damage_decrease,spall:probe,all nodes,0.0,0.0,1,0.0,abs,1e-08,true
+v08_h10_s20230106,damage_decrease,shear:probe,all nodes,0.0,0.0,1,0.0,abs,1e-08,true
+v08_h10_s20230106,damage_decrease,spall:written_steps,all nodes,0.0,0.0,1,0.0,abs,1e-08,true
+v08_h10_s20230106,damage_decrease,shear:written_steps,all nodes,0.0,0.0,1,0.0,abs,1e-08,true
+v08_h10_s20230106_sub,damage_decrease,spall:probe,all nodes,0.0,0.0,1,0.0,abs,1e-08,true
+v08_h10_s20230106_sub,damage_decrease,shear:probe,all nodes,0.0,0.0,1,0.0,abs,1e-08,true
+v08_h10_s20230106_sub,damage_decrease,spall:written_steps,all nodes,0.0,0.0,1,0.0,abs,1e-08,true
+v08_h10_s20230106_sub,damage_decrease,shear:written_steps,all nodes,0.0,0.0,1,0.0,abs,1e-08,true
+v08_h10_s20230107,damage_decrease,spall:probe,all nodes,0.0,0.0,1,0.0,abs,1e-08,true
+v08_h10_s20230107,damage_decrease,shear:probe,all nodes,0.0,0.0,1,0.0,abs,1e-08,true
+v08_h10_s20230107,damage_decrease,spall:written_steps,all nodes,0.0,0.0,1,0.0,abs,1e-08,true
+v08_h10_s20230107,damage_decrease,shear:written_steps,all nodes,0.0,0.0,1,0.0,abs,1e-08,true
+v08_h10_s20230107_sub,damage_decrease,spall:probe,all nodes,0.0,0.0,1,0.0,abs,1e-08,true
+v08_h10_s20230107_sub,damage_decrease,shear:probe,all nodes,0.0,0.0,1,0.0,abs,1e-08,true
+v08_h10_s20230107_sub,damage_decrease,spall:written_steps,all nodes,0.0,0.0,1,0.0,abs,1e-08,true
+v08_h10_s20230107_sub,damage_decrease,shear:written_steps,all nodes,0.0,0.0,1,0.0,abs,1e-08,true
+v08_h10_s20230108,damage_decrease,spall:probe,all nodes,0.0,0.0,1,0.0,abs,1e-08,true
+v08_h10_s20230108,damage_decrease,shear:probe,all nodes,0.0,0.0,1,0.0,abs,1e-08,true
+v08_h10_s20230108,damage_decrease,spall:written_steps,all nodes,0.0,0.0,1,0.0,abs,1e-08,true
+v08_h10_s20230108,damage_decrease,shear:written_steps,all nodes,0.0,0.0,1,0.0,abs,1e-08,true
+v08_h10_s20230108_sub,damage_decrease,spall:probe,all nodes,0.0,0.0,1,0.0,abs,1e-08,true
+v08_h10_s20230108_sub,damage_decrease,shear:probe,all nodes,0.0,0.0,1,0.0,abs,1e-08,true
+v08_h10_s20230108_sub,damage_decrease,spall:written_steps,all nodes,0.0,0.0,1,0.0,abs,1e-08,true
+v08_h10_s20230108_sub,damage_decrease,shear:written_steps,all nodes,0.0,0.0,1,0.0,abs,1e-08,true
+v08_h10_s20230109,damage_decrease,spall:probe,all nodes,0.0,0.0,1,0.0,abs,1e-08,true
+v08_h10_s20230109,damage_decrease,shear:probe,all nodes,0.0,0.0,1,0.0,abs,1e-08,true
+v08_h10_s20230109,damage_decrease,spall:written_steps,all nodes,0.0,0.0,1,0.0,abs,1e-08,true
+v08_h10_s20230109,damage_decrease,shear:written_steps,all nodes,0.0,0.0,1,0.0,abs,1e-08,true
+v08_h10_s20230109_sub,damage_decrease,spall:probe,all nodes,0.0,0.0,1,0.0,abs,1e-08,true
+v08_h10_s20230109_sub,damage_decrease,shear:probe,all nodes,0.0,0.0,1,0.0,abs,1e-08,true
+v08_h10_s20230109_sub,damage_decrease,spall:written_steps,all nodes,0.0,0.0,1,0.0,abs,1e-08,true
+v08_h10_s20230109_sub,damage_decrease,shear:written_steps,all nodes,0.0,0.0,1,0.0,abs,1e-08,true
+v08_h10_s20230105_sub|v08_h10_s20230105,probe_velocity_nrmse,before_first_erosion,outer probe 0,0.0,0.4111668285967688,%,0.4111668285967688,nrmse_pct,5.0,true
+v08_h10_s20230105_sub|v08_h10_s20230105,probe_velocity_nrmse,before_first_erosion,outer probe 1,0.0,0.6027354525518617,%,0.6027354525518617,nrmse_pct,5.0,true
+v08_h10_s20230105_sub|v08_h10_s20230105,probe_velocity_nrmse,before_first_erosion,outer probe 2,0.0,0.4965018332296578,%,0.4965018332296578,nrmse_pct,5.0,true
+v08_h10_s20230105_sub|v08_h10_s20230105,probe_velocity_nrmse,before_first_erosion,outer probe 3,0.0,0.5989138180902538,%,0.5989138180902538,nrmse_pct,5.0,true
+v08_h10_s20230105_sub|v08_h10_s20230105,probe_velocity_nrmse,before_first_erosion,outer probe 4,0.0,0.7839254959956209,%,0.7839254959956209,nrmse_pct,5.0,true
+v08_h10_s20230105_sub|v08_h10_s20230105,probe_velocity_nrmse,before_first_erosion,largest over the five probes,0.0,0.7839254959956209,%,0.7839254959956209,nrmse_pct,5.0,true
+v08_h10_s20230105_sub|v08_h10_s20230105,onset_time_change,spall,,2.562787174170068e-07,2.562787174170036e-07,s,1.2394215111647975e-12,scalar_pct,5.0,true
+v08_h10_s20230105_sub|v08_h10_s20230105,onset_time_change,shear,,1.9463387508817622e-06,1.9462230974489287e-06,s,0.005942101948140357,scalar_pct,5.0,true
+v08_h10_s20230105_sub|v08_h10_s20230105,damage_energy_change,spall,,0.0001132865569359146,0.00011299313889438171,J,0.2590051719012625,scalar_pct,7.0,true
+v08_h10_s20230105_sub|v08_h10_s20230105,damage_energy_change,shear,,0.0017163914648509057,0.0017382817620550676,J,1.2753674002954503,scalar_pct,7.0,true
+v08_h10_s20230106_sub|v08_h10_s20230106,probe_velocity_nrmse,before_first_erosion,outer probe 0,0.0,0.2263422657759408,%,0.2263422657759408,nrmse_pct,5.0,true
+v08_h10_s20230106_sub|v08_h10_s20230106,probe_velocity_nrmse,before_first_erosion,outer probe 1,0.0,0.5407059431557776,%,0.5407059431557776,nrmse_pct,5.0,true
+v08_h10_s20230106_sub|v08_h10_s20230106,probe_velocity_nrmse,before_first_erosion,outer probe 2,0.0,0.35778453728500875,%,0.35778453728500875,nrmse_pct,5.0,true
+v08_h10_s20230106_sub|v08_h10_s20230106,probe_velocity_nrmse,before_first_erosion,outer probe 3,0.0,0.3126080753947308,%,0.3126080753947308,nrmse_pct,5.0,true
+v08_h10_s20230106_sub|v08_h10_s20230106,probe_velocity_nrmse,before_first_erosion,outer probe 4,0.0,0.2993342920677337,%,0.2993342920677337,nrmse_pct,5.0,true
+v08_h10_s20230106_sub|v08_h10_s20230106,probe_velocity_nrmse,before_first_erosion,largest over the five probes,0.0,0.5407059431557776,%,0.5407059431557776,nrmse_pct,5.0,true
+v08_h10_s20230106_sub|v08_h10_s20230106,onset_time_change,spall,,2.5597133408959163e-07,2.5597133408958787e-07,s,1.4684100142734676e-12,scalar_pct,5.0,true
+v08_h10_s20230106_sub|v08_h10_s20230106,onset_time_change,shear,,1.7813686795555994e-06,1.7828621143250444e-06,s,0.08383636619329816,scalar_pct,5.0,true
+v08_h10_s20230106_sub|v08_h10_s20230106,damage_energy_change,spall,,9.491632582761418e-05,9.483973713759747e-05,J,0.08069074455727834,scalar_pct,7.0,true
+v08_h10_s20230106_sub|v08_h10_s20230106,damage_energy_change,shear,,0.0017174728338731674,0.001732621990609918,J,0.8820609233502078,scalar_pct,7.0,true
+v08_h10_s20230107_sub|v08_h10_s20230107,probe_velocity_nrmse,before_first_erosion,outer probe 0,0.0,0.685837649174012,%,0.685837649174012,nrmse_pct,5.0,true
+v08_h10_s20230107_sub|v08_h10_s20230107,probe_velocity_nrmse,before_first_erosion,outer probe 1,0.0,0.7689100191796294,%,0.7689100191796294,nrmse_pct,5.0,true
+v08_h10_s20230107_sub|v08_h10_s20230107,probe_velocity_nrmse,before_first_erosion,outer probe 2,0.0,0.37030677832788345,%,0.37030677832788345,nrmse_pct,5.0,true
+v08_h10_s20230107_sub|v08_h10_s20230107,probe_velocity_nrmse,before_first_erosion,outer probe 3,0.0,0.4920829555975224,%,0.4920829555975224,nrmse_pct,5.0,true
+v08_h10_s20230107_sub|v08_h10_s20230107,probe_velocity_nrmse,before_first_erosion,outer probe 4,0.0,0.6135655299012647,%,0.6135655299012647,nrmse_pct,5.0,true
+v08_h10_s20230107_sub|v08_h10_s20230107,probe_velocity_nrmse,before_first_erosion,largest over the five probes,0.0,0.7689100191796294,%,0.7689100191796294,nrmse_pct,5.0,true
+v08_h10_s20230107_sub|v08_h10_s20230107,onset_time_change,spall,,2.5595886754761727e-07,2.559588675476158e-07,s,5.79119478022876e-13,scalar_pct,5.0,true
+v08_h10_s20230107_sub|v08_h10_s20230107,onset_time_change,shear,,1.8558780402122506e-06,1.8557449945245125e-06,s,0.007168880974686146,scalar_pct,5.0,true
+v08_h10_s20230107_sub|v08_h10_s20230107,damage_energy_change,spall,,0.00011311824846122171,0.00011370477284021,J,0.5185055346656545,scalar_pct,7.0,true
+v08_h10_s20230107_sub|v08_h10_s20230107,damage_energy_change,shear,,0.002012730496770668,0.0020239208740553513,J,0.555979913984404,scalar_pct,7.0,true
+v08_h10_s20230108_sub|v08_h10_s20230108,probe_velocity_nrmse,before_first_erosion,outer probe 0,0.0,0.10220613989275536,%,0.10220613989275536,nrmse_pct,5.0,true
+v08_h10_s20230108_sub|v08_h10_s20230108,probe_velocity_nrmse,before_first_erosion,outer probe 1,0.0,0.3885551461789337,%,0.3885551461789337,nrmse_pct,5.0,true
+v08_h10_s20230108_sub|v08_h10_s20230108,probe_velocity_nrmse,before_first_erosion,outer probe 2,0.0,0.29865347252122515,%,0.29865347252122515,nrmse_pct,5.0,true
+v08_h10_s20230108_sub|v08_h10_s20230108,probe_velocity_nrmse,before_first_erosion,outer probe 3,0.0,0.43010004904601723,%,0.43010004904601723,nrmse_pct,5.0,true
+v08_h10_s20230108_sub|v08_h10_s20230108,probe_velocity_nrmse,before_first_erosion,outer probe 4,0.0,0.4290198886591666,%,0.4290198886591666,nrmse_pct,5.0,true
+v08_h10_s20230108_sub|v08_h10_s20230108,probe_velocity_nrmse,before_first_erosion,largest over the five probes,0.0,0.43010004904601723,%,0.43010004904601723,nrmse_pct,5.0,true
+v08_h10_s20230108_sub|v08_h10_s20230108,onset_time_change,spall,,2.554800408578329e-07,2.5548004085783245e-07,s,1.6577282209799888e-13,scalar_pct,5.0,true
+v08_h10_s20230108_sub|v08_h10_s20230108,onset_time_change,shear,,1.9501652539630392e-06,1.9502241347370267e-06,s,0.0030192710011547287,scalar_pct,5.0,true
+v08_h10_s20230108_sub|v08_h10_s20230108,damage_energy_change,spall,,0.00012008098649951401,0.00012029505468626725,J,0.17826984353938669,scalar_pct,7.0,true
+v08_h10_s20230108_sub|v08_h10_s20230108,damage_energy_change,shear,,0.0017182808254092043,0.0017329708926923254,J,0.8549281971777027,scalar_pct,7.0,true
+v08_h10_s20230109_sub|v08_h10_s20230109,probe_velocity_nrmse,before_first_erosion,outer probe 0,0.0,0.346421670929848,%,0.346421670929848,nrmse_pct,5.0,true
+v08_h10_s20230109_sub|v08_h10_s20230109,probe_velocity_nrmse,before_first_erosion,outer probe 1,0.0,0.18555832989532736,%,0.18555832989532736,nrmse_pct,5.0,true
+v08_h10_s20230109_sub|v08_h10_s20230109,probe_velocity_nrmse,before_first_erosion,outer probe 2,0.0,0.2166990506112687,%,0.2166990506112687,nrmse_pct,5.0,true
+v08_h10_s20230109_sub|v08_h10_s20230109,probe_velocity_nrmse,before_first_erosion,outer probe 3,0.0,0.9105834062536718,%,0.9105834062536718,nrmse_pct,5.0,true
+v08_h10_s20230109_sub|v08_h10_s20230109,probe_velocity_nrmse,before_first_erosion,outer probe 4,0.0,0.7766311471149723,%,0.7766311471149723,nrmse_pct,5.0,true
+v08_h10_s20230109_sub|v08_h10_s20230109,probe_velocity_nrmse,before_first_erosion,largest over the five probes,0.0,0.9105834062536718,%,0.9105834062536718,nrmse_pct,5.0,true
+v08_h10_s20230109_sub|v08_h10_s20230109,onset_time_change,spall,,2.5583432872457455e-07,2.558343287245744e-07,s,6.207872039766872e-14,scalar_pct,5.0,true
+v08_h10_s20230109_sub|v08_h10_s20230109,onset_time_change,shear,,1.8980168153825133e-06,1.8993010015887342e-06,s,0.06765936928551773,scalar_pct,5.0,true
+v08_h10_s20230109_sub|v08_h10_s20230109,damage_energy_change,spall,,0.00012796248965921462,0.0001266689850096149,J,1.0108467356680415,scalar_pct,7.0,true
+v08_h10_s20230109_sub|v08_h10_s20230109,damage_energy_change,shear,,0.0019176853647944285,0.0019278857961841248,J,0.5319137110268192,scalar_pct,7.0,true

@@ -1,0 +1,112 @@
+name: V07
+mesh:
+  file: runs/V07/cuda-20261230T181559009257Z/mesh_h4um.inp
+  element_type: hex8
+  dim: 3
+  scale_factor: 1.0
+physics:
+  mechanics:
+    enabled: true
+    formulation: total_lagrangian
+    analysis_type: explicit_dynamic
+    geometric_stiffness: false
+  damage:
+    enabled: true
+    model: phase_field
+    coupling: staggered
+    pf_type: spall
+    solver_approach: explicit
+    pf_viscosity: 3.33e-09
+materials:
+- id: 0
+  regions:
+  - 0
+  type: JohnsonCook
+  Physical:
+    rho: 8924.0
+    cp: 385.0
+    taylor_quinney: 0.9
+  Elastic:
+    E: 125.5e9
+    nu: 0.347
+  Plastic:
+    A: 0.23e9
+    B: 0.0
+    n: 1.0
+    C: 0.0
+    m: 1.0
+    edot0: 1.0
+    T_ref: 293.0
+    T_melt: 1.0e12
+  EOS:
+    eos_type: Gruneisen
+    C0: 3910.0
+    S1: 1.51
+    gamma0: 2.0
+    a: 0.0
+  PF_model:
+    pf_type: spall
+    params:
+      model: zhang_spall_pfczm
+      Gf: 4500.0
+      ft: 1.3e9
+      b: 8.2e-06
+      volumetric_tangent: eos
+      kappa: 0.0
+      eta_d: 0.0
+      drive:
+        elastic: true
+        eos_energy: full
+boundary_conditions:
+  initial_velocity:
+  - region: flyer
+    components:
+    - z
+    value: 246.0
+  - region: interface
+    components:
+    - z
+    value: 123.0
+  dirichlet:
+  - field: displacement
+    region: x_min
+    components:
+    - x
+    value: 0.0
+  - field: displacement
+    region: x_max
+    components:
+    - x
+    value: 0.0
+  - field: displacement
+    region: y_min
+    components:
+    - y
+    value: 0.0
+  - field: displacement
+    region: y_max
+    components:
+    - y
+    value: 0.0
+solver:
+  time:
+    total: 1.0e-06
+    dt: auto
+    cfl_factor: 0.6
+    integrator:
+      type: central_difference
+  mechanical:
+    type: explicit_central_diff
+output:
+  directory: runs/V07/cuda-20261230T181559009257Z/results
+  mode: time_interval
+  time_interval: 2.5e-08
+  format: npz
+  fields:
+  - displacement
+  - velocity
+  - stress
+  - phase_field
+  - peeq
+optimization:
+  ti_type: f64

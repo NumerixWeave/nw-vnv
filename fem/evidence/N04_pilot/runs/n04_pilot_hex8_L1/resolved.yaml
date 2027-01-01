@@ -1,0 +1,84 @@
+name: N04_pilot
+mesh:
+  file: meshes/N04.inp
+  element_type: hex8
+  dim: 3
+  scale_factor: 1.0
+  integration: full
+physics:
+  mechanics:
+    enabled: true
+    formulation: small_strain
+    analysis_type: quasi_static
+materials:
+- id: 0
+  regions:
+  - 0
+  type: PowerLawSimp
+  Elastic:
+    E: 210000000000.0
+    nu: 0.3
+    rho: 7800.0
+  Thermal:
+    specific_heat: 460.0
+    QT_factor: 0.0
+  Plastic:
+    sigma0: 250000000.0
+    K: 1000000000.0
+    n: 1.0
+boundary_conditions:
+  dirichlet:
+  - field: displacement
+    region: x0
+    value: 0.0
+    components:
+    - x
+  - field: displacement
+    region: y0
+    value: 0.0
+    components:
+    - y
+  - field: displacement
+    region: z0
+    value: 0.0
+    components:
+    - z
+  - field: displacement
+    region: z1
+    value:
+      type: tabular
+      table:
+      - - 0.0
+        - 0.0
+      - - 1.0
+        - 3.0e-05
+      - - 2.0
+        - 0.0
+      - - 3.0
+        - -3.0e-05
+    components:
+    - z
+  loads: []
+solver:
+  time:
+    total: 3.0
+    n_steps: 60
+    dt: 0.05
+  mechanical:
+    type: newton_krylov
+    linear_solver: cg
+    preconditioner: diagonal
+    rtol: 1.0e-09
+    nk_krylov_maxiter: 5000
+    maxiter: 100
+output:
+  directory: runs/N04_pilot/cuda-20261230T181315356236Z/results
+  format: npz
+  frequency: 1
+  fields:
+  - displacement
+  - stress
+  - strain
+  - peeq
+optimization:
+  ti_type: f64

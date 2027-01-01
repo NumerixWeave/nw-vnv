@@ -1,0 +1,8 @@
+run,quantity,variant,position,reference,observed,units,error,error_metric,limit,inside
+n04_pilot_hex8_L1,axial_stress,,"turning point 1, strain 0.003",251800947.86729857,251800947.86734343,Pa,1.756264441262677e-11,peak_normalized_pct,0.5,true
+n04_pilot_hex8_L1,peeq,,"turning point 1, strain 0.003",0.0018009478672985782,0.0018009478672984921,1,8.608565249534905e-17,abs,1e-05,true
+n04_pilot_hex8_L1,axial_stress,,"turning point 2, strain 0.0",-252399991.0154758,-252399991.01853907,Pa,1.199464430960967e-09,peak_normalized_pct,0.5,true
+n04_pilot_hex8_L1,peeq,,"turning point 2, strain 0.0",0.002399991015475843,0.002399991015469856,1,5.9869643964649555e-15,abs,1e-05,true
+n04_pilot_hex8_L1,axial_stress,,"turning point 3, strain -0.003",-255385773.00599715,-255385773.00599706,Pa,3.5008593513541736e-14,peak_normalized_pct,0.5,true
+n04_pilot_hex8_L1,peeq,,"turning point 3, strain -0.003",0.00538577300599717,0.005385773005996989,1,1.8041124150158794e-16,abs,1e-05,true
+n04_pilot_hex8_L1,unloading_slope,,,210000000000.0,210000000000.18045,Pa,8.592878069196428e-11,scalar_pct,0.5,true

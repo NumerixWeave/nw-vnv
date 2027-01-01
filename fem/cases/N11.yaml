@@ -1,0 +1,47 @@
+# Proposed study specification. Use inputs/ for native TiFEM decks.
+schema_version: '1.0'
+id: N11
+title: Rounded punch with friction
+benchmark: R0094/2
+claim: verification
+readiness: deferred
+status: NOT_RUN
+qualification_authorized: false
+objective: Assess normal pressure and the stick–slip transition.
+model: Resolve the rounded edge and reproduce the prescribed normal and tangential loading stages.
+parameters:
+  surface_refinement:
+  - 1
+  - 2
+  - 4
+  step_ratios:
+  - 1
+  - 0.5
+  - 0.25
+  friction_coefficient: null
+  authority_table: null
+study: Refine both contacting surfaces and halve load increments. Vary enforcement parameters independently
+  and record penetration and contact work.
+extraction: Compare force, indentation, contact width and tangential traction at the specified stations.
+reference: 'R0094 gives reference curves only, computed with Abaqus and MARC with a stated high
+  uncertainty. The limits are code-to-code curve comparisons. Freeze the geometry, reference paths and
+  comparison stations before scheduling this case.'
+proposed_acceptance:
+  force_error_pct_max: 5
+  contact_extent_error_pct_max: 5
+  penetration_over_local_h_max: 0.01
+prerequisites:
+- Curved surface contact with friction and verified stick–slip evolution.
+- Obtain case data and verify the contact implementation. A planar wall is insufficient.
+sources:
+  R94: https://www.nafems.org/publications/resource_center/r0094/
+  MAP: https://www.nafems.org/publications/code-verification/optistruct-code-verification/
+  PUNCH: https://code-aster.org/doc/v15/man_v/v6/v6.01.122.pdf
+baseline_commit: ad783d398abeb7d17427821714d3b907a35969ce
+solver_inputs: []
+results_directory: evidence/N11/{run_id}/
+required_records:
+- manifest.json
+- metrics.csv
+- convergence.csv
+- review.md

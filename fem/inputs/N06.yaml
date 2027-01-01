@@ -1,0 +1,131 @@
+# PROPOSED. Wrapped thick cylinder, NAFEMS R0031 test 2 (N06): isotropic liner and bonded hoop
+# winding, internal pressure, optionally a uniform temperature rise. Quarter cylinder, one element
+# layer of height h, small strain, linear.
+# tools/run_n06.py writes the mesh (tools/mesh_n06.py) and sets mesh.file, mesh.element_type,
+# the top-plane displacement, the nodal loads and output.directory in the run's resolved.yaml.
+# Material: one Elastic.model 'field' card. C_voigt (the liner stiffness, Pa) is only the initial
+# uniform fill; the driver fills every (element, Gauss point) with the liner stiffness or the wrap
+# stiffness rotated to the local hoop direction before the solve. Run without the driver, the whole
+# body is the liner material and carries no load.
+# Axial restraint: bottom held at u_z = 0; the top plane at u_z = 0 in step 1 and at u_z = delta in
+# step 2 (delta = 1e-3 h). The extraction combines the two steps into the zero-axial-force state.
+# Loads: the pressure as consistent nodal forces on the bore, plus with heating the nodal forces of
+# the thermal strain (the solver applies no thermal strain). See cases/N06.yaml and DEVIATIONS.md.
+# SI units.
+name: N06
+mesh:
+  file: meshes/N06.inp
+  element_type: hex8
+  dim: 3
+  scale_factor: 1.0
+  integration: full
+physics:
+  mechanics:
+    enabled: true
+    formulation: small_strain
+    analysis_type: quasi_static
+materials:
+- id: 0
+  regions:
+  - 0
+  type: Elastic
+  Elastic:
+    model: field
+    C_voigt:
+    - - 282692307692.30774
+      - 121153846153.84616
+      - 121153846153.84619
+      - 0.0
+      - 0.0
+      - 0.0
+    - - 121153846153.84616
+      - 282692307692.30774
+      - 121153846153.84619
+      - 0.0
+      - 0.0
+      - 0.0
+    - - 121153846153.84619
+      - 121153846153.84619
+      - 282692307692.30774
+      - 0.0
+      - 0.0
+      - 0.0
+    - - 0.0
+      - 0.0
+      - 0.0
+      - 80769230769.23077
+      - 0.0
+      - 0.0
+    - - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 80769230769.23077
+      - 0.0
+    - - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 80769230769.23077
+    rho: 7800.0
+boundary_conditions:
+  dirichlet:
+  - field: displacement
+    region: plane_x
+    value: 0.0
+    components:
+    - x
+  - field: displacement
+    region: plane_y
+    value: 0.0
+    components:
+    - y
+  - field: displacement
+    region: bottom
+    value: 0.0
+    components:
+    - z
+  - field: displacement
+    region: top
+    value:
+      type: tabular
+      table:
+      - - 0.0
+        - 0.0
+      - - 1.0
+        - 0.0
+      - - 2.0
+        - 1.0e-06
+    components:
+    - z
+  loads: []
+solver:
+  time:
+    total: 2.0
+    n_steps: 2
+    dt: 1.0
+  mechanical:
+    type: newton_krylov
+    linear_solver: cg
+    preconditioner: diagonal
+    rtol: 1.0e-10
+    atol: 1.0e-12
+    maxiter: 10
+    line_search: none
+    nk_eta_choice: constant
+    # In double precision the relative residual of the pressure load cannot fall below about 2e-12 to
+    # 2e-11 with 20-node bricks. A tolerance below that runs CG into its iteration cap, and Newton can
+    # then diverge.
+    nk_eta_constant: 1.0e-8
+    nk_krylov_maxiter: 20000
+output:
+  directory: results/N06
+  format: npz
+  frequency: 1
+  fields:
+  - displacement
+  - stress
+  - strain
+optimization:
+  ti_type: f64

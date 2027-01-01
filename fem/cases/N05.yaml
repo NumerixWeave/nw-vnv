@@ -1,0 +1,59 @@
+# Proposed study specification. Use inputs/ for native TiFEM decks.
+schema_version: '1.0'
+id: N05
+title: Laminated strip in bending
+benchmark: R0031/1
+claim: verification
+readiness: design
+status: NOT_RUN
+qualification_authorized: false
+objective: Measure whether layerwise stress recovery preserves the interlaminar shear signal.
+model: Use the quarter strip, individual plies, symmetry planes and simple support A from the drawing. Distribute
+  the line force at C using consistent edge loads. For small strain rotate the stiffness into global axes
+  before filling the field.
+parameters:
+  line_load_N_m: 10000
+  E1_Pa: 100000000000.0
+  E2_Pa: 5000000000.0
+  G12_Pa: 3000000000.0
+  G13_Pa: 2000000000.0
+  G23_Pa: 2000000000.0
+  nu12: 0.4
+  nu23: 0.3
+  elements_per_ply:
+  - 1
+  - 2
+  - 4
+  - 8
+  targets:
+    sigma_E_Pa: 683900000.0
+    w_E_m: -0.00106
+    tau_D_Pa: -4100000.0
+study: Start with stacked HEX8 and double the through-ply resolution. Refine the span independently. Compare
+  with quadratic bricks. Use the oriented total-Lagrangian model as a separate small-load check.
+extraction: Report bending stress and vertical displacement at E, and shear at D. Keep separate traces on
+  each side of interfaces. Compare equilibrium recovery with direct extrapolation.
+reference: OptiStruct lists 683.9 MPa, −1.06 mm and −4.1 MPa respectively. Reconcile stress locations and
+  the original target definition before scoring.
+proposed_acceptance:
+  deflection_error_pct_max: 3
+  bending_stress_error_pct_max: 5
+  shear_stress_error_pct_max: 8
+prerequisites:
+- Obtain authoritative dimensions, ply order, transverse constants and D/E coordinates.
+- Supply the field-fill driver and consistent line load.
+- 'Freeze the R0031 issue: the Abaqus manual cites February 1995, OptiStruct Hardy 2001.'
+sources:
+  R31: https://www.nafems.org/publications/resource_center/r0031/
+  STRIP: https://2025.help.altair.com/2025.1/hwsolvers/os/topics/solvers/os/nafems_composites_laminated_strip_r.htm
+  FEM: https://github.com/NumerixWeave/NumerixWeave/blob/ad783d398abeb7d17427821714d3b907a35969ce/docs/apps/tifem/document.md
+  STRIPA: https://docs.software.vt.edu/abaqusv2025/English/SIMACAEBMKRefMap/simabmk-c-compositetest1.htm
+baseline_commit: ad783d398abeb7d17427821714d3b907a35969ce
+solver_inputs:
+- inputs/N05.yaml
+results_directory: evidence/N05/{run_id}/
+required_records:
+- manifest.json
+- metrics.csv
+- convergence.csv
+- review.md

@@ -1,0 +1,3912 @@
+name: N01
+mesh:
+  file: meshes/N01.inp
+  element_type: hex20
+  dim: 3
+  scale_factor: 1.0
+physics:
+  mechanics:
+    enabled: true
+    formulation: small_strain
+    analysis_type: quasi_static
+materials:
+- id: 0
+  regions:
+  - 0
+  type: Elastic
+  Elastic:
+    E: 210000000000.0
+    nu: 0.3
+    rho: 7800.0
+boundary_conditions:
+  dirichlet:
+  - field: displacement
+    region: plane_x
+    value: 0.0
+    components:
+    - x
+  - field: displacement
+    region: plane_y
+    value: 0.0
+    components:
+    - y
+  - field: displacement
+    region: outer
+    value: 0.0
+    components:
+    - x
+    - y
+  - field: displacement
+    region: rim
+    value: 0.0
+    components:
+    - z
+  loads:
+  - type: traction
+    region: load_group0
+    value:
+    - 0.0
+    - 0.0
+    - 979.2070221829559
+  - type: traction
+    region: load_group1
+    value:
+    - 0.0
+    - 0.0
+    - 2082.659408006886
+  - type: traction
+    region: load_group2
+    value:
+    - 0.0
+    - 0.0
+    - 2455.4487226481037
+  - type: traction
+    region: load_group3
+    value:
+    - 0.0
+    - 0.0
+    - 2828.2380372893094
+  - type: traction
+    region: load_group4
+    value:
+    - 0.0
+    - 0.0
+    - 3201.027351930525
+  - type: traction
+    region: load_group5
+    value:
+    - 0.0
+    - 0.0
+    - 3573.816666571744
+  - type: traction
+    region: load_group6
+    value:
+    - 0.0
+    - 0.0
+    - 3946.605981212965
+  - type: traction
+    region: load_group7
+    value:
+    - 0.0
+    - 0.0
+    - 4319.395295854165
+  - type: traction
+    region: load_group8
+    value:
+    - 0.0
+    - 0.0
+    - 2221.82032974758
+  - type: traction
+    region: load_group9
+    value:
+    - 0.0
+    - 0.0
+    - 1971.4869068728394
+  - type: traction
+    region: load_group10
+    value:
+    - 0.0
+    - 0.0
+    - 4191.464541027639
+  - type: traction
+    region: load_group11
+    value:
+    - 0.0
+    - 0.0
+    - 4937.0431703100585
+  - type: traction
+    region: load_group12
+    value:
+    - 0.0
+    - 0.0
+    - 5682.621799592491
+  - type: traction
+    region: load_group13
+    value:
+    - 0.0
+    - 0.0
+    - 6428.2004288749295
+  - type: traction
+    region: load_group14
+    value:
+    - 0.0
+    - 0.0
+    - 7173.779058157347
+  - type: traction
+    region: load_group15
+    value:
+    - 0.0
+    - 0.0
+    - 7919.357687439766
+  - type: traction
+    region: load_group16
+    value:
+    - 0.0
+    - 0.0
+    - 8664.936316722182
+  - type: traction
+    region: load_group17
+    value:
+    - 0.0
+    - 0.0
+    - 4456.713522002105
+  - type: traction
+    region: load_group18
+    value:
+    - 0.0
+    - 0.0
+    - 2010.481814091666
+  - type: traction
+    region: load_group19
+    value:
+    - 0.0
+    - 0.0
+    - 4269.454355465287
+  - type: traction
+    region: load_group20
+    value:
+    - 0.0
+    - 0.0
+    - 5015.032984747708
+  - type: traction
+    region: load_group21
+    value:
+    - 0.0
+    - 0.0
+    - 5760.611614030129
+  - type: traction
+    region: load_group22
+    value:
+    - 0.0
+    - 0.0
+    - 6506.190243312554
+  - type: traction
+    region: load_group23
+    value:
+    - 0.0
+    - 0.0
+    - 7251.768872595005
+  - type: traction
+    region: load_group24
+    value:
+    - 0.0
+    - 0.0
+    - 7997.3475018774225
+  - type: traction
+    region: load_group25
+    value:
+    - 0.0
+    - 0.0
+    - 8742.926131159866
+  - type: traction
+    region: load_group26
+    value:
+    - 0.0
+    - 0.0
+    - 4495.7084292209065
+  - type: traction
+    region: load_group27
+    value:
+    - 0.0
+    - 0.0
+    - 2074.731552348433
+  - type: traction
+    region: load_group28
+    value:
+    - 0.0
+    - 0.0
+    - 4397.95383197881
+  - type: traction
+    region: load_group29
+    value:
+    - 0.0
+    - 0.0
+    - 5143.532461261233
+  - type: traction
+    region: load_group30
+    value:
+    - 0.0
+    - 0.0
+    - 5889.1110905436735
+  - type: traction
+    region: load_group31
+    value:
+    - 0.0
+    - 0.0
+    - 6634.689719826091
+  - type: traction
+    region: load_group32
+    value:
+    - 0.0
+    - 0.0
+    - 7380.268349108535
+  - type: traction
+    region: load_group33
+    value:
+    - 0.0
+    - 0.0
+    - 8125.84697839094
+  - type: traction
+    region: load_group34
+    value:
+    - 0.0
+    - 0.0
+    - 8871.425607673387
+  - type: traction
+    region: load_group35
+    value:
+    - 0.0
+    - 0.0
+    - 4559.95816747766
+  - type: traction
+    region: load_group36
+    value:
+    - 0.0
+    - 0.0
+    - 2163.136790808168
+  - type: traction
+    region: load_group37
+    value:
+    - 0.0
+    - 0.0
+    - 4574.764308898317
+  - type: traction
+    region: load_group38
+    value:
+    - 0.0
+    - 0.0
+    - 5320.342938180734
+  - type: traction
+    region: load_group39
+    value:
+    - 0.0
+    - 0.0
+    - 6065.92156746318
+  - type: traction
+    region: load_group40
+    value:
+    - 0.0
+    - 0.0
+    - 6811.50019674559
+  - type: traction
+    region: load_group41
+    value:
+    - 0.0
+    - 0.0
+    - 7557.078826028004
+  - type: traction
+    region: load_group42
+    value:
+    - 0.0
+    - 0.0
+    - 8302.657455310436
+  - type: traction
+    region: load_group43
+    value:
+    - 0.0
+    - 0.0
+    - 9048.236084592889
+  - type: traction
+    region: load_group44
+    value:
+    - 0.0
+    - 0.0
+    - 4648.363405937418
+  - type: traction
+    region: load_group45
+    value:
+    - 0.0
+    - 0.0
+    - 2274.1848913302933
+  - type: traction
+    region: load_group46
+    value:
+    - 0.0
+    - 0.0
+    - 4796.860509942541
+  - type: traction
+    region: load_group47
+    value:
+    - 0.0
+    - 0.0
+    - 5542.439139224986
+  - type: traction
+    region: load_group48
+    value:
+    - 0.0
+    - 0.0
+    - 6288.017768507394
+  - type: traction
+    region: load_group49
+    value:
+    - 0.0
+    - 0.0
+    - 7033.596397789826
+  - type: traction
+    region: load_group50
+    value:
+    - 0.0
+    - 0.0
+    - 7779.175027072264
+  - type: traction
+    region: load_group51
+    value:
+    - 0.0
+    - 0.0
+    - 8524.753656354667
+  - type: traction
+    region: load_group52
+    value:
+    - 0.0
+    - 0.0
+    - 9270.332285637105
+  - type: traction
+    region: load_group53
+    value:
+    - 0.0
+    - 0.0
+    - 4759.4115064595535
+  - type: traction
+    region: load_group54
+    value:
+    - 0.0
+    - 0.0
+    - 2405.9757901264948
+  - type: traction
+    region: load_group55
+    value:
+    - 0.0
+    - 0.0
+    - 5060.442307534948
+  - type: traction
+    region: load_group56
+    value:
+    - 0.0
+    - 0.0
+    - 5806.020936817367
+  - type: traction
+    region: load_group57
+    value:
+    - 0.0
+    - 0.0
+    - 6551.599566099789
+  - type: traction
+    region: load_group58
+    value:
+    - 0.0
+    - 0.0
+    - 7297.1781953822265
+  - type: traction
+    region: load_group59
+    value:
+    - 0.0
+    - 0.0
+    - 8042.756824664648
+  - type: traction
+    region: load_group60
+    value:
+    - 0.0
+    - 0.0
+    - 8788.335453947075
+  - type: traction
+    region: load_group61
+    value:
+    - 0.0
+    - 0.0
+    - 9533.91408322952
+  - type: traction
+    region: load_group62
+    value:
+    - 0.0
+    - 0.0
+    - 4891.202405255766
+  - type: traction
+    region: load_group63
+    value:
+    - 0.0
+    - 0.0
+    - 2556.254508379028
+  - type: traction
+    region: load_group64
+    value:
+    - 0.0
+    - 0.0
+    - 5360.999744040009
+  - type: traction
+    region: load_group65
+    value:
+    - 0.0
+    - 0.0
+    - 6106.578373322421
+  - type: traction
+    region: load_group66
+    value:
+    - 0.0
+    - 0.0
+    - 6852.157002604872
+  - type: traction
+    region: load_group67
+    value:
+    - 0.0
+    - 0.0
+    - 7597.735631887277
+  - type: traction
+    region: load_group68
+    value:
+    - 0.0
+    - 0.0
+    - 8343.314261169724
+  - type: traction
+    region: load_group69
+    value:
+    - 0.0
+    - 0.0
+    - 9088.892890452124
+  - type: traction
+    region: load_group70
+    value:
+    - 0.0
+    - 0.0
+    - 9834.471519734589
+  - type: traction
+    region: load_group71
+    value:
+    - 0.0
+    - 0.0
+    - 5041.48112350826
+  - type: traction
+    region: load_group72
+    value:
+    - 0.0
+    - 0.0
+    - 2722.4497355534795
+  - type: traction
+    region: load_group73
+    value:
+    - 0.0
+    - 0.0
+    - 5693.390198388914
+  - type: traction
+    region: load_group74
+    value:
+    - 0.0
+    - 0.0
+    - 6438.968827671351
+  - type: traction
+    region: load_group75
+    value:
+    - 0.0
+    - 0.0
+    - 7184.5474569537655
+  - type: traction
+    region: load_group76
+    value:
+    - 0.0
+    - 0.0
+    - 7930.126086236197
+  - type: traction
+    region: load_group77
+    value:
+    - 0.0
+    - 0.0
+    - 8675.70471551862
+  - type: traction
+    region: load_group78
+    value:
+    - 0.0
+    - 0.0
+    - 9421.283344801046
+  - type: traction
+    region: load_group79
+    value:
+    - 0.0
+    - 0.0
+    - 10166.861974083464
+  - type: traction
+    region: load_group80
+    value:
+    - 0.0
+    - 0.0
+    - 5207.676350682748
+  - type: traction
+    region: load_group81
+    value:
+    - 0.0
+    - 0.0
+    - 2901.7178252348795
+  - type: traction
+    region: load_group82
+    value:
+    - 0.0
+    - 0.0
+    - 6051.926377751708
+  - type: traction
+    region: load_group83
+    value:
+    - 0.0
+    - 0.0
+    - 6797.5050070341385
+  - type: traction
+    region: load_group84
+    value:
+    - 0.0
+    - 0.0
+    - 7543.083636316576
+  - type: traction
+    region: load_group85
+    value:
+    - 0.0
+    - 0.0
+    - 8288.662265599005
+  - type: traction
+    region: load_group86
+    value:
+    - 0.0
+    - 0.0
+    - 9034.240894881419
+  - type: traction
+    region: load_group87
+    value:
+    - 0.0
+    - 0.0
+    - 9779.819524163871
+  - type: traction
+    region: load_group88
+    value:
+    - 0.0
+    - 0.0
+    - 10525.398153446287
+  - type: traction
+    region: load_group89
+    value:
+    - 0.0
+    - 0.0
+    - 5386.944440364126
+  - type: traction
+    region: load_group90
+    value:
+    - 0.0
+    - 0.0
+    - 3090.991450706236
+  - type: traction
+    region: load_group91
+    value:
+    - 0.0
+    - 0.0
+    - 6430.473628694427
+  - type: traction
+    region: load_group92
+    value:
+    - 0.0
+    - 0.0
+    - 7176.052257976853
+  - type: traction
+    region: load_group93
+    value:
+    - 0.0
+    - 0.0
+    - 7921.630887259313
+  - type: traction
+    region: load_group94
+    value:
+    - 0.0
+    - 0.0
+    - 8667.209516541701
+  - type: traction
+    region: load_group95
+    value:
+    - 0.0
+    - 0.0
+    - 9412.788145824152
+  - type: traction
+    region: load_group96
+    value:
+    - 0.0
+    - 0.0
+    - 10158.36677510657
+  - type: traction
+    region: load_group97
+    value:
+    - 0.0
+    - 0.0
+    - 10903.945404388995
+  - type: traction
+    region: load_group98
+    value:
+    - 0.0
+    - 0.0
+    - 5576.218065835489
+  - type: traction
+    region: load_group99
+    value:
+    - 0.0
+    - 0.0
+    - 3287.0320877591976
+  - type: traction
+    region: load_group100
+    value:
+    - 0.0
+    - 0.0
+    - 6822.554902800369
+  - type: traction
+    region: load_group101
+    value:
+    - 0.0
+    - 0.0
+    - 7568.133532082766
+  - type: traction
+    region: load_group102
+    value:
+    - 0.0
+    - 0.0
+    - 8313.71216136521
+  - type: traction
+    region: load_group103
+    value:
+    - 0.0
+    - 0.0
+    - 9059.290790647636
+  - type: traction
+    region: load_group104
+    value:
+    - 0.0
+    - 0.0
+    - 9804.869419930073
+  - type: traction
+    region: load_group105
+    value:
+    - 0.0
+    - 0.0
+    - 10550.448049212473
+  - type: traction
+    region: load_group106
+    value:
+    - 0.0
+    - 0.0
+    - 11296.026678494905
+  - type: traction
+    region: load_group107
+    value:
+    - 0.0
+    - 0.0
+    - 5772.258702888438
+  - type: traction
+    region: load_group108
+    value:
+    - 0.0
+    - 0.0
+    - 3486.485426741066
+  - type: traction
+    region: load_group109
+    value:
+    - 0.0
+    - 0.0
+    - 7221.461580764063
+  - type: traction
+    region: load_group110
+    value:
+    - 0.0
+    - 0.0
+    - 7967.040210046494
+  - type: traction
+    region: load_group111
+    value:
+    - 0.0
+    - 0.0
+    - 8712.618839328921
+  - type: traction
+    region: load_group112
+    value:
+    - 0.0
+    - 0.0
+    - 9458.197468611343
+  - type: traction
+    region: load_group113
+    value:
+    - 0.0
+    - 0.0
+    - 10203.77609789375
+  - type: traction
+    region: load_group114
+    value:
+    - 0.0
+    - 0.0
+    - 10949.354727176189
+  - type: traction
+    region: load_group115
+    value:
+    - 0.0
+    - 0.0
+    - 11694.933356458627
+  - type: traction
+    region: load_group116
+    value:
+    - 0.0
+    - 0.0
+    - 5971.712041870305
+  - type: traction
+    region: load_group117
+    value:
+    - 0.0
+    - 0.0
+    - 3685.938765722928
+  - type: traction
+    region: load_group118
+    value:
+    - 0.0
+    - 0.0
+    - 7620.368258727825
+  - type: traction
+    region: load_group119
+    value:
+    - 0.0
+    - 0.0
+    - 8365.94688801024
+  - type: traction
+    region: load_group120
+    value:
+    - 0.0
+    - 0.0
+    - 9111.525517292648
+  - type: traction
+    region: load_group121
+    value:
+    - 0.0
+    - 0.0
+    - 9857.104146575108
+  - type: traction
+    region: load_group122
+    value:
+    - 0.0
+    - 0.0
+    - 10602.682775857527
+  - type: traction
+    region: load_group123
+    value:
+    - 0.0
+    - 0.0
+    - 11348.261405139963
+  - type: traction
+    region: load_group124
+    value:
+    - 0.0
+    - 0.0
+    - 12093.840034422421
+  - type: traction
+    region: load_group125
+    value:
+    - 0.0
+    - 0.0
+    - 6171.1653808521705
+  - type: traction
+    region: load_group126
+    value:
+    - 0.0
+    - 0.0
+    - 3881.9794027759035
+  - type: traction
+    region: load_group127
+    value:
+    - 0.0
+    - 0.0
+    - 8012.449532833747
+  - type: traction
+    region: load_group128
+    value:
+    - 0.0
+    - 0.0
+    - 8758.028162116181
+  - type: traction
+    region: load_group129
+    value:
+    - 0.0
+    - 0.0
+    - 9503.606791398637
+  - type: traction
+    region: load_group130
+    value:
+    - 0.0
+    - 0.0
+    - 10249.185420681026
+  - type: traction
+    region: load_group131
+    value:
+    - 0.0
+    - 0.0
+    - 10994.764049963494
+  - type: traction
+    region: load_group132
+    value:
+    - 0.0
+    - 0.0
+    - 11740.342679245898
+  - type: traction
+    region: load_group133
+    value:
+    - 0.0
+    - 0.0
+    - 12485.921308528334
+  - type: traction
+    region: load_group134
+    value:
+    - 0.0
+    - 0.0
+    - 6367.206017905154
+  - type: traction
+    region: load_group135
+    value:
+    - 0.0
+    - 0.0
+    - 4071.2530282472535
+  - type: traction
+    region: load_group136
+    value:
+    - 0.0
+    - 0.0
+    - 8390.996783776456
+  - type: traction
+    region: load_group137
+    value:
+    - 0.0
+    - 0.0
+    - 9136.575413058894
+  - type: traction
+    region: load_group138
+    value:
+    - 0.0
+    - 0.0
+    - 9882.154042341304
+  - type: traction
+    region: load_group139
+    value:
+    - 0.0
+    - 0.0
+    - 10627.73267162372
+  - type: traction
+    region: load_group140
+    value:
+    - 0.0
+    - 0.0
+    - 11373.311300906142
+  - type: traction
+    region: load_group141
+    value:
+    - 0.0
+    - 0.0
+    - 12118.889930188598
+  - type: traction
+    region: load_group142
+    value:
+    - 0.0
+    - 0.0
+    - 12864.46855947102
+  - type: traction
+    region: load_group143
+    value:
+    - 0.0
+    - 0.0
+    - 6556.479643376483
+  - type: traction
+    region: load_group144
+    value:
+    - 0.0
+    - 0.0
+    - 4250.521117928644
+  - type: traction
+    region: load_group145
+    value:
+    - 0.0
+    - 0.0
+    - 8749.53296313925
+  - type: traction
+    region: load_group146
+    value:
+    - 0.0
+    - 0.0
+    - 9495.111592421692
+  - type: traction
+    region: load_group147
+    value:
+    - 0.0
+    - 0.0
+    - 10240.69022170411
+  - type: traction
+    region: load_group148
+    value:
+    - 0.0
+    - 0.0
+    - 10986.268850986544
+  - type: traction
+    region: load_group149
+    value:
+    - 0.0
+    - 0.0
+    - 11731.847480268974
+  - type: traction
+    region: load_group150
+    value:
+    - 0.0
+    - 0.0
+    - 12477.426109551416
+  - type: traction
+    region: load_group151
+    value:
+    - 0.0
+    - 0.0
+    - 13223.004738833864
+  - type: traction
+    region: load_group152
+    value:
+    - 0.0
+    - 0.0
+    - 6735.747733057873
+  - type: traction
+    region: load_group153
+    value:
+    - 0.0
+    - 0.0
+    - 4416.716345103081
+  - type: traction
+    region: load_group154
+    value:
+    - 0.0
+    - 0.0
+    - 9081.923417488139
+  - type: traction
+    region: load_group155
+    value:
+    - 0.0
+    - 0.0
+    - 9827.502046770564
+  - type: traction
+    region: load_group156
+    value:
+    - 0.0
+    - 0.0
+    - 10573.080676052989
+  - type: traction
+    region: load_group157
+    value:
+    - 0.0
+    - 0.0
+    - 11318.659305335403
+  - type: traction
+    region: load_group158
+    value:
+    - 0.0
+    - 0.0
+    - 12064.237934617848
+  - type: traction
+    region: load_group159
+    value:
+    - 0.0
+    - 0.0
+    - 12809.816563900267
+  - type: traction
+    region: load_group160
+    value:
+    - 0.0
+    - 0.0
+    - 13555.395193182674
+  - type: traction
+    region: load_group161
+    value:
+    - 0.0
+    - 0.0
+    - 6901.942960232357
+  - type: traction
+    region: load_group162
+    value:
+    - 0.0
+    - 0.0
+    - 4566.995063355631
+  - type: traction
+    region: load_group163
+    value:
+    - 0.0
+    - 0.0
+    - 9382.48085399323
+  - type: traction
+    region: load_group164
+    value:
+    - 0.0
+    - 0.0
+    - 10128.059483275645
+  - type: traction
+    region: load_group165
+    value:
+    - 0.0
+    - 0.0
+    - 10873.638112558085
+  - type: traction
+    region: load_group166
+    value:
+    - 0.0
+    - 0.0
+    - 11619.216741840504
+  - type: traction
+    region: load_group167
+    value:
+    - 0.0
+    - 0.0
+    - 12364.795371122887
+  - type: traction
+    region: load_group168
+    value:
+    - 0.0
+    - 0.0
+    - 13110.374000405358
+  - type: traction
+    region: load_group169
+    value:
+    - 0.0
+    - 0.0
+    - 13855.95262968777
+  - type: traction
+    region: load_group170
+    value:
+    - 0.0
+    - 0.0
+    - 7052.221678484881
+  - type: traction
+    region: load_group171
+    value:
+    - 0.0
+    - 0.0
+    - 4698.785962151844
+  - type: traction
+    region: load_group172
+    value:
+    - 0.0
+    - 0.0
+    - 9646.062651585631
+  - type: traction
+    region: load_group173
+    value:
+    - 0.0
+    - 0.0
+    - 10391.641280868072
+  - type: traction
+    region: load_group174
+    value:
+    - 0.0
+    - 0.0
+    - 11137.219910150485
+  - type: traction
+    region: load_group175
+    value:
+    - 0.0
+    - 0.0
+    - 11882.798539432935
+  - type: traction
+    region: load_group176
+    value:
+    - 0.0
+    - 0.0
+    - 12628.377168715344
+  - type: traction
+    region: load_group177
+    value:
+    - 0.0
+    - 0.0
+    - 13373.955797997774
+  - type: traction
+    region: load_group178
+    value:
+    - 0.0
+    - 0.0
+    - 14119.53442728021
+  - type: traction
+    region: load_group179
+    value:
+    - 0.0
+    - 0.0
+    - 7184.012577281067
+  - type: traction
+    region: load_group180
+    value:
+    - 0.0
+    - 0.0
+    - 4809.8340626739555
+  - type: traction
+    region: load_group181
+    value:
+    - 0.0
+    - 0.0
+    - 9868.158852629875
+  - type: traction
+    region: load_group182
+    value:
+    - 0.0
+    - 0.0
+    - 10613.73748191231
+  - type: traction
+    region: load_group183
+    value:
+    - 0.0
+    - 0.0
+    - 11359.316111194732
+  - type: traction
+    region: load_group184
+    value:
+    - 0.0
+    - 0.0
+    - 12104.894740477164
+  - type: traction
+    region: load_group185
+    value:
+    - 0.0
+    - 0.0
+    - 12850.473369759588
+  - type: traction
+    region: load_group186
+    value:
+    - 0.0
+    - 0.0
+    - 13596.051999042033
+  - type: traction
+    region: load_group187
+    value:
+    - 0.0
+    - 0.0
+    - 14341.630628324441
+  - type: traction
+    region: load_group188
+    value:
+    - 0.0
+    - 0.0
+    - 7295.060677803231
+  - type: traction
+    region: load_group189
+    value:
+    - 0.0
+    - 0.0
+    - 4898.239301133691
+  - type: traction
+    region: load_group190
+    value:
+    - 0.0
+    - 0.0
+    - 10044.969329549333
+  - type: traction
+    region: load_group191
+    value:
+    - 0.0
+    - 0.0
+    - 10790.547958831776
+  - type: traction
+    region: load_group192
+    value:
+    - 0.0
+    - 0.0
+    - 11536.126588114184
+  - type: traction
+    region: load_group193
+    value:
+    - 0.0
+    - 0.0
+    - 12281.705217396613
+  - type: traction
+    region: load_group194
+    value:
+    - 0.0
+    - 0.0
+    - 13027.283846679076
+  - type: traction
+    region: load_group195
+    value:
+    - 0.0
+    - 0.0
+    - 13772.862475961465
+  - type: traction
+    region: load_group196
+    value:
+    - 0.0
+    - 0.0
+    - 14518.441105243903
+  - type: traction
+    region: load_group197
+    value:
+    - 0.0
+    - 0.0
+    - 7383.465916262945
+  - type: traction
+    region: load_group198
+    value:
+    - 0.0
+    - 0.0
+    - 4962.48903939048
+  - type: traction
+    region: load_group199
+    value:
+    - 0.0
+    - 0.0
+    - 10173.468806062909
+  - type: traction
+    region: load_group200
+    value:
+    - 0.0
+    - 0.0
+    - 10919.047435345334
+  - type: traction
+    region: load_group201
+    value:
+    - 0.0
+    - 0.0
+    - 11664.626064627771
+  - type: traction
+    region: load_group202
+    value:
+    - 0.0
+    - 0.0
+    - 12410.204693910184
+  - type: traction
+    region: load_group203
+    value:
+    - 0.0
+    - 0.0
+    - 13155.783323192627
+  - type: traction
+    region: load_group204
+    value:
+    - 0.0
+    - 0.0
+    - 13901.361952475054
+  - type: traction
+    region: load_group205
+    value:
+    - 0.0
+    - 0.0
+    - 14646.940581757488
+  - type: traction
+    region: load_group206
+    value:
+    - 0.0
+    - 0.0
+    - 7447.715654519711
+  - type: traction
+    region: load_group207
+    value:
+    - 0.0
+    - 0.0
+    - 5001.483946609282
+  - type: traction
+    region: load_group208
+    value:
+    - 0.0
+    - 0.0
+    - 10251.458620500527
+  - type: traction
+    region: load_group209
+    value:
+    - 0.0
+    - 0.0
+    - 10997.037249782945
+  - type: traction
+    region: load_group210
+    value:
+    - 0.0
+    - 0.0
+    - 11742.61587906539
+  - type: traction
+    region: load_group211
+    value:
+    - 0.0
+    - 0.0
+    - 12488.194508347817
+  - type: traction
+    region: load_group212
+    value:
+    - 0.0
+    - 0.0
+    - 13233.773137630218
+  - type: traction
+    region: load_group213
+    value:
+    - 0.0
+    - 0.0
+    - 13979.351766912674
+  - type: traction
+    region: load_group214
+    value:
+    - 0.0
+    - 0.0
+    - 14724.930396195079
+  - type: traction
+    region: load_group215
+    value:
+    - 0.0
+    - 0.0
+    - 7486.71056173851
+  - type: traction
+    region: load_group216
+    value:
+    - 0.0
+    - 0.0
+    - 2507.2784045581066
+  - type: traction
+    region: load_group217
+    value:
+    - 0.0
+    - 0.0
+    - 5138.802172757192
+  - type: traction
+    region: load_group218
+    value:
+    - 0.0
+    - 0.0
+    - 5511.5914873984075
+  - type: traction
+    region: load_group219
+    value:
+    - 0.0
+    - 0.0
+    - 5884.380802039612
+  - type: traction
+    region: load_group220
+    value:
+    - 0.0
+    - 0.0
+    - 6257.170116680833
+  - type: traction
+    region: load_group221
+    value:
+    - 0.0
+    - 0.0
+    - 6629.959431322055
+  - type: traction
+    region: load_group222
+    value:
+    - 0.0
+    - 0.0
+    - 7002.748745963254
+  - type: traction
+    region: load_group223
+    value:
+    - 0.0
+    - 0.0
+    - 7375.538060604469
+  - type: traction
+    region: load_group224
+    value:
+    - 0.0
+    - 0.0
+    - 3749.8917121227396
+  - type: traction
+    region: load_group225
+    value:
+    - 0.0
+    - 0.0
+    - -3786.0665138811196
+  - type: traction
+    region: load_group226
+    value:
+    - 0.0
+    - 0.0
+    - -4531.751590600129
+  - type: traction
+    region: load_group227
+    value:
+    - 0.0
+    - 0.0
+    - -5277.436667319116
+  - type: traction
+    region: load_group228
+    value:
+    - 0.0
+    - 0.0
+    - -6023.121744038118
+  - type: traction
+    region: load_group229
+    value:
+    - 0.0
+    - 0.0
+    - -6768.806820757122
+  - type: traction
+    region: load_group230
+    value:
+    - 0.0
+    - 0.0
+    - -7514.491897476152
+  - type: traction
+    region: load_group231
+    value:
+    - 0.0
+    - 0.0
+    - -8260.176974195123
+  - type: traction
+    region: load_group232
+    value:
+    - 0.0
+    - 0.0
+    - -9005.862050914122
+  - type: traction
+    region: load_group233
+    value:
+    - 0.0
+    - 0.0
+    - -3665.0260321267215
+  - type: traction
+    region: load_group234
+    value:
+    - 0.0
+    - 0.0
+    - -8324.227868254402
+  - type: traction
+    region: load_group235
+    value:
+    - 0.0
+    - 0.0
+    - -9815.491574255842
+  - type: traction
+    region: load_group236
+    value:
+    - 0.0
+    - 0.0
+    - -11306.755280257246
+  - type: traction
+    region: load_group237
+    value:
+    - 0.0
+    - 0.0
+    - -12798.018986258678
+  - type: traction
+    region: load_group238
+    value:
+    - 0.0
+    - 0.0
+    - -14289.282692260105
+  - type: traction
+    region: load_group239
+    value:
+    - 0.0
+    - 0.0
+    - -15780.546398261591
+  - type: traction
+    region: load_group240
+    value:
+    - 0.0
+    - 0.0
+    - -17271.810104262964
+  - type: traction
+    region: load_group241
+    value:
+    - 0.0
+    - 0.0
+    - -9132.992954131953
+  - type: traction
+    region: load_group242
+    value:
+    - 0.0
+    - 0.0
+    - -7624.551791654014
+  - type: traction
+    region: load_group243
+    value:
+    - 0.0
+    - 0.0
+    - -9115.92194509203
+  - type: traction
+    region: load_group244
+    value:
+    - 0.0
+    - 0.0
+    - -10607.29209853003
+  - type: traction
+    region: load_group245
+    value:
+    - 0.0
+    - 0.0
+    - -12098.66225196803
+  - type: traction
+    region: load_group246
+    value:
+    - 0.0
+    - 0.0
+    - -13590.032405406015
+  - type: traction
+    region: load_group247
+    value:
+    - 0.0
+    - 0.0
+    - -15081.402558844049
+  - type: traction
+    region: load_group248
+    value:
+    - 0.0
+    - 0.0
+    - -16572.772712282036
+  - type: traction
+    region: load_group249
+    value:
+    - 0.0
+    - 0.0
+    - -18064.14286572003
+  - type: traction
+    region: load_group250
+    value:
+    - 0.0
+    - 0.0
+    - -3717.3811390864653
+  - type: traction
+    region: load_group251
+    value:
+    - 0.0
+    - 0.0
+    - -8428.938082173909
+  - type: traction
+    region: load_group252
+    value:
+    - 0.0
+    - 0.0
+    - -9920.20178817534
+  - type: traction
+    region: load_group253
+    value:
+    - 0.0
+    - 0.0
+    - -11411.465494176751
+  - type: traction
+    region: load_group254
+    value:
+    - 0.0
+    - 0.0
+    - -12902.729200178183
+  - type: traction
+    region: load_group255
+    value:
+    - 0.0
+    - 0.0
+    - -14393.99290617961
+  - type: traction
+    region: load_group256
+    value:
+    - 0.0
+    - 0.0
+    - -15885.25661218106
+  - type: traction
+    region: load_group257
+    value:
+    - 0.0
+    - 0.0
+    - -17376.52031818247
+  - type: traction
+    region: load_group258
+    value:
+    - 0.0
+    - 0.0
+    - -9185.34806109168
+  - type: traction
+    region: load_group259
+    value:
+    - 0.0
+    - 0.0
+    - -7780.911183745937
+  - type: traction
+    region: load_group260
+    value:
+    - 0.0
+    - 0.0
+    - -9272.281337183933
+  - type: traction
+    region: load_group261
+    value:
+    - 0.0
+    - 0.0
+    - -10763.65149062194
+  - type: traction
+    region: load_group262
+    value:
+    - 0.0
+    - 0.0
+    - -12255.021644059947
+  - type: traction
+    region: load_group263
+    value:
+    - 0.0
+    - 0.0
+    - -13746.391797497916
+  - type: traction
+    region: load_group264
+    value:
+    - 0.0
+    - 0.0
+    - -15237.76195093597
+  - type: traction
+    region: load_group265
+    value:
+    - 0.0
+    - 0.0
+    - -16729.132104373934
+  - type: traction
+    region: load_group266
+    value:
+    - 0.0
+    - 0.0
+    - -18220.50225781194
+  - type: traction
+    region: load_group267
+    value:
+    - 0.0
+    - 0.0
+    - -3821.195542610323
+  - type: traction
+    region: load_group268
+    value:
+    - 0.0
+    - 0.0
+    - -8636.566889221614
+  - type: traction
+    region: load_group269
+    value:
+    - 0.0
+    - 0.0
+    - -10127.830595223028
+  - type: traction
+    region: load_group270
+    value:
+    - 0.0
+    - 0.0
+    - -11619.094301224453
+  - type: traction
+    region: load_group271
+    value:
+    - 0.0
+    - 0.0
+    - -13110.35800722587
+  - type: traction
+    region: load_group272
+    value:
+    - 0.0
+    - 0.0
+    - -14601.621713227323
+  - type: traction
+    region: load_group273
+    value:
+    - 0.0
+    - 0.0
+    - -16092.885419228744
+  - type: traction
+    region: load_group274
+    value:
+    - 0.0
+    - 0.0
+    - -17584.1491252302
+  - type: traction
+    region: load_group275
+    value:
+    - 0.0
+    - 0.0
+    - -9289.16246461555
+  - type: traction
+    region: load_group276
+    value:
+    - 0.0
+    - 0.0
+    - -8038.535851488279
+  - type: traction
+    region: load_group277
+    value:
+    - 0.0
+    - 0.0
+    - -9529.906004926283
+  - type: traction
+    region: load_group278
+    value:
+    - 0.0
+    - 0.0
+    - -11021.27615836425
+  - type: traction
+    region: load_group279
+    value:
+    - 0.0
+    - 0.0
+    - -12512.646311802273
+  - type: traction
+    region: load_group280
+    value:
+    - 0.0
+    - 0.0
+    - -14004.016465240249
+  - type: traction
+    region: load_group281
+    value:
+    - 0.0
+    - 0.0
+    - -15495.386618678283
+  - type: traction
+    region: load_group282
+    value:
+    - 0.0
+    - 0.0
+    - -16986.756772116278
+  - type: traction
+    region: load_group283
+    value:
+    - 0.0
+    - 0.0
+    - -18478.126925554287
+  - type: traction
+    region: load_group284
+    value:
+    - 0.0
+    - 0.0
+    - -3974.6929494711712
+  - type: traction
+    region: load_group285
+    value:
+    - 0.0
+    - 0.0
+    - -8943.561702943301
+  - type: traction
+    region: load_group286
+    value:
+    - 0.0
+    - 0.0
+    - -10434.82540894473
+  - type: traction
+    region: load_group287
+    value:
+    - 0.0
+    - 0.0
+    - -11926.089114946142
+  - type: traction
+    region: load_group288
+    value:
+    - 0.0
+    - 0.0
+    - -13417.352820947614
+  - type: traction
+    region: load_group289
+    value:
+    - 0.0
+    - 0.0
+    - -14908.616526948987
+  - type: traction
+    region: load_group290
+    value:
+    - 0.0
+    - 0.0
+    - -16399.880232950476
+  - type: traction
+    region: load_group291
+    value:
+    - 0.0
+    - 0.0
+    - -17891.143938951875
+  - type: traction
+    region: load_group292
+    value:
+    - 0.0
+    - 0.0
+    - -9442.659871476366
+  - type: traction
+    region: load_group293
+    value:
+    - 0.0
+    - 0.0
+    - -8393.017765388886
+  - type: traction
+    region: load_group294
+    value:
+    - 0.0
+    - 0.0
+    - -9884.387918826887
+  - type: traction
+    region: load_group295
+    value:
+    - 0.0
+    - 0.0
+    - -11375.75807226491
+  - type: traction
+    region: load_group296
+    value:
+    - 0.0
+    - 0.0
+    - -12867.128225702927
+  - type: traction
+    region: load_group297
+    value:
+    - 0.0
+    - 0.0
+    - -14358.498379140905
+  - type: traction
+    region: load_group298
+    value:
+    - 0.0
+    - 0.0
+    - -15849.868532578888
+  - type: traction
+    region: load_group299
+    value:
+    - 0.0
+    - 0.0
+    - -17341.23868601695
+  - type: traction
+    region: load_group300
+    value:
+    - 0.0
+    - 0.0
+    - -18832.608839454922
+  - type: traction
+    region: load_group301
+    value:
+    - 0.0
+    - 0.0
+    - -4175.246976480137
+  - type: traction
+    region: load_group302
+    value:
+    - 0.0
+    - 0.0
+    - -9344.669756961219
+  - type: traction
+    region: load_group303
+    value:
+    - 0.0
+    - 0.0
+    - -10835.933462962636
+  - type: traction
+    region: load_group304
+    value:
+    - 0.0
+    - 0.0
+    - -12327.197168964074
+  - type: traction
+    region: load_group305
+    value:
+    - 0.0
+    - 0.0
+    - -13818.460874965505
+  - type: traction
+    region: load_group306
+    value:
+    - 0.0
+    - 0.0
+    - -15309.724580966933
+  - type: traction
+    region: load_group307
+    value:
+    - 0.0
+    - 0.0
+    - -16800.988286968386
+  - type: traction
+    region: load_group308
+    value:
+    - 0.0
+    - 0.0
+    - -18292.251992969796
+  - type: traction
+    region: load_group309
+    value:
+    - 0.0
+    - 0.0
+    - -9643.213898485357
+  - type: traction
+    region: load_group310
+    value:
+    - 0.0
+    - 0.0
+    - -8838.291641620057
+  - type: traction
+    region: load_group311
+    value:
+    - 0.0
+    - 0.0
+    - -10329.661795058066
+  - type: traction
+    region: load_group312
+    value:
+    - 0.0
+    - 0.0
+    - -11821.03194849608
+  - type: traction
+    region: load_group313
+    value:
+    - 0.0
+    - 0.0
+    - -13312.402101934056
+  - type: traction
+    region: load_group314
+    value:
+    - 0.0
+    - 0.0
+    - -14803.772255372085
+  - type: traction
+    region: load_group315
+    value:
+    - 0.0
+    - 0.0
+    - -16295.142408810061
+  - type: traction
+    region: load_group316
+    value:
+    - 0.0
+    - 0.0
+    - -17786.51256224807
+  - type: traction
+    region: load_group317
+    value:
+    - 0.0
+    - 0.0
+    - -19277.882715686086
+  - type: traction
+    region: load_group318
+    value:
+    - 0.0
+    - 0.0
+    - -4419.426088630997
+  - type: traction
+    region: load_group319
+    value:
+    - 0.0
+    - 0.0
+    - -9833.027981262941
+  - type: traction
+    region: load_group320
+    value:
+    - 0.0
+    - 0.0
+    - -11324.291687264362
+  - type: traction
+    region: load_group321
+    value:
+    - 0.0
+    - 0.0
+    - -12815.555393265791
+  - type: traction
+    region: load_group322
+    value:
+    - 0.0
+    - 0.0
+    - -14306.81909926721
+  - type: traction
+    region: load_group323
+    value:
+    - 0.0
+    - 0.0
+    - -15798.082805268637
+  - type: traction
+    region: load_group324
+    value:
+    - 0.0
+    - 0.0
+    - -17289.346511270094
+  - type: traction
+    region: load_group325
+    value:
+    - 0.0
+    - 0.0
+    - -18780.61021727151
+  - type: traction
+    region: load_group326
+    value:
+    - 0.0
+    - 0.0
+    - -9887.393010636213
+  - type: traction
+    region: load_group327
+    value:
+    - 0.0
+    - 0.0
+    - -9366.738720706184
+  - type: traction
+    region: load_group328
+    value:
+    - 0.0
+    - 0.0
+    - -10858.108874144196
+  - type: traction
+    region: load_group329
+    value:
+    - 0.0
+    - 0.0
+    - -12349.479027582165
+  - type: traction
+    region: load_group330
+    value:
+    - 0.0
+    - 0.0
+    - -13840.849181020196
+  - type: traction
+    region: load_group331
+    value:
+    - 0.0
+    - 0.0
+    - -15332.219334458183
+  - type: traction
+    region: load_group332
+    value:
+    - 0.0
+    - 0.0
+    - -16823.589487896163
+  - type: traction
+    region: load_group333
+    value:
+    - 0.0
+    - 0.0
+    - -18314.9596413342
+  - type: traction
+    region: load_group334
+    value:
+    - 0.0
+    - 0.0
+    - -19806.32979477222
+  - type: traction
+    region: load_group335
+    value:
+    - 0.0
+    - 0.0
+    - -4703.052313615602
+  - type: traction
+    region: load_group336
+    value:
+    - 0.0
+    - 0.0
+    - -10400.280431232128
+  - type: traction
+    region: load_group337
+    value:
+    - 0.0
+    - 0.0
+    - -11891.544137233554
+  - type: traction
+    region: load_group338
+    value:
+    - 0.0
+    - 0.0
+    - -13382.807843234985
+  - type: traction
+    region: load_group339
+    value:
+    - 0.0
+    - 0.0
+    - -14874.071549236443
+  - type: traction
+    region: load_group340
+    value:
+    - 0.0
+    - 0.0
+    - -16365.335255237827
+  - type: traction
+    region: load_group341
+    value:
+    - 0.0
+    - 0.0
+    - -17856.598961239317
+  - type: traction
+    region: load_group342
+    value:
+    - 0.0
+    - 0.0
+    - -19347.862667240715
+  - type: traction
+    region: load_group343
+    value:
+    - 0.0
+    - 0.0
+    - -10171.019235620826
+  - type: traction
+    region: load_group344
+    value:
+    - 0.0
+    - 0.0
+    - -9969.317126610884
+  - type: traction
+    region: load_group345
+    value:
+    - 0.0
+    - 0.0
+    - -11460.687280048867
+  - type: traction
+    region: load_group346
+    value:
+    - 0.0
+    - 0.0
+    - -12952.057433486869
+  - type: traction
+    region: load_group347
+    value:
+    - 0.0
+    - 0.0
+    - -14443.427586924849
+  - type: traction
+    region: load_group348
+    value:
+    - 0.0
+    - 0.0
+    - -15934.797740362876
+  - type: traction
+    region: load_group349
+    value:
+    - 0.0
+    - 0.0
+    - -17426.167893800866
+  - type: traction
+    region: load_group350
+    value:
+    - 0.0
+    - 0.0
+    - -18917.53804723885
+  - type: traction
+    region: load_group351
+    value:
+    - 0.0
+    - 0.0
+    - -20408.90820067686
+  - type: traction
+    region: load_group352
+    value:
+    - 0.0
+    - 0.0
+    - -5021.272728088407
+  - type: traction
+    region: load_group353
+    value:
+    - 0.0
+    - 0.0
+    - -11036.721260177743
+  - type: traction
+    region: load_group354
+    value:
+    - 0.0
+    - 0.0
+    - -12527.984966179178
+  - type: traction
+    region: load_group355
+    value:
+    - 0.0
+    - 0.0
+    - -14019.248672180616
+  - type: traction
+    region: load_group356
+    value:
+    - 0.0
+    - 0.0
+    - -15510.512378182048
+  - type: traction
+    region: load_group357
+    value:
+    - 0.0
+    - 0.0
+    - -17001.77608418343
+  - type: traction
+    region: load_group358
+    value:
+    - 0.0
+    - 0.0
+    - -18493.039790184906
+  - type: traction
+    region: load_group359
+    value:
+    - 0.0
+    - 0.0
+    - -19984.3034961863
+  - type: traction
+    region: load_group360
+    value:
+    - 0.0
+    - 0.0
+    - -10489.239650093623
+  - type: traction
+    region: load_group361
+    value:
+    - 0.0
+    - 0.0
+    - -10635.716575742816
+  - type: traction
+    region: load_group362
+    value:
+    - 0.0
+    - 0.0
+    - -12127.086729180803
+  - type: traction
+    region: load_group363
+    value:
+    - 0.0
+    - 0.0
+    - -13618.456882618804
+  - type: traction
+    region: load_group364
+    value:
+    - 0.0
+    - 0.0
+    - -15109.827036056802
+  - type: traction
+    region: load_group365
+    value:
+    - 0.0
+    - 0.0
+    - -16601.197189494804
+  - type: traction
+    region: load_group366
+    value:
+    - 0.0
+    - 0.0
+    - -18092.5673429328
+  - type: traction
+    region: load_group367
+    value:
+    - 0.0
+    - 0.0
+    - -19583.937496370814
+  - type: traction
+    region: load_group368
+    value:
+    - 0.0
+    - 0.0
+    - -21075.30764980879
+  - type: traction
+    region: load_group369
+    value:
+    - 0.0
+    - 0.0
+    - -5368.642492530484
+  - type: traction
+    region: load_group370
+    value:
+    - 0.0
+    - 0.0
+    - -11731.4607890619
+  - type: traction
+    region: load_group371
+    value:
+    - 0.0
+    - 0.0
+    - -13222.724495063318
+  - type: traction
+    region: load_group372
+    value:
+    - 0.0
+    - 0.0
+    - -14713.988201064734
+  - type: traction
+    region: load_group373
+    value:
+    - 0.0
+    - 0.0
+    - -16205.251907066198
+  - type: traction
+    region: load_group374
+    value:
+    - 0.0
+    - 0.0
+    - -17696.51561306759
+  - type: traction
+    region: load_group375
+    value:
+    - 0.0
+    - 0.0
+    - -19187.779319069035
+  - type: traction
+    region: load_group376
+    value:
+    - 0.0
+    - 0.0
+    - -20679.04302507051
+  - type: traction
+    region: load_group377
+    value:
+    - 0.0
+    - 0.0
+    - -10836.609414535698
+  - type: traction
+    region: load_group378
+    value:
+    - 0.0
+    - 0.0
+    - -11354.534788766528
+  - type: traction
+    region: load_group379
+    value:
+    - 0.0
+    - 0.0
+    - -12845.904942204528
+  - type: traction
+    region: load_group380
+    value:
+    - 0.0
+    - 0.0
+    - -14337.275095642524
+  - type: traction
+    region: load_group381
+    value:
+    - 0.0
+    - 0.0
+    - -15828.645249080522
+  - type: traction
+    region: load_group382
+    value:
+    - 0.0
+    - 0.0
+    - -17320.01540251849
+  - type: traction
+    region: load_group383
+    value:
+    - 0.0
+    - 0.0
+    - -18811.38555595652
+  - type: traction
+    region: load_group384
+    value:
+    - 0.0
+    - 0.0
+    - -20302.755709394536
+  - type: traction
+    region: load_group385
+    value:
+    - 0.0
+    - 0.0
+    - -21794.125862832552
+  - type: traction
+    region: load_group386
+    value:
+    - 0.0
+    - 0.0
+    - -5739.218013963049
+  - type: traction
+    region: load_group387
+    value:
+    - 0.0
+    - 0.0
+    - -12472.61183192705
+  - type: traction
+    region: load_group388
+    value:
+    - 0.0
+    - 0.0
+    - -13963.875537928474
+  - type: traction
+    region: load_group389
+    value:
+    - 0.0
+    - 0.0
+    - -15455.13924392993
+  - type: traction
+    region: load_group390
+    value:
+    - 0.0
+    - 0.0
+    - -16946.402949931333
+  - type: traction
+    region: load_group391
+    value:
+    - 0.0
+    - 0.0
+    - -18437.666655932757
+  - type: traction
+    region: load_group392
+    value:
+    - 0.0
+    - 0.0
+    - -19928.930361934217
+  - type: traction
+    region: load_group393
+    value:
+    - 0.0
+    - 0.0
+    - -21420.194067935627
+  - type: traction
+    region: load_group394
+    value:
+    - 0.0
+    - 0.0
+    - -11207.184935968267
+  - type: traction
+    region: load_group395
+    value:
+    - 0.0
+    - 0.0
+    - -12113.472586763099
+  - type: traction
+    region: load_group396
+    value:
+    - 0.0
+    - 0.0
+    - -13604.842740201128
+  - type: traction
+    region: load_group397
+    value:
+    - 0.0
+    - 0.0
+    - -15096.212893639113
+  - type: traction
+    region: load_group398
+    value:
+    - 0.0
+    - 0.0
+    - -16587.583047077118
+  - type: traction
+    region: load_group399
+    value:
+    - 0.0
+    - 0.0
+    - -18078.95320051512
+  - type: traction
+    region: load_group400
+    value:
+    - 0.0
+    - 0.0
+    - -19570.32335395314
+  - type: traction
+    region: load_group401
+    value:
+    - 0.0
+    - 0.0
+    - -21061.693507391145
+  - type: traction
+    region: load_group402
+    value:
+    - 0.0
+    - 0.0
+    - -22553.063660829153
+  - type: traction
+    region: load_group403
+    value:
+    - 0.0
+    - 0.0
+    - -6126.658642471493
+  - type: traction
+    region: load_group404
+    value:
+    - 0.0
+    - 0.0
+    - -13247.493088943931
+  - type: traction
+    region: load_group405
+    value:
+    - 0.0
+    - 0.0
+    - -14738.75679494538
+  - type: traction
+    region: load_group406
+    value:
+    - 0.0
+    - 0.0
+    - -16230.020500946814
+  - type: traction
+    region: load_group407
+    value:
+    - 0.0
+    - 0.0
+    - -17721.284206948236
+  - type: traction
+    region: load_group408
+    value:
+    - 0.0
+    - 0.0
+    - -19212.54791294964
+  - type: traction
+    region: load_group409
+    value:
+    - 0.0
+    - 0.0
+    - -20703.811618951084
+  - type: traction
+    region: load_group410
+    value:
+    - 0.0
+    - 0.0
+    - -22195.075324952526
+  - type: traction
+    region: load_group411
+    value:
+    - 0.0
+    - 0.0
+    - -11594.625564476735
+  - type: traction
+    region: load_group412
+    value:
+    - 0.0
+    - 0.0
+    - -12899.544333591592
+  - type: traction
+    region: load_group413
+    value:
+    - 0.0
+    - 0.0
+    - -14390.914487029542
+  - type: traction
+    region: load_group414
+    value:
+    - 0.0
+    - 0.0
+    - -15882.28464046755
+  - type: traction
+    region: load_group415
+    value:
+    - 0.0
+    - 0.0
+    - -17373.65479390558
+  - type: traction
+    region: load_group416
+    value:
+    - 0.0
+    - 0.0
+    - -18865.02494734357
+  - type: traction
+    region: load_group417
+    value:
+    - 0.0
+    - 0.0
+    - -20356.395100781563
+  - type: traction
+    region: load_group418
+    value:
+    - 0.0
+    - 0.0
+    - -21847.7652542196
+  - type: traction
+    region: load_group419
+    value:
+    - 0.0
+    - 0.0
+    - -23339.13540765758
+  - type: traction
+    region: load_group420
+    value:
+    - 0.0
+    - 0.0
+    - -6524.3351614832
+  - type: traction
+    region: load_group421
+    value:
+    - 0.0
+    - 0.0
+    - -14042.846126967346
+  - type: traction
+    region: load_group422
+    value:
+    - 0.0
+    - 0.0
+    - -15534.109832968761
+  - type: traction
+    region: load_group423
+    value:
+    - 0.0
+    - 0.0
+    - -17025.373538970176
+  - type: traction
+    region: load_group424
+    value:
+    - 0.0
+    - 0.0
+    - -18516.637244971607
+  - type: traction
+    region: load_group425
+    value:
+    - 0.0
+    - 0.0
+    - -20007.900950973086
+  - type: traction
+    region: load_group426
+    value:
+    - 0.0
+    - 0.0
+    - -21499.164656974463
+  - type: traction
+    region: load_group427
+    value:
+    - 0.0
+    - 0.0
+    - -22990.428362975872
+  - type: traction
+    region: load_group428
+    value:
+    - 0.0
+    - 0.0
+    - -11992.302083488392
+  - type: traction
+    region: load_group429
+    value:
+    - 0.0
+    - 0.0
+    - -13699.300123723362
+  - type: traction
+    region: load_group430
+    value:
+    - 0.0
+    - 0.0
+    - -15190.670277161335
+  - type: traction
+    region: load_group431
+    value:
+    - 0.0
+    - 0.0
+    - -16682.040430599365
+  - type: traction
+    region: load_group432
+    value:
+    - 0.0
+    - 0.0
+    - -18173.410584037316
+  - type: traction
+    region: load_group433
+    value:
+    - 0.0
+    - 0.0
+    - -19664.780737475347
+  - type: traction
+    region: load_group434
+    value:
+    - 0.0
+    - 0.0
+    - -21156.1508909134
+  - type: traction
+    region: load_group435
+    value:
+    - 0.0
+    - 0.0
+    - -22647.521044351357
+  - type: traction
+    region: load_group436
+    value:
+    - 0.0
+    - 0.0
+    - -24138.89119778941
+  - type: traction
+    region: load_group437
+    value:
+    - 0.0
+    - 0.0
+    - -6925.443215501107
+  - type: traction
+    region: load_group438
+    value:
+    - 0.0
+    - 0.0
+    - -14845.062235003152
+  - type: traction
+    region: load_group439
+    value:
+    - 0.0
+    - 0.0
+    - -16336.325941004568
+  - type: traction
+    region: load_group440
+    value:
+    - 0.0
+    - 0.0
+    - -17827.589647005996
+  - type: traction
+    region: load_group441
+    value:
+    - 0.0
+    - 0.0
+    - -19318.853353007442
+  - type: traction
+    region: load_group442
+    value:
+    - 0.0
+    - 0.0
+    - -20810.117059008873
+  - type: traction
+    region: load_group443
+    value:
+    - 0.0
+    - 0.0
+    - -22301.380765010304
+  - type: traction
+    region: load_group444
+    value:
+    - 0.0
+    - 0.0
+    - -23792.644471011765
+  - type: traction
+    region: load_group445
+    value:
+    - 0.0
+    - 0.0
+    - -12393.41013750636
+  - type: traction
+    region: load_group446
+    value:
+    - 0.0
+    - 0.0
+    - -14499.05591385515
+  - type: traction
+    region: load_group447
+    value:
+    - 0.0
+    - 0.0
+    - -15990.426067293158
+  - type: traction
+    region: load_group448
+    value:
+    - 0.0
+    - 0.0
+    - -17481.796220731176
+  - type: traction
+    region: load_group449
+    value:
+    - 0.0
+    - 0.0
+    - -18973.1663741692
+  - type: traction
+    region: load_group450
+    value:
+    - 0.0
+    - 0.0
+    - -20464.536527607146
+  - type: traction
+    region: load_group451
+    value:
+    - 0.0
+    - 0.0
+    - -21955.906681045148
+  - type: traction
+    region: load_group452
+    value:
+    - 0.0
+    - 0.0
+    - -23447.276834483157
+  - type: traction
+    region: load_group453
+    value:
+    - 0.0
+    - 0.0
+    - -24938.64698792118
+  - type: traction
+    region: load_group454
+    value:
+    - 0.0
+    - 0.0
+    - -7323.119734512835
+  - type: traction
+    region: load_group455
+    value:
+    - 0.0
+    - 0.0
+    - -15640.41527302662
+  - type: traction
+    region: load_group456
+    value:
+    - 0.0
+    - 0.0
+    - -17131.678979028067
+  - type: traction
+    region: load_group457
+    value:
+    - 0.0
+    - 0.0
+    - -18622.94268502949
+  - type: traction
+    region: load_group458
+    value:
+    - 0.0
+    - 0.0
+    - -20114.20639103093
+  - type: traction
+    region: load_group459
+    value:
+    - 0.0
+    - 0.0
+    - -21605.470097032383
+  - type: traction
+    region: load_group460
+    value:
+    - 0.0
+    - 0.0
+    - -23096.733803033778
+  - type: traction
+    region: load_group461
+    value:
+    - 0.0
+    - 0.0
+    - -24587.99750903521
+  - type: traction
+    region: load_group462
+    value:
+    - 0.0
+    - 0.0
+    - -12791.086656518084
+  - type: traction
+    region: load_group463
+    value:
+    - 0.0
+    - 0.0
+    - -15285.1276606836
+  - type: traction
+    region: load_group464
+    value:
+    - 0.0
+    - 0.0
+    - -16776.49781412157
+  - type: traction
+    region: load_group465
+    value:
+    - 0.0
+    - 0.0
+    - -18267.867967559578
+  - type: traction
+    region: load_group466
+    value:
+    - 0.0
+    - 0.0
+    - -19759.238120997572
+  - type: traction
+    region: load_group467
+    value:
+    - 0.0
+    - 0.0
+    - -21250.60827443558
+  - type: traction
+    region: load_group468
+    value:
+    - 0.0
+    - 0.0
+    - -22741.978427873553
+  - type: traction
+    region: load_group469
+    value:
+    - 0.0
+    - 0.0
+    - -24233.348581311555
+  - type: traction
+    region: load_group470
+    value:
+    - 0.0
+    - 0.0
+    - -25724.71873474957
+  - type: traction
+    region: load_group471
+    value:
+    - 0.0
+    - 0.0
+    - -7710.560363021267
+  - type: traction
+    region: load_group472
+    value:
+    - 0.0
+    - 0.0
+    - -16415.296530043463
+  - type: traction
+    region: load_group473
+    value:
+    - 0.0
+    - 0.0
+    - -17906.560236044916
+  - type: traction
+    region: load_group474
+    value:
+    - 0.0
+    - 0.0
+    - -19397.823942046343
+  - type: traction
+    region: load_group475
+    value:
+    - 0.0
+    - 0.0
+    - -20889.087648047753
+  - type: traction
+    region: load_group476
+    value:
+    - 0.0
+    - 0.0
+    - -22380.351354049184
+  - type: traction
+    region: load_group477
+    value:
+    - 0.0
+    - 0.0
+    - -23871.61506005066
+  - type: traction
+    region: load_group478
+    value:
+    - 0.0
+    - 0.0
+    - -25362.878766052072
+  - type: traction
+    region: load_group479
+    value:
+    - 0.0
+    - 0.0
+    - -13178.527285026477
+  - type: traction
+    region: load_group480
+    value:
+    - 0.0
+    - 0.0
+    - -16044.065458680201
+  - type: traction
+    region: load_group481
+    value:
+    - 0.0
+    - 0.0
+    - -17535.43561211819
+  - type: traction
+    region: load_group482
+    value:
+    - 0.0
+    - 0.0
+    - -19026.805765556193
+  - type: traction
+    region: load_group483
+    value:
+    - 0.0
+    - 0.0
+    - -20518.175918994217
+  - type: traction
+    region: load_group484
+    value:
+    - 0.0
+    - 0.0
+    - -22009.546072432226
+  - type: traction
+    region: load_group485
+    value:
+    - 0.0
+    - 0.0
+    - -23500.916225870234
+  - type: traction
+    region: load_group486
+    value:
+    - 0.0
+    - 0.0
+    - -24992.286379308218
+  - type: traction
+    region: load_group487
+    value:
+    - 0.0
+    - 0.0
+    - -26483.656532746216
+  - type: traction
+    region: load_group488
+    value:
+    - 0.0
+    - 0.0
+    - -8081.135884453842
+  - type: traction
+    region: load_group489
+    value:
+    - 0.0
+    - 0.0
+    - -17156.44757290866
+  - type: traction
+    region: load_group490
+    value:
+    - 0.0
+    - 0.0
+    - -18647.711278910065
+  - type: traction
+    region: load_group491
+    value:
+    - 0.0
+    - 0.0
+    - -20138.974984911503
+  - type: traction
+    region: load_group492
+    value:
+    - 0.0
+    - 0.0
+    - -21630.238690912924
+  - type: traction
+    region: load_group493
+    value:
+    - 0.0
+    - 0.0
+    - -23121.502396914337
+  - type: traction
+    region: load_group494
+    value:
+    - 0.0
+    - 0.0
+    - -24612.76610291579
+  - type: traction
+    region: load_group495
+    value:
+    - 0.0
+    - 0.0
+    - -26104.029808917163
+  - type: traction
+    region: load_group496
+    value:
+    - 0.0
+    - 0.0
+    - -13549.102806459072
+  - type: traction
+    region: load_group497
+    value:
+    - 0.0
+    - 0.0
+    - -16762.883671703916
+  - type: traction
+    region: load_group498
+    value:
+    - 0.0
+    - 0.0
+    - -18254.253825141914
+  - type: traction
+    region: load_group499
+    value:
+    - 0.0
+    - 0.0
+    - -19745.623978579955
+  - type: traction
+    region: load_group500
+    value:
+    - 0.0
+    - 0.0
+    - -21236.994132017884
+  - type: traction
+    region: load_group501
+    value:
+    - 0.0
+    - 0.0
+    - -22728.364285455926
+  - type: traction
+    region: load_group502
+    value:
+    - 0.0
+    - 0.0
+    - -24219.73443889389
+  - type: traction
+    region: load_group503
+    value:
+    - 0.0
+    - 0.0
+    - -25711.10459233191
+  - type: traction
+    region: load_group504
+    value:
+    - 0.0
+    - 0.0
+    - -27202.47474576995
+  - type: traction
+    region: load_group505
+    value:
+    - 0.0
+    - 0.0
+    - -8428.505648895922
+  - type: traction
+    region: load_group506
+    value:
+    - 0.0
+    - 0.0
+    - -17851.18710179278
+  - type: traction
+    region: load_group507
+    value:
+    - 0.0
+    - 0.0
+    - -19342.45080779423
+  - type: traction
+    region: load_group508
+    value:
+    - 0.0
+    - 0.0
+    - -20833.714513795647
+  - type: traction
+    region: load_group509
+    value:
+    - 0.0
+    - 0.0
+    - -22324.9782197971
+  - type: traction
+    region: load_group510
+    value:
+    - 0.0
+    - 0.0
+    - -23816.241925798488
+  - type: traction
+    region: load_group511
+    value:
+    - 0.0
+    - 0.0
+    - -25307.505631799955
+  - type: traction
+    region: load_group512
+    value:
+    - 0.0
+    - 0.0
+    - -26798.769337801386
+  - type: traction
+    region: load_group513
+    value:
+    - 0.0
+    - 0.0
+    - -13896.472570901173
+  - type: traction
+    region: load_group514
+    value:
+    - 0.0
+    - 0.0
+    - -17429.283120835877
+  - type: traction
+    region: load_group515
+    value:
+    - 0.0
+    - 0.0
+    - -18920.653274273893
+  - type: traction
+    region: load_group516
+    value:
+    - 0.0
+    - 0.0
+    - -20412.023427711894
+  - type: traction
+    region: load_group517
+    value:
+    - 0.0
+    - 0.0
+    - -21903.3935811499
+  - type: traction
+    region: load_group518
+    value:
+    - 0.0
+    - 0.0
+    - -23394.763734587876
+  - type: traction
+    region: load_group519
+    value:
+    - 0.0
+    - 0.0
+    - -24886.133888025928
+  - type: traction
+    region: load_group520
+    value:
+    - 0.0
+    - 0.0
+    - -26377.504041463882
+  - type: traction
+    region: load_group521
+    value:
+    - 0.0
+    - 0.0
+    - -27868.874194901917
+  - type: traction
+    region: load_group522
+    value:
+    - 0.0
+    - 0.0
+    - -8746.726063368713
+  - type: traction
+    region: load_group523
+    value:
+    - 0.0
+    - 0.0
+    - -18487.627930738367
+  - type: traction
+    region: load_group524
+    value:
+    - 0.0
+    - 0.0
+    - -19978.891636739794
+  - type: traction
+    region: load_group525
+    value:
+    - 0.0
+    - 0.0
+    - -21470.155342741247
+  - type: traction
+    region: load_group526
+    value:
+    - 0.0
+    - 0.0
+    - -22961.419048742646
+  - type: traction
+    region: load_group527
+    value:
+    - 0.0
+    - 0.0
+    - -24452.68275474409
+  - type: traction
+    region: load_group528
+    value:
+    - 0.0
+    - 0.0
+    - -25943.946460745494
+  - type: traction
+    region: load_group529
+    value:
+    - 0.0
+    - 0.0
+    - -27435.21016674692
+  - type: traction
+    region: load_group530
+    value:
+    - 0.0
+    - 0.0
+    - -14214.692985373911
+  - type: traction
+    region: load_group531
+    value:
+    - 0.0
+    - 0.0
+    - -18031.86152674053
+  - type: traction
+    region: load_group532
+    value:
+    - 0.0
+    - 0.0
+    - -19523.231680178505
+  - type: traction
+    region: load_group533
+    value:
+    - 0.0
+    - 0.0
+    - -21014.60183361653
+  - type: traction
+    region: load_group534
+    value:
+    - 0.0
+    - 0.0
+    - -22505.971987054538
+  - type: traction
+    region: load_group535
+    value:
+    - 0.0
+    - 0.0
+    - -23997.34214049252
+  - type: traction
+    region: load_group536
+    value:
+    - 0.0
+    - 0.0
+    - -25488.712293930523
+  - type: traction
+    region: load_group537
+    value:
+    - 0.0
+    - 0.0
+    - -26980.08244736852
+  - type: traction
+    region: load_group538
+    value:
+    - 0.0
+    - 0.0
+    - -28471.452600806493
+  - type: traction
+    region: load_group539
+    value:
+    - 0.0
+    - 0.0
+    - -9030.352288353328
+  - type: traction
+    region: load_group540
+    value:
+    - 0.0
+    - 0.0
+    - -19054.88038070759
+  - type: traction
+    region: load_group541
+    value:
+    - 0.0
+    - 0.0
+    - -20546.14408670902
+  - type: traction
+    region: load_group542
+    value:
+    - 0.0
+    - 0.0
+    - -22037.40779271046
+  - type: traction
+    region: load_group543
+    value:
+    - 0.0
+    - 0.0
+    - -23528.671498711883
+  - type: traction
+    region: load_group544
+    value:
+    - 0.0
+    - 0.0
+    - -25019.935204713325
+  - type: traction
+    region: load_group545
+    value:
+    - 0.0
+    - 0.0
+    - -26511.198910714695
+  - type: traction
+    region: load_group546
+    value:
+    - 0.0
+    - 0.0
+    - -28002.46261671614
+  - type: traction
+    region: load_group547
+    value:
+    - 0.0
+    - 0.0
+    - -14498.31921035855
+  - type: traction
+    region: load_group548
+    value:
+    - 0.0
+    - 0.0
+    - -18560.30860582667
+  - type: traction
+    region: load_group549
+    value:
+    - 0.0
+    - 0.0
+    - -20051.67875926468
+  - type: traction
+    region: load_group550
+    value:
+    - 0.0
+    - 0.0
+    - -21543.048912702718
+  - type: traction
+    region: load_group551
+    value:
+    - 0.0
+    - 0.0
+    - -23034.419066140694
+  - type: traction
+    region: load_group552
+    value:
+    - 0.0
+    - 0.0
+    - -24525.789219578728
+  - type: traction
+    region: load_group553
+    value:
+    - 0.0
+    - 0.0
+    - -26017.159373016693
+  - type: traction
+    region: load_group554
+    value:
+    - 0.0
+    - 0.0
+    - -27508.52952645475
+  - type: traction
+    region: load_group555
+    value:
+    - 0.0
+    - 0.0
+    - -28999.89967989272
+  - type: traction
+    region: load_group556
+    value:
+    - 0.0
+    - 0.0
+    - -9274.531400504198
+  - type: traction
+    region: load_group557
+    value:
+    - 0.0
+    - 0.0
+    - -19543.23860500937
+  - type: traction
+    region: load_group558
+    value:
+    - 0.0
+    - 0.0
+    - -21034.502311010787
+  - type: traction
+    region: load_group559
+    value:
+    - 0.0
+    - 0.0
+    - -22525.766017012254
+  - type: traction
+    region: load_group560
+    value:
+    - 0.0
+    - 0.0
+    - -24017.02972301368
+  - type: traction
+    region: load_group561
+    value:
+    - 0.0
+    - 0.0
+    - -25508.29342901511
+  - type: traction
+    region: load_group562
+    value:
+    - 0.0
+    - 0.0
+    - -26999.557135016526
+  - type: traction
+    region: load_group563
+    value:
+    - 0.0
+    - 0.0
+    - -28490.820841017958
+  - type: traction
+    region: load_group564
+    value:
+    - 0.0
+    - 0.0
+    - -14742.498322509457
+  - type: traction
+    region: load_group565
+    value:
+    - 0.0
+    - 0.0
+    - -19005.58248205779
+  - type: traction
+    region: load_group566
+    value:
+    - 0.0
+    - 0.0
+    - -20496.952635495807
+  - type: traction
+    region: load_group567
+    value:
+    - 0.0
+    - 0.0
+    - -21988.3227889338
+  - type: traction
+    region: load_group568
+    value:
+    - 0.0
+    - 0.0
+    - -23479.692942371817
+  - type: traction
+    region: load_group569
+    value:
+    - 0.0
+    - 0.0
+    - -24971.063095809815
+  - type: traction
+    region: load_group570
+    value:
+    - 0.0
+    - 0.0
+    - -26462.4332492478
+  - type: traction
+    region: load_group571
+    value:
+    - 0.0
+    - 0.0
+    - -27953.8034026858
+  - type: traction
+    region: load_group572
+    value:
+    - 0.0
+    - 0.0
+    - -29445.1735561238
+  - type: traction
+    region: load_group573
+    value:
+    - 0.0
+    - 0.0
+    - -9475.085427513128
+  - type: traction
+    region: load_group574
+    value:
+    - 0.0
+    - 0.0
+    - -19944.346659027207
+  - type: traction
+    region: load_group575
+    value:
+    - 0.0
+    - 0.0
+    - -21435.610365028602
+  - type: traction
+    region: load_group576
+    value:
+    - 0.0
+    - 0.0
+    - -22926.87407103008
+  - type: traction
+    region: load_group577
+    value:
+    - 0.0
+    - 0.0
+    - -24418.137777031472
+  - type: traction
+    region: load_group578
+    value:
+    - 0.0
+    - 0.0
+    - -25909.401483032918
+  - type: traction
+    region: load_group579
+    value:
+    - 0.0
+    - 0.0
+    - -27400.66518903432
+  - type: traction
+    region: load_group580
+    value:
+    - 0.0
+    - 0.0
+    - -28891.928895035726
+  - type: traction
+    region: load_group581
+    value:
+    - 0.0
+    - 0.0
+    - -14943.052349518317
+  - type: traction
+    region: load_group582
+    value:
+    - 0.0
+    - 0.0
+    - -19360.06439595844
+  - type: traction
+    region: load_group583
+    value:
+    - 0.0
+    - 0.0
+    - -20851.434549396432
+  - type: traction
+    region: load_group584
+    value:
+    - 0.0
+    - 0.0
+    - -22342.804702834463
+  - type: traction
+    region: load_group585
+    value:
+    - 0.0
+    - 0.0
+    - -23834.174856272424
+  - type: traction
+    region: load_group586
+    value:
+    - 0.0
+    - 0.0
+    - -25325.545009710433
+  - type: traction
+    region: load_group587
+    value:
+    - 0.0
+    - 0.0
+    - -26816.915163148435
+  - type: traction
+    region: load_group588
+    value:
+    - 0.0
+    - 0.0
+    - -28308.285316586407
+  - type: traction
+    region: load_group589
+    value:
+    - 0.0
+    - 0.0
+    - -29799.65547002442
+  - type: traction
+    region: load_group590
+    value:
+    - 0.0
+    - 0.0
+    - -9628.582834373985
+  - type: traction
+    region: load_group591
+    value:
+    - 0.0
+    - 0.0
+    - -20251.34147274893
+  - type: traction
+    region: load_group592
+    value:
+    - 0.0
+    - 0.0
+    - -21742.60517875035
+  - type: traction
+    region: load_group593
+    value:
+    - 0.0
+    - 0.0
+    - -23233.868884751806
+  - type: traction
+    region: load_group594
+    value:
+    - 0.0
+    - 0.0
+    - -24725.13259075319
+  - type: traction
+    region: load_group595
+    value:
+    - 0.0
+    - 0.0
+    - -26216.396296754647
+  - type: traction
+    region: load_group596
+    value:
+    - 0.0
+    - 0.0
+    - -27707.660002756085
+  - type: traction
+    region: load_group597
+    value:
+    - 0.0
+    - 0.0
+    - -29198.92370875745
+  - type: traction
+    region: load_group598
+    value:
+    - 0.0
+    - 0.0
+    - -15096.549756379221
+  - type: traction
+    region: load_group599
+    value:
+    - 0.0
+    - 0.0
+    - -19617.689063700782
+  - type: traction
+    region: load_group600
+    value:
+    - 0.0
+    - 0.0
+    - -21109.059217138787
+  - type: traction
+    region: load_group601
+    value:
+    - 0.0
+    - 0.0
+    - -22600.42937057678
+  - type: traction
+    region: load_group602
+    value:
+    - 0.0
+    - 0.0
+    - -24091.79952401478
+  - type: traction
+    region: load_group603
+    value:
+    - 0.0
+    - 0.0
+    - -25583.169677452774
+  - type: traction
+    region: load_group604
+    value:
+    - 0.0
+    - 0.0
+    - -27074.539830890797
+  - type: traction
+    region: load_group605
+    value:
+    - 0.0
+    - 0.0
+    - -28565.90998432878
+  - type: traction
+    region: load_group606
+    value:
+    - 0.0
+    - 0.0
+    - -30057.28013776678
+  - type: traction
+    region: load_group607
+    value:
+    - 0.0
+    - 0.0
+    - -9732.397237897861
+  - type: traction
+    region: load_group608
+    value:
+    - 0.0
+    - 0.0
+    - -20458.97027979668
+  - type: traction
+    region: load_group609
+    value:
+    - 0.0
+    - 0.0
+    - -21950.233985798113
+  - type: traction
+    region: load_group610
+    value:
+    - 0.0
+    - 0.0
+    - -23441.497691799537
+  - type: traction
+    region: load_group611
+    value:
+    - 0.0
+    - 0.0
+    - -24932.76139780096
+  - type: traction
+    region: load_group612
+    value:
+    - 0.0
+    - 0.0
+    - -26424.025103802385
+  - type: traction
+    region: load_group613
+    value:
+    - 0.0
+    - 0.0
+    - -27915.288809803824
+  - type: traction
+    region: load_group614
+    value:
+    - 0.0
+    - 0.0
+    - -29406.55251580524
+  - type: traction
+    region: load_group615
+    value:
+    - 0.0
+    - 0.0
+    - -15200.364159903098
+  - type: traction
+    region: load_group616
+    value:
+    - 0.0
+    - 0.0
+    - -19774.048455792734
+  - type: traction
+    region: load_group617
+    value:
+    - 0.0
+    - 0.0
+    - -21265.418609230743
+  - type: traction
+    region: load_group618
+    value:
+    - 0.0
+    - 0.0
+    - -22756.788762668737
+  - type: traction
+    region: load_group619
+    value:
+    - 0.0
+    - 0.0
+    - -24248.15891610674
+  - type: traction
+    region: load_group620
+    value:
+    - 0.0
+    - 0.0
+    - -25739.52906954474
+  - type: traction
+    region: load_group621
+    value:
+    - 0.0
+    - 0.0
+    - -27230.899222982734
+  - type: traction
+    region: load_group622
+    value:
+    - 0.0
+    - 0.0
+    - -28722.269376420772
+  - type: traction
+    region: load_group623
+    value:
+    - 0.0
+    - 0.0
+    - -30213.63952985878
+  - type: traction
+    region: load_group624
+    value:
+    - 0.0
+    - 0.0
+    - -9784.752344857585
+  - type: traction
+    region: load_group625
+    value:
+    - 0.0
+    - 0.0
+    - -20563.68049371611
+  - type: traction
+    region: load_group626
+    value:
+    - 0.0
+    - 0.0
+    - -22054.944199717545
+  - type: traction
+    region: load_group627
+    value:
+    - 0.0
+    - 0.0
+    - -23546.20790571897
+  - type: traction
+    region: load_group628
+    value:
+    - 0.0
+    - 0.0
+    - -25037.471611720393
+  - type: traction
+    region: load_group629
+    value:
+    - 0.0
+    - 0.0
+    - -26528.735317721836
+  - type: traction
+    region: load_group630
+    value:
+    - 0.0
+    - 0.0
+    - -28019.999023723256
+  - type: traction
+    region: load_group631
+    value:
+    - 0.0
+    - 0.0
+    - -29511.262729724695
+  - type: traction
+    region: load_group632
+    value:
+    - 0.0
+    - 0.0
+    - -15252.71926686281
+  - type: traction
+    region: load_group633
+    value:
+    - 0.0
+    - 0.0
+    - -9913.233609842227
+  - type: traction
+    region: load_group634
+    value:
+    - 0.0
+    - 0.0
+    - -10658.918686561225
+  - type: traction
+    region: load_group635
+    value:
+    - 0.0
+    - 0.0
+    - -11404.603763280225
+  - type: traction
+    region: load_group636
+    value:
+    - 0.0
+    - 0.0
+    - -12150.288839999226
+  - type: traction
+    region: load_group637
+    value:
+    - 0.0
+    - 0.0
+    - -12895.973916718238
+  - type: traction
+    region: load_group638
+    value:
+    - 0.0
+    - 0.0
+    - -13641.65899343723
+  - type: traction
+    region: load_group639
+    value:
+    - 0.0
+    - 0.0
+    - -14387.344070156223
+  - type: traction
+    region: load_group640
+    value:
+    - 0.0
+    - 0.0
+    - -15133.029146875226
+solver:
+  time:
+    total: 1.0
+    n_steps: 1
+    dt: 1.0
+  mechanical:
+    type: newton_krylov
+    linear_solver: cg
+    preconditioner: diagonal
+    rtol: 1.0e-09
+    nk_krylov_maxiter: 5000
+    maxiter: 100
+output:
+  directory: runs/N01/cuda-20261230T192139521817Z/results
+  format: npz
+  frequency: 1
+  fields:
+  - displacement
+  - stress
+  - strain
+optimization:
+  ti_type: f64

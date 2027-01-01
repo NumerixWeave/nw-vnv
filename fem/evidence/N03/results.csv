@@ -1,0 +1,6 @@
+run,quantity,variant,position,reference,observed,units,error,error_metric,limit,inside
+n03_hex8_L1,temperature_C,target,x=0.08 m,36.60311595901317,34.787030738065255,degC,1.8160852209479117,abs_K,0.5,false
+n03_hex8_L2,temperature_C,target,x=0.08 m,36.60311595901317,35.83357879637515,degC,0.7695371626380165,abs_K,0.5,false
+n03_hex8_L4,temperature_C,target,x=0.08 m,36.60311595901317,36.30045559395961,degC,0.30266036505355487,abs_K,0.5,true
+n03_hex8_L8,temperature_C,target,x=0.08 m,36.60311595901317,36.43320129868448,degC,0.1699146603286863,abs_K,0.5,true
+n03_hex8_L4|n03_hex8_L8,finest_pair_abs_change,,x=0.08 m,36.43320129868448,36.30045559395961,degC,0.13274570472486857,abs_K,0.15,true

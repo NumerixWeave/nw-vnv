@@ -1,0 +1,84 @@
+# PROPOSED. Large deflection of a 45-degree curved cantilever, solid model (N10, NAFEMS 3DNLG-5).
+# Mesh written by tools/mesh_n10.py. tools/run_n10.py writes one per run and sets mesh.file,
+# mesh.element_type, the material, the end load, solver.time, the solver options and
+# output.directory in the run's resolved.yaml.
+# Units: mm, N, N/mm^2 (the benchmark's E = 1e7 with the section 1 x 1 mm). Not SI.
+# End load: the driver replaces boundary_conditions.loads with the consistent nodal forces of a
+# uniform dead traction on the tip face (resultant Pz = 3000 N along +z through the face centroid)
+# and scales them by t / total before every solver step. Run without the driver, the single entry
+# below puts the whole load on the tip_centroid node at once.
+name: N10
+mesh:
+  file: meshes/N10.inp
+  element_type: hex20
+  dim: 3
+  scale_factor: 1.0
+physics:
+  mechanics:
+    enabled: true
+    formulation: total_lagrangian
+    analysis_type: quasi_static
+    geometric_stiffness: true
+    tl_tangent: symmetric
+# Elastic under total_lagrangian is the St. Venant-Kirchhoff law with these E and nu.
+materials:
+- id: 0
+  regions:
+  - 0
+  type: Elastic
+  Elastic:
+    E: 1.0e+7
+    nu: 0.0
+    rho: 1.0e-9
+boundary_conditions:
+  dirichlet:
+  - field: displacement
+    region: root
+    components:
+    - x
+    - y
+    - z
+    value: 0.0
+  loads:
+  - type: traction
+    region: tip_centroid
+    value:
+    - 0.0
+    - 0.0
+    - 3000.0
+# Pz from 0 to 3000 in 20 equal steps (case: 20, 40, 80).
+# Solver: the SVK tangent with geometric stiffness is the exact symmetric Jacobian under dead
+# loads. The slender member (length / thickness 78.5) gives an ill-conditioned system, so the
+# deck factorises it with the sparse direct solver (experimental, hence allow_experimental).
+# Full Newton steps: the first iterate of a load step carries a large spurious stretching
+# residual, and the residual-norm line search then stalls at step lengths near 1e-5. atol sits
+# above the round-off floor of the residual (about 1.5e-6 N).
+allow_experimental: true
+solver:
+  time:
+    total: 1.0
+    n_steps: 20
+    dt: 0.05
+    cutback:
+      enabled: true
+      factor: 0.5
+      max_cuts: 4
+  mechanical:
+    type: newton_krylov
+    linear_solver: direct
+    preconditioner: none
+    rtol: 1.0e-9
+    atol: 1.0e-4
+    maxiter: 40
+    line_search: none
+    nk_eta_choice: eisenstat_walker
+    nk_krylov_maxiter: 20000
+    load_predictor: tangent
+output:
+  directory: results/N10
+  frequency: 19
+  format: npz
+  fields:
+  - displacement
+optimization:
+  ti_type: f64

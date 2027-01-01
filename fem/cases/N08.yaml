@@ -1,0 +1,72 @@
+# Proposed study specification. Use inputs/ for native TiFEM decks.
+schema_version: '1.0'
+id: N08
+title: Rigid punch with plastic flow
+benchmark: R0026 NL5A
+claim: verification
+readiness: design
+status: NOT_RUN
+qualification_authorized: false
+objective: Check a nonuniform plastic zone and global equilibrium in a material benchmark.
+model: Select the prescribed-displacement plane-strain punch with bilinear isotropic hardening. Extrude
+  one layer with zero out-of-plane displacement. Reproduce the specified punch footprint and shear condition.
+parameters:
+  model: J2 bilinear isotropic hardening
+  values_to_confirm_against_R0026: true
+  half_width_m: 0.01
+  height_m: 0.01
+  punch_half_width_m: 0.0025
+  symmetry_fraction: 0.5
+  punch_interface: rough
+  bottom_support: roller
+  E_Pa: 250000000000.0
+  nu: 0.25
+  sigma0_Pa: 5000000.0
+  tangent_modulus_Pa: 12500000000.0
+  punch_displacement_m: 2.0e-06
+  displacement_stations_m:
+  - 2.0e-07
+  - 5.0e-07
+  - 1.0e-06
+  - 1.5e-06
+  - 2.0e-06
+  reaction_normalization: full punch force per unit depth divided by 2 a sigma0
+  reference_curve: null
+  base_increments: 20
+  depth_layers: 1
+  mesh_ratios:
+  - 1
+  - 2
+  - 4
+  - 8
+  increment_ratios:
+  - 1
+  - 0.5
+  - 0.25
+  authoritative_table: null
+study: Compare the small-strain solution with the authority curve. Halve the displacement increments twice
+  and refine the loaded edge independently.
+extraction: Sum vertical reactions on the punch. Normalize by model depth and symmetry fraction. Compare
+  only at specified displacement stations. Exclude the edge singularity from pointwise checks.
+reference: 'Use R0026 test NL5A (plane-strain rigid punch, bilinear isotropic hardening; Linkens, Rev.
+  1, January 1993, as cited in LLNL UCRL-TR-202577). The reference is a curve only. Check its loading
+  and normalization before scoring.'
+proposed_acceptance:
+  reaction_curve_peak_normalized_pct_max: 3
+  force_balance_relative_max: 1.0e-05
+prerequisites:
+- Confirm test identifier and exact material, geometry and reaction table.
+- Verify suitability of the prescribed-displacement boundary for the selected variant.
+sources:
+  R26: https://www.nafems.org/publications/resource_center/r0026/
+  NW: https://github.com/NumerixWeave/NumerixWeave/blob/ad783d398abeb7d17427821714d3b907a35969ce/apps/tifem/src/tifem/Sim_managers/config/schema.py
+  NL5: https://truegrid.com/Data/17VAVNAFEMSFiniteElementBenchmarksforMDGCodeVerification.pdf
+baseline_commit: ad783d398abeb7d17427821714d3b907a35969ce
+solver_inputs:
+- inputs/N08.yaml
+results_directory: evidence/N08/{run_id}/
+required_records:
+- manifest.json
+- metrics.csv
+- convergence.csv
+- review.md

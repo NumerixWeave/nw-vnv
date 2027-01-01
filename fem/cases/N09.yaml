@@ -1,0 +1,57 @@
+# Proposed study specification. Use inputs/ for native TiFEM decks.
+schema_version: '1.0'
+id: N09
+title: Simply supported solid plate modes
+benchmark: P18.FV52
+claim: verification
+readiness: design
+status: NOT_RUN
+qualification_authorized: false
+objective: Expose erroneous mass, restraints and spurious zero modes.
+model: Use 3D solids. Restrain vertical displacement on the four lower edges. Retain three in-plane rigid
+  modes. Use consistent units and report the mass approximation.
+parameters:
+  E_Pa: 200000000000.0
+  nu: 0.3
+  rho_kg_m3: 8000
+  targets_Hz:
+  - 45.897
+  - 109.44
+  - 109.44
+  refinements:
+  - 1
+  - 2
+  - 4
+  rigid_threshold_f_over_first: 1.0e-05
+study: Start with 8 × 8 × 3 HEX8 and 4 × 4 × 1 HEX20. Refine twice. Extract the smallest eigenpairs independently
+  from the free stiffness and mass operators.
+extraction: Count rigid modes before projection. Match bending modes by shape and compare repeated eigenspaces
+  together. A time-history spectrum is a supplementary check.
+reference: 'Two target sets are published, and R0015 states that NAFEMS gives theoretical and numerical
+  sets. ANSYS VM C5 and OptiStruct give 45.897, 109.44, 167.89, 193.59 and 206.19 Hz with E = 200 GPa.
+  Code_Aster SDLS502 gives 44.762, 110.52, 169.08, 193.93 and 206.64 Hz as the NAFEMS reference, with E
+  = 210 GPa in its text. The first elastic modes differ by 2.5 %, more than the 2 % limit. This plan scores
+  against the first set. Match the reference mode shapes before indexing.'
+proposed_acceptance:
+  rigid_modes_exact: 3
+  frequency_error_pct_max: 2
+  doublet_split_pct_max: 0.5
+prerequisites:
+- Obtain the dimensional drawing and reference shapes.
+- Provide a mass/stiffness operator adapter and eigensolver with null-space accounting.
+- 'The ANSYS VM C5 / OptiStruct set with E = 200 GPa is frozen (decision 24 December 2026). Check
+  against P18 and R0015 whether it is the theoretical or the numerical NAFEMS set before scoring.'
+sources:
+  P18: https://www.nafems.org/publications/resource_center/p18/
+  FV: https://2022.help.altair.com/2022.2/hwsolvers/os/topics/solvers/os/simply_supported_soid_square_plate_fv52_r.htm
+  R15: https://www.nafems.org/publications/resource_center/r0015/
+  VMC5: https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/ans_vm/Hlp_V_VMC5.html
+  SDLS: https://code-aster.org/doc/v15/man_v/v2/v2.03.502.pdf
+baseline_commit: ad783d398abeb7d17427821714d3b907a35969ce
+solver_inputs: []
+results_directory: evidence/N09/{run_id}/
+required_records:
+- manifest.json
+- metrics.csv
+- convergence.csv
+- review.md

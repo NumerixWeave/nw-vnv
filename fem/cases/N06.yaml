@@ -1,0 +1,83 @@
+# Proposed study specification. Use inputs/ for native TiFEM decks.
+schema_version: '1.0'
+id: N06
+title: Wrapped cylinder under pressure and heat
+benchmark: R0031/2
+claim: verification
+readiness: design
+status: NOT_RUN
+qualification_authorized: false
+objective: Verify circumferential orientation, thermal mismatch and the hoop stress jump.
+model: Use an isotropic liner and bonded circumferential winding. Apply internal pressure alone and with
+  uniform heating. Enforce the reference axial restraint. Integrate the static pressure into reference-face
+  nodal forces.
+parameters:
+  radii_m:
+  - 0.023
+  - 0.025
+  - 0.027
+  pressure_Pa: 200000000.0
+  delta_T_K:
+  - 0
+  - 130
+  radial_elements_per_layer:
+  - 2
+  - 4
+  - 8
+  - 16
+  probe_order:
+  - inner_23
+  - inner_25
+  - outer_25
+  - outer_27
+  target_MPa:
+  - - 1565.3
+    - 1429.7
+    - 874.7
+    - 759.1
+  - - 1381
+    - 1259.6
+    - 1056
+    - 936.1
+  liner_E_Pa: 210000000000.0
+  liner_nu: 0.3
+  liner_alpha_per_K: 2.0e-05
+  wrap_E_Pa:
+  - 130000000000.0
+  - 5000000000.0
+  wrap_nu12: 0.25
+  wrap_alpha_per_K:
+  - 3.0e-06
+  - 2.0e-05
+study: First solve the linear pressure case with globally rotated stiffness. Refine each layer and angular
+  spacing independently. Add the thermal branch after qualifying the rotated thermal strain implementation.
+extraction: Transform stress to cylindrical axes at each requested radius. At the bond report both one-sided
+  hoop stresses and the radial traction mismatch. Never smooth hoop stress across the interface.
+reference: 'At r=25 mm the liner and wrap target stresses are 1429.7 and 874.7 MPa under pressure. With
+  heating the liner target is 1259.6 MPa. The heated wrap target is disputed: 1056.0 MPa in OptiStruct,
+  1096 MPa in the Abaqus manual, whose own model gives about 1062 MPa. A generalized plane-strain
+  solution with zero net axial force gives 1062.4 MPa, which supports 1056.0. Do not score the heated
+  wrap stress before the R0031 table is checked.'
+proposed_acceptance:
+  each_hoop_error_pct_max: 5
+  radial_jump_over_pressure_pct_max: 2
+  finest_pair_change_pct_max: 2
+prerequisites:
+- Confirm complete orthotropic data, CTEs and axial constraints from R0031.
+- Qualify the linear thermal material mapping. The oriented TL route includes geometric nonlinearity.
+- 'Check the heated wrap stress at r=25 mm (1056.0 or 1096 MPa) and the R0031 issue (Abaqus cites Issue
+  2, 5 February 2001) against the original table.'
+sources:
+  R31: https://www.nafems.org/publications/resource_center/r0031/
+  WRAP: https://2024.help.altair.com/2024/hwsolvers/os/topics/solvers/os/nafems_composites_wrapped_thick_cylinder_r.htm
+  FEM: https://github.com/NumerixWeave/NumerixWeave/blob/ad783d398abeb7d17427821714d3b907a35969ce/docs/apps/tifem/document.md
+  WRAPA: https://docs.software.vt.edu/abaqusv2025/English/SIMACAEBMKRefMap/simabmk-c-compositetest2.htm
+baseline_commit: ad783d398abeb7d17427821714d3b907a35969ce
+solver_inputs:
+- inputs/N06.yaml
+results_directory: evidence/N06/{run_id}/
+required_records:
+- manifest.json
+- metrics.csv
+- convergence.csv
+- review.md

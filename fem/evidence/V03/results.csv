@@ -1,0 +1,25 @@
+run,quantity,variant,position,reference,observed,units,error,error_metric,limit,inside
+v03_hex8_L1,free_face_first_peak_time,,"free face, mean v_z",0.00018610790689998436,0.0001863065378579012,s,0.10672891938093404,scalar_pct,0.5,true
+v03_hex8_L1,free_face_first_peak_velocity,,"free face, mean v_z",2.0,1.9949967223854075,m/s,0.2501638807296258,scalar_pct,2,true
+v03_hex8_L1,gauge_reflected_peak_velocity,,"gauge z=0.5 m, mean v_z",1.0,1.0070119033747333,m/s,0.7011903374733341,scalar_pct,2,true
+v03_hex8_L1,gauge_reflected_sign,,"gauge z=0.5 m, mean v_z",1.0,1.0,1,0.0,sign_mismatch,0.0,true
+v03_hex8_L1,post_drive_energy_drift,consistent_mass,,0.0,0.19176277838631883,%,0.19176277838631883,drift_pct,0.5,true
+v03_hex8_L1,post_drive_energy_drift,lumped_mass,,0.0,0.006291760068780325,%,0.006291760068780325,drift_pct,0.5,true
+v03_hex8_L2,free_face_first_peak_time,,"free face, mean v_z",0.00018610790689998436,0.00018624801687862287,s,0.07528426974024575,scalar_pct,0.5,true
+v03_hex8_L2,free_face_first_peak_velocity,,"free face, mean v_z",2.0,1.9972849169550668,m/s,0.13575415224665877,scalar_pct,2,true
+v03_hex8_L2,gauge_reflected_peak_velocity,,"gauge z=0.5 m, mean v_z",1.0,1.0010093464765886,m/s,0.10093464765885685,scalar_pct,2,true
+v03_hex8_L2,gauge_reflected_sign,,"gauge z=0.5 m, mean v_z",1.0,1.0,1,0.0,sign_mismatch,0.0,true
+v03_hex8_L2,post_drive_energy_drift,consistent_mass,,0.0,0.04862069907720825,%,0.04862069907720825,drift_pct,0.5,true
+v03_hex8_L2,post_drive_energy_drift,lumped_mass,,0.0,0.0015971055288239988,%,0.0015971055288239988,drift_pct,0.5,true
+v03_hex8_L4,free_face_first_peak_time,,"free face, mean v_z",0.00018610790689998436,0.0001861475520589975,s,0.021302243238085678,scalar_pct,0.5,true
+v03_hex8_L4,free_face_first_peak_velocity,,"free face, mean v_z",2.0,1.9997985112093812,m/s,0.010074439530938228,scalar_pct,2,true
+v03_hex8_L4,gauge_reflected_peak_velocity,,"gauge z=0.5 m, mean v_z",1.0,0.9999564449638385,m/s,0.0043555036161491145,scalar_pct,2,true
+v03_hex8_L4,gauge_reflected_sign,,"gauge z=0.5 m, mean v_z",1.0,1.0,1,0.0,sign_mismatch,0.0,true
+v03_hex8_L4,post_drive_energy_drift,consistent_mass,,0.0,0.01219883061188017,%,0.01219883061188017,drift_pct,0.5,true
+v03_hex8_L4,post_drive_energy_drift,lumped_mass,,0.0,0.0004008263181070268,%,0.0004008263181070268,drift_pct,0.5,true
+v03_hex8_L8,free_face_first_peak_time,,"free face, mean v_z",0.00018610790689998436,0.00018612212853646505,s,0.007641607880919486,scalar_pct,0.5,true
+v03_hex8_L8,free_face_first_peak_velocity,,"free face, mean v_z",2.0,1.9994820465620002,m/s,0.02589767189998815,scalar_pct,2,true
+v03_hex8_L8,gauge_reflected_peak_velocity,,"gauge z=0.5 m, mean v_z",1.0,0.999770702810103,m/s,0.02292971898969487,scalar_pct,2,true
+v03_hex8_L8,gauge_reflected_sign,,"gauge z=0.5 m, mean v_z",1.0,1.0,1,0.0,sign_mismatch,0.0,true
+v03_hex8_L8,post_drive_energy_drift,consistent_mass,,0.0,0.003052358352277629,%,0.003052358352277629,drift_pct,0.5,true
+v03_hex8_L8,post_drive_energy_drift,lumped_mass,,0.0,0.00010030088318108587,%,0.00010030088318108587,drift_pct,0.5,true

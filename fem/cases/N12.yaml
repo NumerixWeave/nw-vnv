@@ -1,0 +1,49 @@
+# Proposed study specification. Use inputs/ for native TiFEM decks.
+schema_version: '1.0'
+id: N12
+title: Loaded pin in a bore
+benchmark: R0094/4
+claim: verification
+readiness: deferred
+status: NOT_RUN
+qualification_authorized: false
+objective: Assess moving contact between two deformable bodies.
+model: Resolve the pin and bore separately and reproduce the clearance, loading and friction law.
+parameters:
+  surface_refinement:
+  - 1
+  - 2
+  - 4
+  step_ratios:
+  - 1
+  - 0.5
+  - 0.25
+  friction_coefficient: null
+  authority_table: null
+study: Refine both contacting surfaces and halve load increments. Vary enforcement parameters independently
+  and record penetration and contact work.
+extraction: Measure pin displacement, contact arc and pressure distribution on the deformed surfaces.
+reference: 'R0094 gives reference curves only, computed with Abaqus and MARC. The limits are
+  code-to-code curve comparisons; Code_Aster regression values are not NAFEMS targets. Freeze the
+  geometry, reference paths and comparison stations before scheduling this case.'
+proposed_acceptance:
+  force_error_pct_max: 5
+  contact_extent_error_pct_max: 5
+  penetration_over_local_h_max: 0.01
+prerequisites:
+- Deformable-to-deformable sliding, separation and friction.
+- Obtain case data and verify the contact implementation. A planar wall is insufficient.
+- 'The R0094 text contradicts itself on plane strain against a finite thickness (Code_Aster SSNP156).
+  Freeze the thickness assumption.'
+sources:
+  R94: https://www.nafems.org/publications/resource_center/r0094/
+  MAP: https://www.nafems.org/publications/code-verification/optistruct-code-verification/
+  PIN: https://code-aster.org/doc/v15/man_v/v6/v6.03.156.pdf
+baseline_commit: ad783d398abeb7d17427821714d3b907a35969ce
+solver_inputs: []
+results_directory: evidence/N12/{run_id}/
+required_records:
+- manifest.json
+- metrics.csv
+- convergence.csv
+- review.md

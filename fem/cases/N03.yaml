@@ -1,0 +1,58 @@
+# Proposed study specification. Use inputs/ for native TiFEM decks.
+schema_version: '1.0'
+id: N03
+title: Sinusoidal transient conduction
+benchmark: P18.T3
+claim: verification
+readiness: pilot
+status: NOT_RUN
+qualification_authorized: false
+objective: Separate thermal time integration from spatial discretization.
+model: Extrude a 0.10 m bar. Start at 273.15 K. Maintain that temperature at x=0 and add 100 sin(πt/40)
+  K at the other end. Insulate all lateral faces.
+parameters:
+  length_m: 0.1
+  width_m: 0.01
+  k_W_mK: 35
+  cp_J_kgK: 440.5
+  rho_kg_m3: 7200
+  nx:
+  - 5
+  - 10
+  - 20
+  - 40
+  dt_s:
+  - 0.25
+  - 0.125
+  - 0.0625
+  - 0.03125
+  x_m: 0.08
+  time_s: 32
+  target_C: 36.6
+study: Use implicit integration first. At fixed mesh halve the step and the boundary table spacing independently.
+  Refine space at a converged step. Add explicit runs only below their diffusion stability bound.
+extraction: Interpolate at x=0.08 m and 32 s and subtract 273.15 K. Archive the probe trace and heat balance.
+  Verify table interpolation at intermediate times.
+reference: 'The revised T3 of P18 Rev. 3 (the original T3 was withdrawn as unsatisfactory) gives 36.60
+  C. The continuum series gives 36.6031 °C. Check the continuum series separately if refinement exposes
+  rounding or reference error.'
+proposed_acceptance:
+  temperature_abs_max_K: 0.5
+  finest_pair_abs_change_K: 0.15
+prerequisites:
+- Confirm the selected runtime reads tabular thermal Dirichlet values in kelvin.
+- Verify the coordinates and end labels from the reference diagram.
+sources:
+  P18: https://www.nafems.org/publications/resource_center/p18/
+  T3: https://docs.software.vt.edu/abaqusv2025/English/SIMACAEBMKRefMap/simabmk-c-t3.htm
+  NW: https://github.com/NumerixWeave/NumerixWeave/blob/ad783d398abeb7d17427821714d3b907a35969ce/apps/tifem/src/tifem/Sim_managers/config/schema.py
+  MT3: https://mooseframework.inl.gov/modules/heat_transfer/nafems_t3_verif.html
+baseline_commit: ad783d398abeb7d17427821714d3b907a35969ce
+solver_inputs:
+- inputs/N03.yaml
+results_directory: evidence/N03/{run_id}/
+required_records:
+- manifest.json
+- metrics.csv
+- convergence.csv
+- review.md

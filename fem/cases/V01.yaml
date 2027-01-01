@@ -1,0 +1,52 @@
+# Proposed study specification. Use inputs/ for native TiFEM decks.
+schema_version: '1.0'
+id: V01
+title: Pressurized thick cylinder
+benchmark: Lamé solution
+claim: verification
+readiness: pilot
+status: NOT_RUN
+qualification_authorized: false
+objective: Verify displacement and energy norms with an exact field.
+model: Use plane strain on a quarter annulus, symmetry rollers and a traction-free exterior. Integrate bore
+  pressure into consistent forces on the actual chordal mesh.
+parameters:
+  a_m: 0.01
+  b_m: 0.02
+  depth_m: 0.01
+  p_Pa: 1000000.0
+  E_Pa: 210000000000.0
+  nu: 0.3
+  locking_nu: 0.4999
+  refinement:
+  - 1
+  - 2
+  - 4
+  - 8
+  target_bore_hoop_Pa: 1666666.6666666667
+study: Double angular and radial counts together. Compare HEX8, Tet4, HEX20 and Tet10. Use curved quadratic
+  faces. Add a separate nearly incompressible series to diagnose locking.
+extraction: Integrate displacement and energy errors at quadrature points. Account for geometric approximation.
+  Recover the bore stress separately and never infer order from a point alone.
+reference: For zero outer pressure A=pa²/(b²−a²), B=Ab². Then σθ=A+B/r², σr=A−B/r² and u=(1+ν)[(1−2ν)Ar+B/r]/E.
+proposed_acceptance:
+  linear_L2_order_min: 1.8
+  quadratic_L2_order_min: 2.7
+  linear_energy_order_min: 0.9
+  quadratic_energy_order_min: 1.8
+  bore_error_pct_max: 3
+prerequisites:
+- Verify mesh and load resultants.
+- Apply the order gates to smooth, compressible runs only. Report locking separately.
+sources:
+  NW: https://github.com/NumerixWeave/NumerixWeave/blob/ad783d398abeb7d17427821714d3b907a35969ce/apps/tifem/src/tifem/Sim_managers/config/schema.py
+  R135: https://www.nafems.org/publications/resource_center/r0135/
+baseline_commit: ad783d398abeb7d17427821714d3b907a35969ce
+solver_inputs:
+- inputs/V01.yaml
+results_directory: evidence/V01/{run_id}/
+required_records:
+- manifest.json
+- metrics.csv
+- convergence.csv
+- review.md

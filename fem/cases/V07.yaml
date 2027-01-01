@@ -1,0 +1,55 @@
+# Proposed study specification. Use inputs/ for native TiFEM decks.
+schema_version: '1.0'
+id: V07
+title: Plate-impact spall
+benchmark: Demo 25, nominal A3
+claim: validation
+readiness: data hold
+status: NOT_RUN
+qualification_authorized: false
+objective: Separate wave and damage verification from independent validation of pullback.
+model: Use the tied OFHC flyer and target with lateral rollers. Keep the spall-only driver, EOS energy convention
+  and phase-field length fixed. The A3 assignment is inferred.
+parameters:
+  flyer_m: 0.00042
+  target_m: 0.00082
+  V_m_s: 246
+  h_m:
+  - 4.0e-06
+  - 2.0e-06
+  - 1.0e-06
+  b_m: 8.2e-06
+  cfl:
+  - 0.6
+  - 0.3
+  probe_every_steps: 10
+  plane_z_m: 0.0004
+  nominal_arrival_s: 2.00208509838295e-07
+  measured_trace: null
+study: Refine the column at fixed physical length scale. Halve the stable step independently. Compare subcycling
+  only after resolving the mechanical step.
+extraction: Record the free-face mean velocity at high cadence, first arrival, plateau, pullback, onset
+  and plane. Check bounded irreversible damage and the undamaged flyer.
+reference: Estimate arrival from L/(C₀+S₁V/2), plateau from V and the plane from flyer thickness. The acoustic
+  pullback estimate uses the strength input and cannot establish independent validation.
+proposed_acceptance:
+  arrival_error_pct_max: 5
+  plateau_error_pct_max: 3
+  plane_error_in_h_max: 3
+  measured_pullback_error_pct_max: 5
+  damage_decrease_max: 1.0e-08
+prerequisites:
+- Build meshes with Demo 25 and install a velocity probe.
+- Establish shot identity, time zero, input independence and raw trace uncertainty before validation.
+sources:
+  DEM: https://github.com/NumerixWeave/NumerixWeave/tree/ad783d398abeb7d17427821714d3b907a35969ce/examples/fem/demos
+  ZH: https://github.com/NumerixWeave/NumerixWeave/blob/ad783d398abeb7d17427821714d3b907a35969ce/examples/fem/demos/25_zhang2023_plate_impact_spall/README.md
+baseline_commit: ad783d398abeb7d17427821714d3b907a35969ce
+solver_inputs:
+- inputs/V07.yaml
+results_directory: evidence/V07/{run_id}/
+required_records:
+- manifest.json
+- metrics.csv
+- convergence.csv
+- review.md

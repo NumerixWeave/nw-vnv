@@ -1,0 +1,391 @@
+panel,series,x,y
+history,level 1,0.25,0.013358014001426
+history,level 1,0.5,0.03988835489815301
+history,level 1,0.75,0.07940329917374811
+history,level 1,1.0,0.13171310195036767
+history,level 1,1.25,0.19662601397476465
+history,level 1,1.5,0.27394830050826613
+history,level 1,1.75,0.36348426209031004
+history,level 1,2.0,0.4650362571447886
+history,level 1,2.25,0.5784047263960019
+history,level 1,2.5,0.7033882190646636
+history,level 1,2.75,0.8397834208097379
+history,level 1,3.0,0.9873851833855269
+history,level 1,3.25,1.1459865559809828
+history,level 1,3.5,1.3153788182083304
+history,level 1,3.75,1.4953515147095686
+history,level 1,4.0,1.6856924913460034
+history,level 1,4.25,1.8861879329397198
+history,level 1,4.5,2.0966224025315228
+history,level 1,4.75,2.3167788821240833
+history,level 1,5.0,2.546438814874932
+history,level 1,5.25,2.7853821487061623
+history,level 1,5.5,3.033387381297075
+history,level 1,5.75,3.290231606424527
+history,level 1,6.0,3.555690561618576
+history,level 1,6.25,3.829538677096707
+history,level 1,6.5,4.111549125943725
+history,level 1,6.75,4.40149387550224
+history,level 1,7.0,4.699143739937426
+history,level 1,7.25,5.004268433943594
+history,level 1,7.5,5.316636627555113
+history,level 1,7.75,5.6360160020279295
+history,level 1,8.0,5.962173306755005
+history,level 1,8.25,6.294874417181802
+history,level 1,8.5,6.63388439368498
+history,level 1,8.75,6.97896754137912
+history,level 1,9.0,7.329887470815606
+history,level 1,9.25,7.686407159538135
+history,level 1,9.5,8.048289014459101
+history,level 1,9.75,8.415294935020029
+history,level 1,10.0,8.787186377101364
+history,level 1,10.25,9.163724417644403
+history,level 1,10.5,9.544669819950798
+history,level 1,10.75,9.929783099621204
+history,level 1,11.0,10.318824591100224
+history,level 1,11.25,10.711554514788531
+history,level 1,11.5,11.107733044687677
+history,level 1,11.75,11.507120376541593
+history,level 1,12.0,11.909476796438184
+history,level 1,12.25,12.314562749834522
+history,level 1,12.5,12.722138910971466
+history,level 1,12.75,13.13196625263987
+history,level 1,13.0,13.543806116263227
+history,level 1,13.25,13.95742028226175
+history,level 1,13.5,14.372571040660205
+history,level 1,13.75,14.789021261906328
+history,level 1,14.0,15.206534467862241
+history,level 1,14.25,15.624874902934494
+history,level 1,14.5,16.04380760530728
+history,level 1,14.75,16.463098478243296
+history,level 1,15.0,16.882514361417464
+history,level 1,15.25,17.301823102248875
+history,level 1,15.5,17.720793627195462
+history,level 1,15.75,18.13919601297755
+history,level 1,16.0,18.556801557695962
+history,level 1,16.25,18.97338285180905
+history,level 1,16.5,19.388713848937016
+history,level 1,16.75,19.802569936457417
+history,level 1,17.0,20.21472800585991
+history,level 1,17.25,20.624966522825673
+history,level 1,17.5,21.03306559699911
+history,level 1,17.75,21.438807051419246
+history,level 1,18.0,21.841974491576707
+history,level 1,18.25,22.24235337406583
+history,level 1,18.5,22.639731074798533
+history,level 1,18.75,23.033896956748436
+history,level 1,19.0,23.424642437194166
+history,level 1,19.25,23.811761054429667
+history,level 1,19.5,24.1950485339122
+history,level 1,19.75,24.574302853815766
+history,level 1,20.0,24.94932430996107
+history,level 1,20.25,25.31991558009088
+history,level 1,20.5,25.685881787463018
+history,level 1,20.75,26.04703056373006
+history,level 1,21.0,26.403172111077367
+history,level 1,21.25,26.754119263592486
+history,level 1,21.5,27.099687547835742
+history,level 1,21.75,27.439695242585742
+history,level 1,22.0,27.773963437732277
+history,level 1,22.25,28.102316092290096
+history,level 1,22.5,28.42458009150579
+history,level 1,22.75,28.740585303034436
+history,level 1,23.0,29.05016463215776
+history,level 1,23.25,29.353154076020587
+history,level 1,23.5,29.649392776860054
+history,level 1,23.75,29.938723074204177
+history,level 1,24.0,30.220990556014897
+history,level 1,24.25,30.496044108754234
+history,level 1,24.5,30.76373596634909
+history,level 1,24.75,31.023921758033396
+history,level 1,25.0,31.2764605550459
+history,level 1,25.25,31.521214916162194
+history,level 1,25.5,31.758050932039907
+history,level 1,25.75,31.986838268358156
+history,level 1,26.0,32.20745020773006
+history,level 1,26.25,32.41976369037036
+history,level 1,26.5,32.62365935349908
+history,level 1,26.75,32.81902156946319
+history,level 1,27.0,33.00573848255925
+history,level 1,27.25,33.18370204453959
+history,level 1,27.5,33.352808048785846
+history,level 1,27.75,33.512956163134504
+history,level 1,28.0,33.66404996133855
+history,level 1,28.25,33.805996953151066
+history,level 1,28.5,33.93870861301673
+history,level 1,28.75,34.06210040735749
+history,level 1,29.0,34.176091820439865
+history,level 1,29.25,34.28060637881106
+history,level 1,29.5,34.37557167429344
+history,level 1,29.75,34.46091938552439
+history,level 1,30.0,34.536585298033
+history,level 1,30.25,34.60250932284242
+history,level 1,30.5,34.65863551358933
+history,level 1,30.75,34.704912082151566
+history,level 1,31.0,34.74129141277598
+history,level 1,31.25,34.76773007469899
+history,level 1,31.5,34.78418883325355
+history,level 1,31.75,34.79063265945564
+history,level 1,32.0,34.787030738065255
+history,level 8,0.25,2.8990838245590567e-05
+history,level 8,0.5,0.00019743078701139893
+history,level 8,0.75,0.000748702585326555
+history,level 8,1.0,0.0020898325568055043
+history,level 8,1.25,0.004794811579756697
+history,level 8,1.5,0.009584268719152078
+history,level 8,1.75,0.017290032333619365
+history,level 8,2.0,0.028813458517618074
+history,level 8,2.25,0.045084457475240924
+history,level 8,2.5,0.06702557719614788
+history,level 8,2.75,0.09552322817745562
+history,level 8,3.0,0.13140648895455342
+history,level 8,3.25,0.1754329258042162
+history,level 8,3.5,0.22828035813103043
+history,level 8,3.75,0.2905433426008699
+history,level 8,4.0,0.3627331952780537
+history,level 8,4.25,0.4452805205098116
+history,level 8,4.5,0.5385394022439982
+history,level 8,4.75,0.6427925995835722
+history,level 8,5.0,0.758257254315879
+history,level 8,5.25,0.885090756454872
+history,level 8,5.5,1.0233965237575262
+history,level 8,5.75,1.1732295354137818
+history,level 8,6.0,1.334601522686853
+history,level 8,6.25,1.5074857644474946
+history,level 8,6.5,1.6918214671936767
+history,level 8,6.75,1.8875177305847615
+history,level 8,7.0,2.0944571134260173
+history,level 8,7.25,2.3124988235017554
+history,level 8,7.5,2.541481559287206
+history,level 8,7.75,2.7812260335413725
+history,level 8,8.0,3.031537208991324
+history,level 8,8.25,3.2922062753796695
+history,level 8,8.5,3.5630123955109525
+history,level 8,8.75,3.8437242459202707
+history,level 8,9.0,4.134101375596742
+history,level 8,9.25,4.433895403980159
+history,level 8,9.5,4.7428510772944605
+history,level 8,9.75,5.060707200244565
+history,level 8,10.0,5.387197458211176
+history,level 8,10.25,5.722051143350882
+history,level 8,10.5,6.064993796442536
+history,level 8,10.75,6.415747774914621
+history,level 8,11.0,6.7740327562343055
+history,level 8,11.25,7.139566184723208
+history,level 8,11.5,7.512063668879648
+history,level 8,11.75,7.891239335413843
+history,level 8,12.0,8.276806145438627
+history,level 8,12.25,8.668476177580999
+history,level 8,12.5,9.065960882191177
+history,level 8,12.75,9.468971310302663
+history,level 8,13.0,9.877218320545921
+history,level 8,13.25,10.290412766815791
+history,level 8,13.5,10.708265669145362
+history,level 8,13.75,11.130488369932777
+history,level 8,14.0,11.556792677399073
+history,level 8,14.25,11.986890997919943
+history,level 8,14.5,12.420496458669902
+history,level 8,14.75,12.857323021835725
+history,level 8,15.0,13.297085591498444
+history,level 8,15.25,13.739500114145187
+history,level 8,15.5,14.184283673649077
+history,level 8,15.75,14.631154581450573
+history,level 8,16.0,15.079832462578338
+history,level 8,16.25,15.530038338066504
+history,level 8,16.5,15.981494704252441
+history,level 8,16.75,16.433925609375592
+history,level 8,17.0,16.88705672784255
+history,level 8,17.25,17.340615432473726
+history,level 8,17.5,17.794330865004667
+history,level 8,17.75,18.247934005075933
+history,level 8,18.0,18.701157737913434
+history,level 8,18.25,19.153736920870188
+history,level 8,18.5,19.60540844897571
+history,level 8,18.75,20.05591131961586
+history,level 8,19.0,20.504986696446224
+history,level 8,19.25,20.95237797262405
+history,level 8,19.5,21.397830833428714
+history,level 8,19.75,21.84109331832724
+history,level 8,20.0,22.281915882527414
+history,level 8,20.25,22.720051458054684
+history,level 8,20.5,23.15525551437429
+history,level 8,20.75,23.587286118581574
+history,level 8,21.0,24.01590399514305
+history,level 8,21.25,24.44087258525991
+history,level 8,21.5,24.861958105737642
+history,level 8,21.75,25.278929607484486
+history,level 8,22.0,25.69155903353783
+history,level 8,22.25,26.099621276618905
+history,level 8,22.5,26.50289423621473
+history,level 8,22.75,26.901158875176463
+history,level 8,23.0,27.294199275790447
+history,level 8,23.25,27.681802695299893
+history,level 8,23.5,28.063759620858036
+history,level 8,23.75,28.439863823882206
+history,level 8,24.0,28.809912413781944
+history,level 8,24.25,29.173705891030465
+history,level 8,24.5,29.53104819955098
+history,level 8,24.75,29.881746778386002
+history,level 8,25.0,30.22561261262075
+history,level 8,25.25,30.562460283528992
+history,level 8,25.5,30.892108017909322
+history,level 8,25.75,31.214377736582662
+history,level 8,26.0,31.529095102018573
+history,level 8,26.25,31.83608956506123
+history,level 8,26.5,32.13519441072282
+history,level 8,26.75,32.426246803015545
+history,level 8,27.0,32.70908782879263
+history,level 8,27.25,32.98356254056756
+history,level 8,27.5,33.249519998284995
+history,level 8,27.75,33.50681331001323
+history,level 8,28.0,33.75529967153062
+history,level 8,28.25,33.99484040478109
+history,level 8,28.5,34.2253009951682
+history,level 8,28.75,34.44655112766617
+history,level 8,29.0,34.65846472171944
+history,level 8,29.25,34.860919964908305
+history,level 8,29.5,35.0537993453554
+history,level 8,29.75,35.23698968285095
+history,level 8,30.0,35.41038215867388
+history,level 8,30.25,35.57387234408765
+history,level 8,30.5,35.727360227489044
+history,level 8,30.75,35.87075024019117
+history,level 8,31.0,36.00395128081999
+history,level 8,31.25,36.12687673830652
+history,level 8,31.5,36.239444513457386
+history,level 8,31.75,36.34157703908522
+history,level 8,32.0,36.43320129868448
+history,reference: series solution,0.25,8.828979214392518e-11
+history,reference: series solution,0.5,4.2142539458112083e-10
+history,reference: series solution,0.75,3.619596129766922e-07
+history,reference: series solution,1.0,1.4349216190256975e-05
+history,reference: series solution,1.25,0.00014522693755486538
+history,reference: series solution,1.5,0.0007278907421429115
+history,reference: series solution,1.75,0.00241465409812347
+history,reference: series solution,2.0,0.0061470945920710784
+history,reference: series solution,2.25,0.013058738976753914
+history,reference: series solution,2.5,0.024366395849165223
+history,reference: series solution,2.75,0.04128099901389848
+history,reference: series solution,3.0,0.0649460898402704
+history,reference: series solution,3.25,0.09640112741128859
+history,reference: series solution,3.5,0.13656351774044007
+history,reference: series solution,3.75,0.18622338966090835
+history,reference: series solution,4.0,0.24604638632005904
+history,reference: series solution,4.25,0.3165810847589823
+history,reference: series solution,4.5,0.3982687655693318
+history,reference: series solution,4.75,0.4914540735198203
+history,reference: series solution,5.0,0.5963956784128754
+history,reference: series solution,5.25,0.7132764243616918
+history,reference: series solution,5.5,0.8422127005015156
+history,reference: series solution,5.75,0.9832629196751819
+history,reference: series solution,6.0,1.1364350846361504
+history,reference: series solution,6.25,1.3016934750189169
+history,reference: series solution,6.5,1.4789645170124766
+history,reference: series solution,6.75,1.6681419107638817
+history,reference: series solution,7.0,1.8690910941771444
+history,reference: series solution,7.25,2.08165311990568
+history,reference: series solution,7.5,2.3056480174668104
+history,reference: series solution,7.75,2.5408777060954515
+history,reference: series solution,8.0,2.7871285171493065
+history,reference: series solution,8.25,3.0441733781402966
+history,reference: series solution,8.5,3.31177370410366
+history,reference: series solution,8.75,3.5896810361857154
+history,reference: series solution,9.0,3.8776384620900273
+history,reference: series solution,9.25,4.175381848376647
+history,reference: series solution,9.5,4.48264091052949
+history,reference: series solution,9.75,4.799140143149683
+history,reference: series solution,10.0,5.124599629545779
+history,reference: series solution,10.25,5.4587357473219855
+history,reference: series solution,10.5,5.801261784263256
+history,reference: series solution,10.75,6.151888476832901
+history,reference: series solution,11.0,6.510324481892404
+history,reference: series solution,11.25,6.876276790787095
+history,reference: series solution,11.5,7.249451093680381
+history,reference: series solution,11.75,7.629552100936365
+history,reference: series solution,12.0,8.016283827418835
+history,reference: series solution,12.25,8.409349844774017
+history,reference: series solution,12.5,8.808453506074654
+history,reference: series solution,12.75,9.213298146609805
+history,reference: series solution,13.0,9.623587264092626
+history,reference: series solution,13.25,10.039024681117759
+history,reference: series solution,13.5,10.45931469231901
+history,reference: series solution,13.75,10.884162198348513
+history,reference: series solution,14.0,11.313272828515109
+history,reference: series solution,14.25,11.74635305367241
+history,reference: series solution,14.5,12.183110290734922
+history,reference: series solution,14.75,12.623253000014934
+history,reference: series solution,15.0,13.06649077641312
+history,reference: series solution,15.25,13.512534435356283
+history,reference: series solution,15.5,13.961096094254778
+history,reference: series solution,15.75,14.411889250147391
+history,reference: series solution,16.0,14.864628854109052
+history,reference: series solution,16.25,15.319031382917892
+history,reference: series solution,16.5,15.774814908408551
+history,reference: series solution,16.75,16.231699164877778
+history,reference: series solution,17.0,16.6894056148558
+history,reference: series solution,17.25,17.147657513511206
+history,reference: series solution,17.5,17.606179971916113
+history,reference: series solution,17.75,18.0647000193644
+history,reference: series solution,18.0,18.522946664903827
+history,reference: series solution,18.25,18.98065095821755
+history,reference: series solution,18.5,19.437546049965746
+history,reference: series solution,18.75,19.893367251678985
+history,reference: series solution,19.0,20.34785209527602
+history,reference: series solution,19.25,20.80074039226416
+history,reference: series solution,19.5,21.25177429266597
+history,reference: series solution,19.75,21.700698343704904
+history,reference: series solution,20.0,22.147259548271812
+history,reference: series solution,20.25,22.591207423185356
+history,reference: series solution,20.5,23.032294057252034
+history,reference: series solution,20.75,23.47027416912404
+history,reference: series solution,21.0,23.904905164948264
+history,reference: series solution,21.25,24.335947195793782
+history,reference: series solution,21.5,24.763163214841843
+history,reference: series solution,21.75,25.18631903431794
+history,reference: series solution,22.0,25.605183382142606
+history,reference: series solution,22.25,26.019527958275322
+history,reference: series solution,22.5,26.429127490722916
+history,reference: series solution,22.75,26.83375979118282
+history,reference: series solution,23.0,27.233205810289263
+history,reference: series solution,23.25,27.627249692429757
+history,reference: series solution,23.5,28.015678830098032
+history,reference: series solution,23.75,28.398283917748827
+history,reference: series solution,24.0,28.774859005119275
+history,reference: series solution,24.25,29.145201549981575
+history,reference: series solution,24.5,29.509112470290873
+history,reference: series solution,24.75,29.86639619569281
+history,reference: series solution,25.0,30.216860718354503
+history,reference: series solution,25.25,30.560317643083597
+history,reference: series solution,25.5,30.896582236699498
+history,reference: series solution,25.75,31.225473476621897
+history,reference: series solution,26.0,31.54681409864153
+history,reference: series solution,26.25,31.860430643838743
+history,reference: series solution,26.5,32.16615350461617
+history,reference: series solution,26.75,32.46381696981177
+history,reference: series solution,27.0,32.753259268859836
+history,reference: series solution,27.25,33.03432261496737
+history,reference: series solution,27.5,33.306853247274596
+history,reference: series solution,27.75,33.570701471968654
+history,reference: series solution,28.0,33.82572170232038
+history,reference: series solution,28.25,34.07177249761446
+history,reference: series solution,28.5,34.30871660094487
+history,reference: series solution,28.75,34.53642097584705
+history,reference: series solution,29.0,34.75475684174014
+history,reference: series solution,29.25,34.96359970815266
+history,reference: series solution,29.5,35.16282940770624
+history,reference: series solution,29.75,35.35233012783262
+history,reference: series solution,30.0,35.53199044119988
+history,reference: series solution,30.25,35.701703334825005
+history,reference: series solution,30.5,35.86136623785039
+history,reference: series solution,30.75,36.0108810479627
+history,reference: series solution,31.0,36.150154156433786
+history,reference: series solution,31.25,36.279096471763644
+history,reference: series solution,31.5,36.39762344190643
+history,reference: series solution,31.75,36.50565507506167
+history,reference: series solution,32.0,36.60311595901317
+error,HEX8,1.0,1.8160852209479117
+error,HEX8,2.0,0.7695371626380165
+error,HEX8,4.0,0.30266036505355487
+error,HEX8,8.0,0.1699146603286863
+error,limit 0.5 K,1.0,0.5
+error,limit 0.5 K,8.0,0.5

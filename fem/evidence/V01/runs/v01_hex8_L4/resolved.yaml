@@ -1,0 +1,841 @@
+name: V01
+mesh:
+  file: meshes/V01.inp
+  element_type: hex8
+  dim: 3
+  scale_factor: 1.0
+  integration: full
+physics:
+  mechanics:
+    enabled: true
+    formulation: small_strain
+    analysis_type: quasi_static
+materials:
+- id: 0
+  regions:
+  - 0
+  type: Elastic
+  Elastic:
+    E: 210000000000.0
+    nu: 0.3
+    rho: 7800.0
+boundary_conditions:
+  dirichlet:
+  - field: displacement
+    region: plane_x
+    value: 0.0
+    components:
+    - x
+  - field: displacement
+    region: plane_y
+    value: 0.0
+    components:
+    - y
+  - field: displacement
+    region: axial
+    value: 0.0
+    components:
+    - z
+  loads:
+  - type: traction
+    region: node1
+    value:
+    - 0.6135307130728073
+    - 0.00752953259489271
+    - 0.0
+  - type: traction
+    region: node18
+    value:
+    - 1.2266918581854505
+    - 0.030113594870688314
+    - 0.0
+  - type: traction
+    region: node1106
+    value:
+    - 0.6135307130728073
+    - 0.00752953259489271
+    - 0.0
+  - type: traction
+    region: node1123
+    value:
+    - 1.2266918581854505
+    - 0.030113594870688314
+    - 0.0
+  - type: traction
+    region: node35
+    value:
+    - 1.2255833769188786
+    - 0.06020905043785385
+    - 0.0
+  - type: traction
+    region: node1140
+    value:
+    - 1.2255833769188786
+    - 0.06020905043785385
+    - 0.0
+  - type: traction
+    region: node52
+    value:
+    - 1.2237366500535647
+    - 0.09026823832438985
+    - 0.0
+  - type: traction
+    region: node1157
+    value:
+    - 1.2237366500535647
+    - 0.09026823832438985
+    - 0.0
+  - type: traction
+    region: node69
+    value:
+    - 1.221152789988719
+    - 0.1202730519995034
+    - 0.0
+  - type: traction
+    region: node1174
+    value:
+    - 1.221152789988719
+    - 0.1202730519995034
+    - 0.0
+  - type: traction
+    region: node86
+    value:
+    - 1.2178333531450287
+    - 0.15020541768539458
+    - 0.0
+  - type: traction
+    region: node1191
+    value:
+    - 1.2178333531450287
+    - 0.15020541768539458
+    - 0.0
+  - type: traction
+    region: node103
+    value:
+    - 1.2137803390271256
+    - 0.18004730524422052
+    - 0.0
+  - type: traction
+    region: node1208
+    value:
+    - 1.2137803390271256
+    - 0.18004730524422052
+    - 0.0
+  - type: traction
+    region: node120
+    value:
+    - 1.2089961890191625
+    - 0.20978073903876562
+    - 0.0
+  - type: traction
+    region: node1225
+    value:
+    - 1.2089961890191625
+    - 0.20978073903876562
+    - 0.0
+  - type: traction
+    region: node137
+    value:
+    - 1.2034837849142146
+    - 0.2393878087603163
+    - 0.0
+  - type: traction
+    region: node1242
+    value:
+    - 1.2034837849142146
+    - 0.2393878087603163
+    - 0.0
+  - type: traction
+    region: node154
+    value:
+    - 1.1972464471783906
+    - 0.2688506802171623
+    - 0.0
+  - type: traction
+    region: node1259
+    value:
+    - 1.1972464471783906
+    - 0.2688506802171623
+    - 0.0
+  - type: traction
+    region: node171
+    value:
+    - 1.1902879329507143
+    - 0.29815160607721874
+    - 0.0
+  - type: traction
+    region: node1276
+    value:
+    - 1.1902879329507143
+    - 0.29815160607721874
+    - 0.0
+  - type: traction
+    region: node188
+    value:
+    - 1.182612433779962
+    - 0.32727293655837686
+    - 0.0
+  - type: traction
+    region: node1293
+    value:
+    - 1.182612433779962
+    - 0.32727293655837686
+    - 0.0
+  - type: traction
+    region: node205
+    value:
+    - 1.174224573099829
+    - 0.35619713006007725
+    - 0.0
+  - type: traction
+    region: node1310
+    value:
+    - 1.174224573099829
+    - 0.35619713006007725
+    - 0.0
+  - type: traction
+    region: node222
+    value:
+    - 1.165129403443943
+    - 0.38490676372970184
+    - 0.0
+  - type: traction
+    region: node1327
+    value:
+    - 1.165129403443943
+    - 0.38490676372970184
+    - 0.0
+  - type: traction
+    region: node239
+    value:
+    - 1.1553324034024144
+    - 0.4133845439574426
+    - 0.0
+  - type: traction
+    region: node1344
+    value:
+    - 1.1553324034024144
+    - 0.4133845439574426
+    - 0.0
+  - type: traction
+    region: node256
+    value:
+    - 1.1448394743217434
+    - 0.4416133167933507
+    - 0.0
+  - type: traction
+    region: node1361
+    value:
+    - 1.1448394743217434
+    - 0.4416133167933507
+    - 0.0
+  - type: traction
+    region: node273
+    value:
+    - 1.133656936750043
+    - 0.46957607828020803
+    - 0.0
+  - type: traction
+    region: node1378
+    value:
+    - 1.133656936750043
+    - 0.46957607828020803
+    - 0.0
+  - type: traction
+    region: node290
+    value:
+    - 1.1217915266298077
+    - 0.49725598469608534
+    - 0.0
+  - type: traction
+    region: node1395
+    value:
+    - 1.1217915266298077
+    - 0.49725598469608534
+    - 0.0
+  - type: traction
+    region: node307
+    value:
+    - 1.109250391240419
+    - 0.5246363627003838
+    - 0.0
+  - type: traction
+    region: node1412
+    value:
+    - 1.109250391240419
+    - 0.5246363627003838
+    - 0.0
+  - type: traction
+    region: node324
+    value:
+    - 1.0960410848928885
+    - 0.5517007193772075
+    - 0.0
+  - type: traction
+    region: node1429
+    value:
+    - 1.0960410848928885
+    - 0.5517007193772075
+    - 0.0
+  - type: traction
+    region: node341
+    value:
+    - 1.0821715643794363
+    - 0.5784327521700947
+    - 0.0
+  - type: traction
+    region: node1446
+    value:
+    - 1.0821715643794363
+    - 0.5784327521700947
+    - 0.0
+  - type: traction
+    region: node358
+    value:
+    - 1.0676501841806003
+    - 0.6048163587020743
+    - 0.0
+  - type: traction
+    region: node1463
+    value:
+    - 1.0676501841806003
+    - 0.6048163587020743
+    - 0.0
+  - type: traction
+    region: node375
+    value:
+    - 1.052485691432829
+    - 0.6308356464751084
+    - 0.0
+  - type: traction
+    region: node1480
+    value:
+    - 1.052485691432829
+    - 0.6308356464751084
+    - 0.0
+  - type: traction
+    region: node392
+    value:
+    - 1.0366872206595121
+    - 0.656474942443172
+    - 0.0
+  - type: traction
+    region: node1497
+    value:
+    - 1.0366872206595121
+    - 0.656474942443172
+    - 0.0
+  - type: traction
+    region: node409
+    value:
+    - 1.0202642882687036
+    - 0.6817188024530862
+    - 0.0
+  - type: traction
+    region: node1514
+    value:
+    - 1.0202642882687036
+    - 0.6817188024530862
+    - 0.0
+  - type: traction
+    region: node426
+    value:
+    - 1.0032267868207811
+    - 0.7065520205475073
+    - 0.0
+  - type: traction
+    region: node1531
+    value:
+    - 1.0032267868207811
+    - 0.7065520205475073
+    - 0.0
+  - type: traction
+    region: node443
+    value:
+    - 0.9855849790695383
+    - 0.730959638124435
+    - 0.0
+  - type: traction
+    region: node1548
+    value:
+    - 0.9855849790695383
+    - 0.730959638124435
+    - 0.0
+  - type: traction
+    region: node460
+    value:
+    - 0.9673494917803024
+    - 0.7549269529476981
+    - 0.0
+  - type: traction
+    region: node1565
+    value:
+    - 0.9673494917803024
+    - 0.7549269529476981
+    - 0.0
+  - type: traction
+    region: node477
+    value:
+    - 0.9485313093287477
+    - 0.7784395280030434
+    - 0.0
+  - type: traction
+    region: node1582
+    value:
+    - 0.9485313093287477
+    - 0.7784395280030434
+    - 0.0
+  - type: traction
+    region: node494
+    value:
+    - 0.9291417670843211
+    - 0.801483200194447
+    - 0.0
+  - type: traction
+    region: node1599
+    value:
+    - 0.9291417670843211
+    - 0.801483200194447
+    - 0.0
+  - type: traction
+    region: node511
+    value:
+    - 0.9091925445822517
+    - 0.8240440888754395
+    - 0.0
+  - type: traction
+    region: node1616
+    value:
+    - 0.9091925445822517
+    - 0.8240440888754395
+    - 0.0
+  - type: traction
+    region: node528
+    value:
+    - 0.8886956584882275
+    - 0.8461086042102886
+    - 0.0
+  - type: traction
+    region: node1633
+    value:
+    - 0.8886956584882275
+    - 0.8461086042102886
+    - 0.0
+  - type: traction
+    region: node545
+    value:
+    - 0.8676634553600004
+    - 0.8676634553600026
+    - 0.0
+  - type: traction
+    region: node1650
+    value:
+    - 0.8676634553600004
+    - 0.8676634553600026
+    - 0.0
+  - type: traction
+    region: node562
+    value:
+    - 0.8461086042102928
+    - 0.888695658488232
+    - 0.0
+  - type: traction
+    region: node1667
+    value:
+    - 0.8461086042102928
+    - 0.888695658488232
+    - 0.0
+  - type: traction
+    region: node579
+    value:
+    - 0.8240440888754395
+    - 0.909192544582254
+    - 0.0
+  - type: traction
+    region: node1684
+    value:
+    - 0.8240440888754395
+    - 0.909192544582254
+    - 0.0
+  - type: traction
+    region: node596
+    value:
+    - 0.801483200194447
+    - 0.9291417670843211
+    - 0.0
+  - type: traction
+    region: node1701
+    value:
+    - 0.801483200194447
+    - 0.9291417670843211
+    - 0.0
+  - type: traction
+    region: node613
+    value:
+    - 0.7784395280030434
+    - 0.9485313093287477
+    - 0.0
+  - type: traction
+    region: node1718
+    value:
+    - 0.7784395280030434
+    - 0.9485313093287477
+    - 0.0
+  - type: traction
+    region: node630
+    value:
+    - 0.7549269529476939
+    - 0.9673494917803003
+    - 0.0
+  - type: traction
+    region: node1735
+    value:
+    - 0.7549269529476939
+    - 0.9673494917803003
+    - 0.0
+  - type: traction
+    region: node647
+    value:
+    - 0.7309596381244394
+    - 0.9855849790695383
+    - 0.0
+  - type: traction
+    region: node1752
+    value:
+    - 0.7309596381244394
+    - 0.9855849790695383
+    - 0.0
+  - type: traction
+    region: node664
+    value:
+    - 0.7065520205475118
+    - 1.003226786820779
+    - 0.0
+  - type: traction
+    region: node1769
+    value:
+    - 0.7065520205475118
+    - 1.003226786820779
+    - 0.0
+  - type: traction
+    region: node681
+    value:
+    - 0.6817188024530818
+    - 1.0202642882687014
+    - 0.0
+  - type: traction
+    region: node1786
+    value:
+    - 0.6817188024530818
+    - 1.0202642882687014
+    - 0.0
+  - type: traction
+    region: node698
+    value:
+    - 0.656474942443172
+    - 1.0366872206595164
+    - 0.0
+  - type: traction
+    region: node1803
+    value:
+    - 0.656474942443172
+    - 1.0366872206595164
+    - 0.0
+  - type: traction
+    region: node715
+    value:
+    - 0.6308356464751084
+    - 1.052485691432829
+    - 0.0
+  - type: traction
+    region: node1820
+    value:
+    - 0.6308356464751084
+    - 1.052485691432829
+    - 0.0
+  - type: traction
+    region: node732
+    value:
+    - 0.6048163587020701
+    - 1.067650184180596
+    - 0.0
+  - type: traction
+    region: node1837
+    value:
+    - 0.6048163587020701
+    - 1.067650184180596
+    - 0.0
+  - type: traction
+    region: node749
+    value:
+    - 0.578432752170099
+    - 1.0821715643794385
+    - 0.0
+  - type: traction
+    region: node1854
+    value:
+    - 0.578432752170099
+    - 1.0821715643794385
+    - 0.0
+  - type: traction
+    region: node766
+    value:
+    - 0.5517007193772119
+    - 1.0960410848928908
+    - 0.0
+  - type: traction
+    region: node1871
+    value:
+    - 0.5517007193772119
+    - 1.0960410848928908
+    - 0.0
+  - type: traction
+    region: node783
+    value:
+    - 0.5246363627003838
+    - 1.109250391240419
+    - 0.0
+  - type: traction
+    region: node1888
+    value:
+    - 0.5246363627003838
+    - 1.109250391240419
+    - 0.0
+  - type: traction
+    region: node800
+    value:
+    - 0.49725598469608534
+    - 1.121791526629809
+    - 0.0
+  - type: traction
+    region: node1905
+    value:
+    - 0.49725598469608534
+    - 1.121791526629809
+    - 0.0
+  - type: traction
+    region: node817
+    value:
+    - 0.46957607828020365
+    - 1.1336569367500386
+    - 0.0
+  - type: traction
+    region: node1922
+    value:
+    - 0.46957607828020365
+    - 1.1336569367500386
+    - 0.0
+  - type: traction
+    region: node834
+    value:
+    - 0.44161331679335064
+    - 1.1448394743217447
+    - 0.0
+  - type: traction
+    region: node1939
+    value:
+    - 0.44161331679335064
+    - 1.1448394743217447
+    - 0.0
+  - type: traction
+    region: node851
+    value:
+    - 0.41338454395744695
+    - 1.1553324034024177
+    - 0.0
+  - type: traction
+    region: node1956
+    value:
+    - 0.41338454395744695
+    - 1.1553324034024177
+    - 0.0
+  - type: traction
+    region: node868
+    value:
+    - 0.38490676372970184
+    - 1.165129403443943
+    - 0.0
+  - type: traction
+    region: node1973
+    value:
+    - 0.38490676372970184
+    - 1.165129403443943
+    - 0.0
+  - type: traction
+    region: node885
+    value:
+    - 0.35619713006007725
+    - 1.174224573099829
+    - 0.0
+  - type: traction
+    region: node1990
+    value:
+    - 0.35619713006007725
+    - 1.174224573099829
+    - 0.0
+  - type: traction
+    region: node902
+    value:
+    - 0.32727293655837686
+    - 1.1826124337799584
+    - 0.0
+  - type: traction
+    region: node2007
+    value:
+    - 0.32727293655837686
+    - 1.1826124337799584
+    - 0.0
+  - type: traction
+    region: node919
+    value:
+    - 0.29815160607721874
+    - 1.1902879329507163
+    - 0.0
+  - type: traction
+    region: node2024
+    value:
+    - 0.29815160607721874
+    - 1.1902879329507163
+    - 0.0
+  - type: traction
+    region: node936
+    value:
+    - 0.2688506802171623
+    - 1.1972464471783915
+    - 0.0
+  - type: traction
+    region: node2041
+    value:
+    - 0.2688506802171623
+    - 1.1972464471783915
+    - 0.0
+  - type: traction
+    region: node953
+    value:
+    - 0.2393878087603163
+    - 1.2034837849142097
+    - 0.0
+  - type: traction
+    region: node2058
+    value:
+    - 0.2393878087603163
+    - 1.2034837849142097
+    - 0.0
+  - type: traction
+    region: node970
+    value:
+    - 0.20978073903876562
+    - 1.2089961890191647
+    - 0.0
+  - type: traction
+    region: node2075
+    value:
+    - 0.20978073903876562
+    - 1.2089961890191647
+    - 0.0
+  - type: traction
+    region: node987
+    value:
+    - 0.18004730524422052
+    - 1.2137803390271273
+    - 0.0
+  - type: traction
+    region: node2092
+    value:
+    - 0.18004730524422052
+    - 1.2137803390271273
+    - 0.0
+  - type: traction
+    region: node1004
+    value:
+    - 0.15020541768539458
+    - 1.2178333531450245
+    - 0.0
+  - type: traction
+    region: node2109
+    value:
+    - 0.15020541768539458
+    - 1.2178333531450245
+    - 0.0
+  - type: traction
+    region: node1021
+    value:
+    - 0.1202730519995034
+    - 1.2211527899887205
+    - 0.0
+  - type: traction
+    region: node2126
+    value:
+    - 0.1202730519995034
+    - 1.2211527899887205
+    - 0.0
+  - type: traction
+    region: node1038
+    value:
+    - 0.09026823832438985
+    - 1.2237366500535662
+    - 0.0
+  - type: traction
+    region: node2143
+    value:
+    - 0.09026823832438985
+    - 1.2237366500535662
+    - 0.0
+  - type: traction
+    region: node1055
+    value:
+    - 0.06020905043785385
+    - 1.2255833769188798
+    - 0.0
+  - type: traction
+    region: node2160
+    value:
+    - 0.06020905043785385
+    - 1.2255833769188798
+    - 0.0
+  - type: traction
+    region: node1072
+    value:
+    - 0.030113594870688314
+    - 1.2266918581854516
+    - 0.0
+  - type: traction
+    region: node2177
+    value:
+    - 0.030113594870688314
+    - 1.2266918581854516
+    - 0.0
+  - type: traction
+    region: node1089
+    value:
+    - 0.00752953259489271
+    - 0.613530713072805
+    - 0.0
+  - type: traction
+    region: node2194
+    value:
+    - 0.00752953259489271
+    - 0.613530713072805
+    - 0.0
+solver:
+  time:
+    total: 1.0
+    n_steps: 1
+    dt: 1.0
+  mechanical:
+    type: newton_krylov
+    linear_solver: cg
+    preconditioner: diagonal
+    rtol: 1.0e-09
+    nk_krylov_maxiter: 5000
+    maxiter: 100
+output:
+  directory: runs/V01/cuda-20261230T203155834539Z/results
+  format: npz
+  frequency: 1
+  fields:
+  - displacement
+  - stress
+  - strain
+optimization:
+  ti_type: f64

@@ -1,0 +1,168 @@
+{
+  "revision": "ad783d398abeb7d17427821714d3b907a35969ce",
+  "case_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N06",
+    "N07",
+    "N08",
+    "N09",
+    "N10",
+    "N11",
+    "N12",
+    "V01",
+    "V02",
+    "V03",
+    "V04",
+    "V05",
+    "V06a",
+    "V06b",
+    "V06c",
+    "V07",
+    "V08",
+    "P01",
+    "P02",
+    "P03"
+  ],
+  "sources": {
+    "NW": [
+      "TiFEM configuration schema",
+      "https://github.com/NumerixWeave/NumerixWeave/blob/ad783d398abeb7d17427821714d3b907a35969ce/apps/tifem/src/tifem/Sim_managers/config/schema.py"
+    ],
+    "FEM": [
+      "TiFEM manual and stiffness fields",
+      "https://github.com/NumerixWeave/NumerixWeave/blob/ad783d398abeb7d17427821714d3b907a35969ce/docs/apps/tifem/document.md"
+    ],
+    "DEM": [
+      "NumerixWeave example inputs and mesh generators",
+      "https://github.com/NumerixWeave/NumerixWeave/tree/ad783d398abeb7d17427821714d3b907a35969ce/examples/fem/demos"
+    ],
+    "COH": [
+      "TiFEM cohesive DCB and mixed-mode tests",
+      "https://github.com/NumerixWeave/NumerixWeave/blob/ad783d398abeb7d17427821714d3b907a35969ce/apps/tifem/tests/e2e/test_cohesive_dcb_mmb.py"
+    ],
+    "VV": [
+      "NAFEMS code verification and vendor manuals",
+      "https://www.nafems.org/publications/code-verification/"
+    ],
+    "P18": [
+      "Standard NAFEMS Benchmarks",
+      "https://www.nafems.org/publications/resource_center/p18/"
+    ],
+    "P06": [
+      "Small-strain elastoplasticity",
+      "https://www.nafems.org/publications/resource_center/p06/"
+    ],
+    "R26": [
+      "Material non-linearity, volume 1",
+      "https://www.nafems.org/publications/resource_center/r0026/"
+    ],
+    "R31": [
+      "Composite benchmarks",
+      "https://www.nafems.org/publications/resource_center/r0031/"
+    ],
+    "R24": [
+      "Geometrically nonlinear beams and shells",
+      "https://www.nafems.org/publications/resource_center/r0024/"
+    ],
+    "R94": [
+      "Advanced contact benchmarks",
+      "https://www.nafems.org/publications/resource_center/r0094/"
+    ],
+    "R135": [
+      "Code verification exemplars in computational solid mechanics",
+      "https://www.nafems.org/publications/resource_center/r0135/"
+    ],
+    "LE10": [
+      "Abaqus LE10 constraints and element results",
+      "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEBMKRefMap/simabmk-c-le10.htm"
+    ],
+    "SIGN": [
+      "ESRD benchmark guide, LE10 sign and dimensions, p. 30",
+      "https://www.esrd.com/wp-content/uploads/dlm_uploads/Benchmarks-Guide-Standard-NAFEMS-Benchmarks-Linear-Elastic-Tests.pdf#page=30"
+    ],
+    "LE11": [
+      "Abaqus LE11 thermal stress",
+      "https://docs.software.vt.edu/abaqusv2025/English/SIMACAEBMKRefMap/simabmk-c-le11.htm"
+    ],
+    "T3": [
+      "Abaqus T3 transient conduction",
+      "https://docs.software.vt.edu/abaqusv2025/English/SIMACAEBMKRefMap/simabmk-c-t3.htm"
+    ],
+    "T4": [
+      "Abaqus T4 convection",
+      "https://docs.software.vt.edu/abaqusv2025/English/SIMACAEBMKRefMap/simabmk-c-t4.htm"
+    ],
+    "STRIP": [
+      "OptiStruct OS-V 0500, laminated strip",
+      "https://2025.help.altair.com/2025.1/hwsolvers/os/topics/solvers/os/nafems_composites_laminated_strip_r.htm"
+    ],
+    "WRAP": [
+      "OptiStruct OS-V 0510, wrapped cylinder",
+      "https://2024.help.altair.com/2024/hwsolvers/os/topics/solvers/os/nafems_composites_wrapped_thick_cylinder_r.htm"
+    ],
+    "FV": [
+      "OptiStruct OS-V 0455, solid modes",
+      "https://2022.help.altair.com/2022.2/hwsolvers/os/topics/solvers/os/simply_supported_soid_square_plate_fv52_r.htm"
+    ],
+    "CU": [
+      "Banerjee, Table 12 and Fig. 15, Cu-1 profile",
+      "https://arxiv.org/pdf/cond-mat/0512466#page=27"
+    ],
+    "ZH": [
+      "Zhang et al., JMPS 172, 105186. Mapping and assumptions",
+      "https://github.com/NumerixWeave/NumerixWeave/blob/ad783d398abeb7d17427821714d3b907a35969ce/examples/fem/demos/25_zhang2023_plate_impact_spall/README.md"
+    ],
+    "MAP": [
+      "NAFEMS case identifiers and contact scope",
+      "https://www.nafems.org/publications/code-verification/optistruct-code-verification/"
+    ],
+    "R15": [
+      "Natural frequency benchmarks, two target sets",
+      "https://www.nafems.org/publications/resource_center/r0015/"
+    ],
+    "VMC5": [
+      "ANSYS VM C5, FV52 solid plate modes",
+      "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/ans_vm/Hlp_V_VMC5.html"
+    ],
+    "SDLS": [
+      "Code_Aster SDLS502, FV52 reference frequencies",
+      "https://code-aster.org/doc/v15/man_v/v2/v2.03.502.pdf"
+    ],
+    "WRAPA": [
+      "Abaqus R0031 test 2, wrapped cylinder",
+      "https://docs.software.vt.edu/abaqusv2025/English/SIMACAEBMKRefMap/simabmk-c-compositetest2.htm"
+    ],
+    "STRIPA": [
+      "Abaqus R0031 test 1, laminated strip",
+      "https://docs.software.vt.edu/abaqusv2025/English/SIMACAEBMKRefMap/simabmk-c-compositetest1.htm"
+    ],
+    "NLG5": [
+      "Abaqus 3DNLG-5, curved cantilever reference",
+      "https://abaqus.uclouvain.be/English/SIMACAEBMKRefMap/simabmk-c-3dnlg5.htm"
+    ],
+    "GEO": [
+      "NAFEMS glossary, geometric non-linearity benchmarks",
+      "https://www.nafems.org/publications/glossaryofbenchmarks/nonlinear/geometric/"
+    ],
+    "NL5": [
+      "LLNL UCRL-TR-202577, R0026 NL5A rigid punch",
+      "https://truegrid.com/Data/17VAVNAFEMSFiniteElementBenchmarksforMDGCodeVerification.pdf"
+    ],
+    "PUNCH": [
+      "Code_Aster SSNA122, R0094 benchmark 2 reference curves",
+      "https://code-aster.org/doc/v15/man_v/v6/v6.01.122.pdf"
+    ],
+    "PIN": [
+      "Code_Aster SSNP156, R0094 benchmark 4 reference curves",
+      "https://code-aster.org/doc/v15/man_v/v6/v6.03.156.pdf"
+    ],
+    "MT3": [
+      "MOOSE T3 verification",
+      "https://mooseframework.inl.gov/modules/heat_transfer/nafems_t3_verif.html"
+    ]
+  }
+}

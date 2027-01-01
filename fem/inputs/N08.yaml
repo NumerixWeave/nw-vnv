@@ -1,0 +1,90 @@
+# PROPOSED. Plane-strain rigid punch, half model, one brick layer with zero out-of-plane
+# displacement. The mesh is generated per run by tools/run_n08.py (tools/mesh_n08.py); the
+# geometry, material and end displacement are placeholders to be confirmed against R0026 NL5A.
+# Linear isotropic hardening: yield stress sigma0 + K * peeq (n = 1), K the plastic modulus of
+# the bilinear curve. Punch footprint held in x (rough punch); tools/run_n08.py --interface smooth
+# releases it. SI units. See README.md and cases/N08.yaml.
+name: N08
+mesh:
+  file: meshes/N08.inp
+  element_type: hex20
+  dim: 3
+  scale_factor: 1.0
+physics:
+  mechanics:
+    enabled: true
+    formulation: small_strain
+    analysis_type: quasi_static
+materials:
+- id: 0
+  regions:
+  - 0
+  type: PowerLawSimp
+  Elastic:
+    E: 250000000000.0
+    nu: 0.25
+    rho: 7800.0
+  Thermal:
+    specific_heat: 460.0
+    QT_factor: 0.0
+  Plastic:
+    sigma0: 5000000.0
+    K: 13157894736.842106
+    n: 1.0
+boundary_conditions:
+  dirichlet:
+  - field: displacement
+    region: all
+    components:
+    - z
+    value: 0.0
+  - field: displacement
+    region: sym_x
+    components:
+    - x
+    value: 0.0
+  - field: displacement
+    region: bottom
+    components:
+    - y
+    value: 0.0
+  - field: displacement
+    region: punch
+    components:
+    - x
+    value: 0.0
+  - field: displacement
+    region: punch
+    components:
+    - y
+    value:
+      type: ramp
+      start: 0.0
+      end: -2.0e-06
+      t_start: 0.0
+      t_end: 1.0
+  loads: []
+solver:
+  time:
+    total: 1.0
+    n_steps: 20
+    dt: 0.05
+  mechanical:
+    type: newton_krylov
+    linear_solver: cg
+    preconditioner: diagonal
+    rtol: 1.0e-09
+    atol: 1.0e-12
+    maxiter: 100
+    nk_krylov_maxiter: 5000
+output:
+  directory: results/N08
+  format: npz
+  frequency: 1
+  fields:
+  - displacement
+  - stress
+  - strain
+  - peeq
+optimization:
+  ti_type: f64

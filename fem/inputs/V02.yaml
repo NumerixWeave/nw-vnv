@@ -1,0 +1,85 @@
+# PROPOSED. Finite torsion of a solid neo-Hookean cylinder at fixed length (V02, first branch).
+# Mesh written by tools/mesh_v02.py. tools/run_v02.py writes one per run and sets mesh.file,
+# mesh.element_type, HyperElastic.kappa, solver.time, the solver options and output.directory in
+# the run's resolved.yaml.
+# The rotated end: the entry with components x and y holds those degrees of freedom; the driver
+# writes the rotation u = (Rot(theta(t)) - I) X into them at every step. Run without the driver,
+# the end is held at zero rotation.
+# SI units. See README.md and cases/V02.yaml.
+name: V02
+mesh:
+  file: meshes/V02.inp
+  element_type: hex8
+  dim: 3
+  scale_factor: 1.0
+  integration: full
+physics:
+  mechanics:
+    enabled: true
+    formulation: total_lagrangian
+    analysis_type: quasi_static
+    geometric_stiffness: true
+    tl_tangent: symmetric
+materials:
+- id: 0
+  regions:
+  - 0
+  type: HyperElastic
+  Physical:
+    rho: 1000.0
+  HyperElastic:
+    model: neo_hookean
+    mu: 1.0e+6
+    kappa: 1.0e+9
+boundary_conditions:
+  dirichlet:
+  - field: displacement
+    region: fixed_end
+    components:
+    - x
+    - y
+    - z
+    value: 0.0
+  - field: displacement
+    region: rotated_end
+    components:
+    - z
+    value: 0.0
+  - field: displacement
+    region: rotated_end
+    components:
+    - x
+    - y
+    value: 0.0
+# Theta path 0 -> 1 -> 0 -> -1 rad, one unit of load time per leg; 40 steps per leg here.
+# Solver: the TL neo-Hookean tangent with geometric stiffness is symmetric; CG with the diagonal
+# preconditioner. Nearly incompressible cards (kappa / mu = 1e4) make the system ill conditioned;
+# the driver option --preconditioner hp_multigrid selects the smoothed-aggregation AMG.
+solver:
+  time:
+    total: 3.0
+    n_steps: 120
+    dt: 0.025
+    cutback:
+      enabled: true
+      factor: 0.5
+      max_cuts: 3
+  mechanical:
+    type: newton_krylov
+    linear_solver: cg
+    preconditioner: diagonal
+    rtol: 1.0e-10
+    atol: 1.0e-10
+    maxiter: 30
+    line_search: armijo
+    nk_eta_choice: eisenstat_walker
+    nk_krylov_maxiter: 20000
+    load_predictor: tangent
+output:
+  directory: results/V02
+  frequency: 119
+  format: npz
+  fields:
+  - displacement
+optimization:
+  ti_type: f64

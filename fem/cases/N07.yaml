@@ -1,0 +1,59 @@
+# Proposed study specification. Use inputs/ for native TiFEM decks.
+schema_version: '1.0'
+id: N07
+title: Conduction with surface convection
+benchmark: P18.T4
+claim: verification
+readiness: deferred
+status: NOT_RUN
+qualification_authorized: false
+objective: Verify Robin surface integration and heat balance at steady state.
+model: Extrude the T4 rectangle with insulated ends. Hold AB at 100 °C, insulate DA and apply convection
+  on BC and CD to 0 °C ambient.
+parameters:
+  k_W_mK: 52
+  h_W_m2K: 750
+  T_AB_K: 373.15
+  ambient_K: 273.15
+  target_E_C: 18.3
+  xy_E_m:
+  - 0.6
+  - 0.2
+  size_xy_m:
+  - 0.6
+  - 1.0
+  meshes_xy:
+  - - 9
+    - 15
+  - - 18
+    - 30
+  - - 36
+    - 60
+  - - 72
+    - 120
+study: Use successively doubled mapped meshes with a node at E. Compare steady state with the asymptotic
+  transient solution if both routes exist.
+extraction: Extract T at E. Integrate the hot-edge heat input and both film losses over their respective
+  surfaces.
+reference: Use the Abaqus transcription of 18.3 °C at E. Retain the edition precision in reporting.
+proposed_acceptance:
+  temperature_abs_max_K: 0.3
+  net_heat_imbalance_pct_max: 0.5
+prerequisites:
+- Implement or verify a consistent film matrix and ambient load. A constant heat flux cannot represent this
+  boundary.
+- Confirm dimensions and probe in the selected edition.
+- 'Point E = (0.6, 0.2) m is from a secondary listing. The target has one decimal place and converged
+  solutions give about 18.25 °C, so judge it with the 0.30 K limit only.'
+sources:
+  P18: https://www.nafems.org/publications/resource_center/p18/
+  T4: https://docs.software.vt.edu/abaqusv2025/English/SIMACAEBMKRefMap/simabmk-c-t4.htm
+  NW: https://github.com/NumerixWeave/NumerixWeave/blob/ad783d398abeb7d17427821714d3b907a35969ce/apps/tifem/src/tifem/Sim_managers/config/schema.py
+baseline_commit: ad783d398abeb7d17427821714d3b907a35969ce
+solver_inputs: []
+results_directory: evidence/N07/{run_id}/
+required_records:
+- manifest.json
+- metrics.csv
+- convergence.csv
+- review.md

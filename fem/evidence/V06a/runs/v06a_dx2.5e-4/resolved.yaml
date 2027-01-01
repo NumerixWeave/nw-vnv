@@ -1,0 +1,97 @@
+allow_experimental: true
+name: V06a
+mesh:
+  file: runs/V06a/cuda-20261230T191630828724Z/mesh/V06a_dx0.00025_nz2_ny2.inp
+  element_type: hex8
+  dim: 3
+  scale_factor: 1.0
+  integration: full
+  cohesive_block: COHESIVE_QUAD4
+  cohesive_quadrature: newton_cotes
+physics:
+  mechanics:
+    enabled: true
+    formulation: small_strain
+    analysis_type: quasi_static
+materials:
+- id: 0
+  regions:
+  - 0
+  type: Elastic
+  Elastic:
+    E: 200.0e9
+    nu: 0.3
+    rho: 7850.0
+- id: 1
+  regions:
+  - 1
+  type: Cohesive
+  Cohesive:
+    law: bilinear
+    sigma_n: 30.0e6
+    sigma_s: 60.0e6
+    G_Ic: 280.0
+    G_IIc: 800.0
+    K_n: 1.0e14
+    K_s: 1.0e14
+    eta_visc: 0.000125
+boundary_conditions:
+  dirichlet:
+  - field: displacement
+    region: lower_line
+    components:
+    - x
+    - z
+    value: 0.0
+  - field: displacement
+    region: side_sym
+    components:
+    - y
+    value: 0.0
+  - field: displacement
+    region: upper_line
+    components:
+    - x
+    value: 0.0
+  - field: displacement
+    region: upper_line
+    components:
+    - z
+    value:
+      type: ramp
+      start: 0.0
+      end: 0.003
+      t_start: 0.0
+      t_end: 1.0
+solver:
+  time:
+    total: 1.0
+    n_steps: 400
+    dt: 0.0025
+    cutback:
+      enabled: true
+      factor: 0.5
+      max_cuts: 2
+  mechanical:
+    type: newton_krylov
+    linear_solver: cg
+    preconditioner: diagonal
+    rtol: 1.0e-07
+    atol: 1.0e-10
+    maxiter: 20
+    line_search: armijo
+    armijo_c1: 0.0001
+    armijo_rho: 0.5
+    nk_eta_choice: constant
+    nk_eta_constant: 0.001
+    nk_krylov_maxiter: 40000
+output:
+  directory: runs/V06a/cuda-20261230T191630828724Z/results
+  frequency: 1
+  format: npz
+  fields:
+  - displacement
+optimization:
+  ti_type: f64
+debug:
+  solver_iteration_csv: runs/V06a/cuda-20261230T191630828724Z/solver_iterations.csv

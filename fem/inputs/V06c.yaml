@@ -1,0 +1,118 @@
+# PROPOSED. Mixed-mode bending, half width (side_sym is the symmetry plane y = 0; full width =
+# 2 x model). Arms, interface and notch faces as inputs/V06b.yaml plus the loading lever of
+# tools/mesh_v06c.py (region 2). tools/run_v06c.py writes the mesh per run for the requested mode
+# fraction (it sets the lever arm c, and with it the lever_load position) and sets mesh.file, the
+# lever_load ramp end, solver.time, K_n/K_s, nk_krylov_maxiter, output.directory and
+# debug.solver_iteration_csv in the run's resolved.yaml. The ramp end here is the one of mode
+# fraction 0.5 at dx 0.5 mm: the beam-theory crack reaches a0 + 0.7 (L - a0) = 54 mm, short of
+# the saddle at 60 mm (DEV-024).
+# With --load-path refined the driver replaces the ramp by a native tabular value through a knee
+# (DEV-026), for example
+#   value: {type: tabular, table: [[0.0, 0.0], [0.3, -0.00195], [1.0, -0.00302]]}
+# with the knee at 0.8 times the beam-theory deflection at the critical load.
+# Adapted from NumerixWeave. See README.md and matching case for prerequisites.
+# Experimental options: Cohesive.eta_visc and mesh.precrack_block (DEV-021, DEV-022).
+allow_experimental: true
+name: V06c
+mesh:
+  file: meshes/V06c.inp
+  element_type: hex8
+  dim: 3
+  scale_factor: 1.0
+  integration: full
+  cohesive_block: COHESIVE_QUAD4
+  # Notch faces (0 <= x <= a0) and the saddle faces of the lever start fully failed: no shear, no
+  # tension, the normal penalty in compression.
+  precrack_block: PRECRACK_QUAD4
+  cohesive_quadrature: newton_cotes
+physics:
+  mechanics:
+    enabled: true
+    formulation: small_strain
+    analysis_type: quasi_static
+materials:
+# Arms (region 0) and the lever with its posts (region 2) share one card: with a cohesive
+# interface the solver takes a single bulk card. The lever is made stiff by its height instead.
+- id: 0
+  regions:
+  - 0
+  - 2
+  type: Elastic
+  Elastic:
+    E: 200.0e9
+    nu: 0.3
+    rho: 7850.0
+- id: 1
+  regions:
+  - 1
+  type: Cohesive
+  Cohesive:
+    law: bk
+    bk_eta: 1.45
+    sigma_n: 30.0e6
+    sigma_s: 60.0e6
+    G_Ic: 280.0
+    G_IIc: 800.0
+    K_n: 1.0e14
+    K_s: 1.0e14
+    # Viscous regularization of the damage (experimental), the value of V06a (DEV-016).
+    eta_visc: 1.25e-4
+boundary_conditions:
+  dirichlet:
+  - field: displacement
+    region: hinge_lower
+    components:
+    - x
+    - z
+    value: 0.0
+  - field: displacement
+    region: support_right
+    components:
+    - z
+    value: 0.0
+  - field: displacement
+    region: side_sym
+    components:
+    - y
+    value: 0.0
+  - field: displacement
+    region: lever_load
+    components:
+    - z
+    value:
+      type: ramp
+      start: 0.0
+      end: -0.00302
+      t_start: 0.0
+      t_end: 1.0
+# Solver: the settings of V06a and V06b (see inputs/V06a.yaml).
+solver:
+  time:
+    total: 1.0
+    n_steps: 400
+    dt: 0.0025
+    cutback:
+      enabled: true
+      factor: 0.5
+      max_cuts: 2
+  mechanical:
+    type: newton_krylov
+    linear_solver: cg
+    preconditioner: diagonal
+    rtol: 1.0e-07
+    atol: 1.0e-10
+    maxiter: 20
+    line_search: armijo
+    armijo_c1: 0.0001
+    armijo_rho: 0.5
+    nk_eta_choice: constant
+    nk_eta_constant: 1.0e-03
+    nk_krylov_maxiter: 20000
+output:
+  directory: results/V06c
+  frequency: 1
+  format: npz
+  fields:
+  - displacement
+optimization:
+  ti_type: f64

@@ -1,0 +1,64 @@
+# Proposed study specification. Use inputs/ for native TiFEM decks.
+schema_version: '1.0'
+id: V02
+title: Finite torsion and spin tangent
+benchmark: Analytic limit and finite differences
+claim: verification
+readiness: design
+status: NOT_RUN
+qualification_authorized: false
+objective: Distinguish material, rotation and discrete tangent errors.
+model: Fix one end. Rotate the other at fixed length with exact nodal rotations. Leave the side free. First
+  use a nearly incompressible Neo-Hookean solid. Then use Demo 10 plasticity with reversal and superposed
+  rotation.
+parameters:
+  radius_m: 0.005
+  length_m: 0.02
+  mu_Pa: 1000000.0
+  kappa_over_mu:
+  - 100
+  - 1000
+  - 10000
+  theta_rad:
+  - 0
+  - 1
+  - 0
+  - -1
+  steps_per_leg:
+  - 20
+  - 40
+  - 80
+  epsilon_relative:
+  - 0.01
+  - 0.001
+  - 0.0001
+  - 1.0e-05
+  - 1.0e-06
+  - 1.0e-07
+  - 1.0e-08
+study: Vary bulk modulus and mesh separately. Test symmetric, exact and consistent tangents with GMRES and
+  identical preconditioning on the plastic branch. Return to the same committed state before each probe.
+extraction: Sum torque from current lever arms and reactions. Sweep centered residual differences away from
+  yield transitions. Refine the rotation increment to check objectivity.
+reference: With twist per length k, torque tends to πμR⁴k/2 and the tensile-positive axial force to −πμR⁴k²/4.
+  Assess these limits only after bounding compressibility and locking.
+proposed_acceptance:
+  limit_torque_error_pct_max: 2
+  limit_axial_error_pct_max: 5
+  consistent_min_relative_Kv_error_max: 1.0e-07
+prerequisites:
+- Generate rotating end constraints and reaction extraction.
+- Tighten the local return to 1e-13 and confirm stable branches for differentiation.
+sources:
+  FEM: https://github.com/NumerixWeave/NumerixWeave/blob/ad783d398abeb7d17427821714d3b907a35969ce/docs/apps/tifem/document.md
+  DEM: https://github.com/NumerixWeave/NumerixWeave/tree/ad783d398abeb7d17427821714d3b907a35969ce/examples/fem/demos
+baseline_commit: ad783d398abeb7d17427821714d3b907a35969ce
+solver_inputs:
+- inputs/V02.yaml
+- inputs/V02_plastic.yaml
+results_directory: evidence/V02/{run_id}/
+required_records:
+- manifest.json
+- metrics.csv
+- convergence.csv
+- review.md

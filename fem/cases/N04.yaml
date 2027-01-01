@@ -1,0 +1,54 @@
+# Proposed study specification. Use inputs/ for native TiFEM decks.
+schema_version: '1.0'
+id: N04
+title: Three-dimensional J2 loading paths
+benchmark: P06 subset
+claim: verification
+readiness: pilot
+status: NOT_RUN
+qualification_authorized: false
+objective: Separate material integration, element assembly and equilibrium errors.
+model: Select the 3D isotropic-hardening path from P06. The included independent pilot uses a 10 mm cube
+  with normal symmetry planes, free transverse contraction and a reversed axial displacement.
+parameters:
+  pilot_only: true
+  E_Pa: 210000000000.0
+  nu: 0.3
+  sigma0_Pa: 250000000.0
+  H_Pa: 1000000000.0
+  axial_strain:
+  - 0
+  - 0.003
+  - 0
+  - -0.003
+  steps_per_segment:
+  - 20
+  - 40
+  - 80
+study: Replay the same history at a material point, one HEX8 and a refined cube. Use small strain and linear
+  isotropic hardening. Repeat with half and quarter increments. Add perfect plasticity only with a supported
+  card.
+extraction: Compare axial stress and accumulated plastic strain at every turning point with a scalar return
+  map. Check unloading slope and nonnegative plastic work.
+reference: Pilot yield strain is σ₀/E. On first monotone plastic loading the axial slope is EH/(E+H). Compare
+  with P06 tables only after replacing the pilot history and material.
+proposed_acceptance:
+  peak_normalized_stress_error_pct_max: 0.5
+  peeq_abs_error_max: 1.0e-05
+  unload_slope_error_pct_max: 0.5
+prerequisites:
+- Acquire the P06 case number, reference path and table.
+- Keep the independent pilot under its own identifier in results.
+- 'No P06 target values are available from open sources; subsets also appear in R0049 and R0080.'
+sources:
+  P06: https://www.nafems.org/publications/resource_center/p06/
+  FEM: https://github.com/NumerixWeave/NumerixWeave/blob/ad783d398abeb7d17427821714d3b907a35969ce/docs/apps/tifem/document.md
+baseline_commit: ad783d398abeb7d17427821714d3b907a35969ce
+solver_inputs:
+- inputs/N04_pilot.yaml
+results_directory: evidence/N04/{run_id}/
+required_records:
+- manifest.json
+- metrics.csv
+- convergence.csv
+- review.md

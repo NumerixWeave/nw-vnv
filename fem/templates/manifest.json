@@ -1,0 +1,12 @@
+{
+  "case_id": null, "run_id": null, "status": "NOT_RUN", "claim": null,
+  "plan_revision": "0.1", "solver_commit": null, "engine_commit": null,
+  "environment_lock_sha256": null, "case_sha256": null, "resolved_input_sha256": null,
+  "mesh_sha256": null, "reference_sha256": null, "extraction_commit": null,
+  "date_utc": null, "operator": null, "backend_requested": null, "backend_actual": null,
+  "precision": "f64", "hardware": null, "threads": null, "driver": null,
+  "element_type": null, "dofs": null, "quadrature": null, "seed": null,
+  "units": "SI", "time_steps_accepted": null, "time_steps_rejected": null,
+  "cold_start_s": null, "solve_s": null, "io_s": null, "peak_memory_bytes": null,
+  "warnings": [], "deviation_ids": [], "raw_output_sha256": null, "reviewer": null
+}

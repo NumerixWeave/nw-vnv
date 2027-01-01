@@ -1,0 +1,40 @@
+run,quantity,variant,position,reference,observed,units,error,error_metric,limit,inside
+v06a_deck,initial_compliance,,"load line, full width",1.6000000000000003e-05,1.562196247877278e-05,m/N,2.3627345076701434,scalar_pct,5,true
+v06a_deck,dissipated_energy,local_fully_separated,"cohesive interface, full width",0.0756,0.07631674456283333,J,0.9480748185626017,scalar_pct,2,true
+v06a_deck,process_zone_elements,at_peak,cohesive front,5,5.000000000000004,1,0.0,shortfall,0.0,true
+v06a_deck,process_zone_elements,propagation_min,cohesive front,5,5.999999999999991,1,0.0,shortfall,0.0,true
+v06a_K1e13,initial_compliance,,"load line, full width",1.6000000000000003e-05,1.665555822076771e-05,m/N,4.09723887979818,scalar_pct,5,true
+v06a_K1e13,dissipated_energy,local_fully_separated,"cohesive interface, full width",0.0756,0.0762008449956578,J,0.7947685127748617,scalar_pct,2,true
+v06a_K1e13,process_zone_elements,at_peak,cohesive front,5,3.0000000000000027,1,1.9999999999999973,shortfall,0.0,false
+v06a_K1e13,process_zone_elements,propagation_min,cohesive front,5,3.99999999999999,1,1.0000000000000102,shortfall,0.0,false
+v06a_K1e15,initial_compliance,,"load line, full width",1.6000000000000003e-05,1.5248151057093189e-05,m/N,4.6990558931675865,scalar_pct,5,true
+v06a_K1e15,dissipated_energy,local_fully_separated,"cohesive interface, full width",0.0763,0.07716397470954178,J,1.1323390688620916,scalar_pct,2,true
+v06a_K1e15,process_zone_elements,at_peak,cohesive front,5,5.000000000000004,1,0.0,shortfall,0.0,true
+v06a_K1e15,process_zone_elements,propagation_min,cohesive front,5,5.999999999999991,1,0.0,shortfall,0.0,true
+v06a_n800,initial_compliance,,"load line, full width",1.6000000000000003e-05,1.5621970315807705e-05,m/N,2.3626855262018607,scalar_pct,5,true
+v06a_n800,dissipated_energy,local_fully_separated,"cohesive interface, full width",0.0763,0.07700784552616205,J,0.9277136646946829,scalar_pct,2,true
+v06a_n800,process_zone_elements,at_peak,cohesive front,5,5.000000000000004,1,0.0,shortfall,0.0,true
+v06a_n800,process_zone_elements,propagation_min,cohesive front,5,5.999999999999991,1,0.0,shortfall,0.0,true
+v06a_dx2.5e-4,initial_compliance,,"load line, full width",1.6000000000000003e-05,1.5917979741460253e-05,m/N,0.5126266158734345,scalar_pct,5,true
+v06a_dx2.5e-4,dissipated_energy,local_fully_separated,"cohesive interface, full width",0.07455000000000002,0.07521248990887577,J,0.8886517892364245,scalar_pct,2,true
+v06a_dx2.5e-4,process_zone_elements,at_peak,cohesive front,5,11.000000000000009,1,0.0,shortfall,0.0,true
+v06a_dx2.5e-4,process_zone_elements,propagation_min,cohesive front,5,12.00000000000001,1,0.0,shortfall,0.0,true
+v06a_dx1.25e-4,initial_compliance,,"load line, full width",1.6000000000000003e-05,1.5996431854604537e-05,m/N,0.02230090872165946,scalar_pct,5,true
+v06a_dx1.25e-4,dissipated_energy,local_fully_separated,"cohesive interface, full width",0.07437500000000001,0.07503355809311577,J,0.8854562596514348,scalar_pct,2,true
+v06a_dx1.25e-4,process_zone_elements,at_peak,cohesive front,5,21.000000000000018,1,0.0,shortfall,0.0,true
+v06a_dx1.25e-4,process_zone_elements,propagation_min,cohesive front,5,22.000000000000018,1,0.0,shortfall,0.0,true
+v06a_deck_direct,initial_compliance,,"load line, full width",1.6000000000000003e-05,1.5621976009398384e-05,m/N,2.362649941260114,scalar_pct,5,true
+v06a_deck_direct,dissipated_energy,local_fully_separated,"cohesive interface, full width",0.0756,0.0763167448609377,J,0.9480752128805574,scalar_pct,2,true
+v06a_deck_direct,process_zone_elements,at_peak,cohesive front,5,5.000000000000004,1,0.0,shortfall,0.0,true
+v06a_deck_direct,process_zone_elements,propagation_min,cohesive front,5,5.999999999999991,1,0.0,shortfall,0.0,true
+v06a_dx1.25e-4_direct,initial_compliance,,"load line, full width",1.6000000000000003e-05,1.5996463646572182e-05,m/N,0.022102208923877185,scalar_pct,5,true
+v06a_dx1.25e-4_direct,dissipated_energy,local_fully_separated,"cohesive interface, full width",0.07437500000000001,0.07503355794745364,J,0.8854560638032046,scalar_pct,2,true
+v06a_dx1.25e-4_direct,process_zone_elements,at_peak,cohesive front,5,21.000000000000018,1,0.0,shortfall,0.0,true
+v06a_dx1.25e-4_direct,process_zone_elements,propagation_min,cohesive front,5,22.000000000000018,1,0.0,shortfall,0.0,true
+v06a_deck|v06a_dx2.5e-4,peak_force_change,,"load line, full width",93.34662707381207,94.20852342945057,N,0.9233288686017166,scalar_pct,3.0,true
+v06a_dx2.5e-4|v06a_dx1.25e-4,peak_force_change,,"load line, full width",93.18706045185648,93.34662707381207,N,0.1712325951498688,scalar_pct,3.0,true
+v06a_deck|v06a_n800,peak_force_change,,"load line, full width",94.21557004692417,94.20852342945057,N,0.007479249417156729,scalar_pct,3.0,true
+v06a_K1e13|v06a_deck,peak_force_change,,"load line, full width",94.20852342945057,93.95490747497443,N,0.2692070157176976,scalar_pct,3.0,true
+v06a_deck|v06a_K1e15,peak_force_change,,"load line, full width",94.12436803866423,94.20852342945057,N,0.08940871799719975,scalar_pct,3.0,true
+v06a_deck_direct|v06a_deck,peak_force_change,,"load line, full width",94.20852342945057,94.20848811713975,N,3.7483137967394616e-05,scalar_pct,3.0,true
+v06a_dx1.25e-4_direct|v06a_dx1.25e-4,peak_force_change,,"load line, full width",93.18706045185648,93.18708434634382,N,2.5641421916061486e-05,scalar_pct,3.0,true

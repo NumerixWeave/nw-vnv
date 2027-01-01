@@ -1,0 +1,55 @@
+# Proposed study specification. Use inputs/ for native TiFEM decks.
+schema_version: '1.0'
+id: P02
+title: Nonlinear plasticity cost
+benchmark: Performance study
+claim: performance
+readiness: protocol
+status: NOT_RUN
+qualification_authorized: false
+objective: Measure cost only after the parent accuracy checks pass.
+model: Use the pre-coalescence GTN bar. Compare identical hardening, update flag, tolerances and load increments.
+  Keep the accepted tangent fixed for implementation comparisons.
+parameters:
+  backends:
+  - cpu
+  - cuda
+  precision: f64
+  warmups: 1
+  repeats: 3
+  element_targets:
+  - 10000
+  - 50000
+  - 250000
+  - 1000000
+  - 4000000
+  - 16000000
+  output_modes:
+  - compute_only
+  - end_to_end
+study: Compare CPU, GB10 and A100. Use V02 as a separate tangent study. Count all iterations and
+  retries.
+extraction: Report time per converged increment, Gauss-point updates, memory per unknown and time to the
+  final extension.
+reference: Use the same revision, precision and workload for the CPU and single-GPU pair. Freeze the reference
+  timing record before regression testing.
+proposed_acceptance:
+  parent_numerical_checks_required: true
+  review_slowdown_pct: 10
+  minimum_timed_repetitions: 3
+prerequisites:
+- Close the parent prerequisites for the measured scope.
+- Stage machines, synchronize timers and retain cold starts.
+sources:
+  DEM: https://github.com/NumerixWeave/NumerixWeave/tree/ad783d398abeb7d17427821714d3b907a35969ce/examples/fem/demos
+  FEM: https://github.com/NumerixWeave/NumerixWeave/blob/ad783d398abeb7d17427821714d3b907a35969ce/docs/apps/tifem/document.md
+baseline_commit: ad783d398abeb7d17427821714d3b907a35969ce
+solver_inputs:
+- inputs/V04.yaml
+results_directory: evidence/P02/{run_id}/
+required_records:
+- manifest.json
+- metrics.csv
+- convergence.csv
+- review.md
+parent_case: V04

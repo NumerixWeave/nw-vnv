@@ -1,0 +1,54 @@
+# Proposed study specification. Use inputs/ for native TiFEM decks.
+schema_version: '1.0'
+id: V04
+title: Notched round bar with void growth
+benchmark: Demo 04b and held-out tests
+claim: validation
+readiness: data hold
+status: NOT_RUN
+qualification_authorized: false
+objective: Test nonlinear equilibrium before coalescence and predict notch sensitivity.
+model: Begin with the Demo 04b quarter bar and implicit GTN return. Run J2 and classical GTN first. Treat
+  generalized GTN as a separate branch after cross-checking parameters.
+parameters:
+  demo: 04b_gtn_round_bar_quasistatic
+  end_displacement_m: 6.0e-05
+  increments:
+  - 30
+  - 60
+  - 120
+  explicit_duration_factors:
+  - 1
+  - 2
+  - 4
+  void_coalescence: 0.15
+  validation_dataset: null
+study: Halve the load step and local element size independently. Compare a progressively slower explicit
+  run against the quasi-static solution at matched displacement. Fit the matrix to smooth tests and identify
+  damage parameters independently.
+extraction: Scale reaction by four. Report neck diameter, local void fraction, triaxiality and force versus
+  extension. Record kinetic/internal energy during loading, excluding the zero-energy start.
+reference: Use the matched slow solution for solver consistency. Reserve at least two measured notch geometries
+  for blind validation with documented material batch and measurement uncertainty.
+proposed_acceptance:
+  solver_curve_difference_pct_max: 2
+  kinetic_internal_pct_max: 5
+  pilot_max_void_fraction_below: 0.1
+  heldout_force_error_pct_max: 5
+  heldout_diameter_error_pct_max: 5
+prerequisites:
+- Generate the Demo 04b mesh.
+- Obtain independent curves and measured dimensions. Keep results after localization outside the pre-coalescence
+  claim.
+sources:
+  DEM: https://github.com/NumerixWeave/NumerixWeave/tree/ad783d398abeb7d17427821714d3b907a35969ce/examples/fem/demos
+  NW: https://github.com/NumerixWeave/NumerixWeave/blob/ad783d398abeb7d17427821714d3b907a35969ce/apps/tifem/src/tifem/Sim_managers/config/schema.py
+baseline_commit: ad783d398abeb7d17427821714d3b907a35969ce
+solver_inputs:
+- inputs/V04.yaml
+results_directory: evidence/V04/{run_id}/
+required_records:
+- manifest.json
+- metrics.csv
+- convergence.csv
+- review.md

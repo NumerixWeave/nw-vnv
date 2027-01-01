@@ -1,0 +1,24 @@
+{
+  "name": "n01_hex8_L1",
+  "case": "N01",
+  "command": "python tools/pilot.py N01 --backend cuda --root out/n01_hex8_L1",
+  "build_command": "python tools/build_starters.py 1 --case N01 --out out/n01_hex8_L1",
+  "exit_codes": {
+    "build": 0,
+    "driver": 0,
+    "evaluate": 0
+  },
+  "wall_s": 43.747,
+  "start_time": "2026-12-30T18:10:01+00:00",
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "packages": {
+    "nw-capabilities": "0.3.0",
+    "nw-engine": "0.2.0",
+    "nw-ticonstit": "0.20.0",
+    "nw-tidist": "0.2.0",
+    "nw-tifem": "0.9.0",
+    "nw-tiprpo": "0.7.0",
+    "nw-tisolvers": "0.5.0"
+  },
+  "engine_commit": "c56ab4f88aba8173103f861ed7795a9ef5f0b5bb"
+}

@@ -1,0 +1,21 @@
+run,quantity,variant,position,reference,observed,units,error,error_metric,limit,inside
+v07_h4,free_face_arrival,,"free face, mean v_z",2.00208509838295e-07,2.0519134344871165e-07,s,2.4888220857551033,scalar_pct,5,true
+v07_h4,free_face_plateau,window_mean,"free face, mean v_z",246.0,243.89268782804797,m/s,0.8566309642081429,scalar_pct,3,true
+v07_h4,spall_plane_z,,layer-mean damage,0.00039999999999999996,0.0003999999999999989,m,2.7105054312137687e-13,abs_in_h,3,true
+v07_h4,damage_decrease,written_steps,all nodes,0.0,0.0,1,0.0,abs,1e-08,true
+v07_h4,damage_decrease,probe,all nodes,0.0,0.0,1,0.0,abs,1e-08,true
+v07_h4c3,free_face_arrival,,"free face, mean v_z",2.00208509838295e-07,2.0520076559931393e-07,s,2.493528254643673,scalar_pct,5,true
+v07_h4c3,free_face_plateau,window_mean,"free face, mean v_z",246.0,243.9013558831007,m/s,0.8531073645932089,scalar_pct,3,true
+v07_h4c3,spall_plane_z,,layer-mean damage,0.00039999999999999996,0.0003999999999999989,m,2.7105054312137687e-13,abs_in_h,3,true
+v07_h4c3,damage_decrease,written_steps,all nodes,0.0,0.0,1,0.0,abs,1e-08,true
+v07_h4c3,damage_decrease,probe,all nodes,0.0,0.0,1,0.0,abs,1e-08,true
+v07_h2,free_face_arrival,,"free face, mean v_z",2.00208509838295e-07,2.0484454160871102e-07,s,2.3156017564690323,scalar_pct,5,true
+v07_h2,free_face_plateau,window_mean,"free face, mean v_z",246.0,243.96577454882677,m/s,0.8269209151110682,scalar_pct,3,true
+v07_h2,spall_plane_z,,layer-mean damage,0.00039999999999999996,0.00039999999999998804,m,5.963111948670453e-12,abs_in_h,3,true
+v07_h2,damage_decrease,written_steps,all nodes,0.0,0.0,1,0.0,abs,1e-08,true
+v07_h2,damage_decrease,probe,all nodes,0.0,0.0,1,0.0,abs,1e-08,true
+v07_h1,free_face_arrival,,"free face, mean v_z",2.00208509838295e-07,2.0463156252207088e-07,s,2.209223118112367,scalar_pct,5,true
+v07_h1,free_face_plateau,window_mean,"free face, mean v_z",246.0,244.01176907407157,m/s,0.8082239536294448,scalar_pct,3,true
+v07_h1,spall_plane_z,,layer-mean damage,0.00039999999999999996,0.00039999999999996635,m,3.361026734705346e-11,abs_in_h,3,true
+v07_h1,damage_decrease,written_steps,all nodes,0.0,0.0,1,0.0,abs,1e-08,true
+v07_h1,damage_decrease,probe,all nodes,0.0,0.0,1,0.0,abs,1e-08,true
